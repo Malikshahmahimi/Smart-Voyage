@@ -863,11 +863,11 @@
 
 @media (max-width: 768px) {
   .hajj-offer {
-    padding: 50px 0;
+    padding: 44px 0;
   }
 
   .hajj-offer .hajj-container {
-    padding: 0 20px;
+    padding: 0 16px;
   }
 
   .hajj-offer-title {
@@ -879,29 +879,62 @@
   }
 
   .hajj-groups-row {
-    grid-template-columns: 1fr;
-    max-width: 260px;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 10px;
+    padding: 4px 4px 10px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+  }
+
+  .hajj-groups-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hajj-group-card {
+    flex: 1;
+    min-width: 130px;
+    padding: 10px 12px;
   }
 
   .hajj-packages-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 16px;
   }
 
   .hajj-bottom-info {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .hajj-child-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
 
   .hajj-inclusions-grid {
     grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .hajj-inclusion-item {
+    padding: 10px 6px;
+  }
+
+  .hajj-incl-icon {
+    font-size: 18px;
+  }
+
+  .hajj-incl-text {
+    font-size: 11px;
+    word-break: break-word;
   }
 
   .hajj-offer-route-row {
     flex-direction: column;
+    align-items: center;
     gap: 8px;
   }
 
@@ -910,6 +943,7 @@
     text-align: center;
     gap: 14px;
     padding: 20px 16px;
+    border-radius: 16px;
   }
 
   .hajj-contact-sep {
@@ -928,6 +962,18 @@
     font-size: 12px;
     padding: 8px 20px;
   }
+
+  .hajj-branches {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 10px;
+    font-size: 12px;
+  }
+
+  .hajj-branch-sep {
+    display: none;
+  }
 }
 
 @media (max-width: 480px) {
@@ -943,12 +989,18 @@
     font-size: 14px;
   }
 
+  .hajj-child-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .hajj-inclusions-grid {
     grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
   }
 
   .hajj-airline-logos {
     flex-wrap: wrap;
     justify-content: center;
+    gap: 6px;
   }
 }

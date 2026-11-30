@@ -2,55 +2,104 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Voyage — Admin Panel</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Smart Voyage 2.0 — Admin CRM & Command Center</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg:#0f1117; --bg-card:#1a1d27; --bg-input:#22252f;
+      --bg:#0c0e14; --bg-card:#141722; --bg-input:#1c202d; --bg-card-alt:#181c2a;
       --gold:#c9a96e; --gold-dark:#a8884d;
-      --text:#e8e4dc; --text-sec:#8a867e; --text-muted:#5a5750;
-      --border:rgba(201,169,110,0.12); --border-hover:rgba(201,169,110,0.3);
-      --success:#34d399; --danger:#f87171;
-      --radius:10px;
+      --text:#ede9e1; --text-sec:#9c978e; --text-muted:#635f58;
+      --border:rgba(201,169,110,0.16); --border-hover:rgba(201,169,110,0.4);
+      --success:#34d399; --warning:#f59e0b; --danger:#f87171; --info:#60a5fa;
+      --radius:12px;
     }
     *{margin:0;padding:0;box-sizing:border-box;}
     body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
 
     /* Sidebar */
-    .sidebar{position:fixed;left:0;top:0;bottom:0;width:240px;background:var(--bg-card);
+    .sidebar{position:fixed;left:0;top:0;bottom:0;width:260px;background:var(--bg-card);
       border-right:1px solid var(--border);padding:24px 0;display:flex;flex-direction:column;z-index:100;}
-    .sidebar-logo{padding:0 24px 28px;font-size:18px;font-weight:700;letter-spacing:1px;
+    .sidebar-logo{padding:0 24px 24px;font-size:18px;font-weight:700;letter-spacing:1px;
       border-bottom:1px solid var(--border);margin-bottom:16px;}
     .sidebar-logo span{color:var(--gold);}
-    .sidebar-nav{flex:1;display:flex;flex-direction:column;gap:2px;padding:0 12px;}
+    .sidebar-badge{font-size:10px; background:rgba(201,169,110,0.15); color:var(--gold); padding:2px 6px; border-radius:4px; margin-left:6px; font-weight:600;}
+    .sidebar-nav{flex:1;display:flex;flex-direction:column;gap:4px;padding:0 12px;}
     .sidebar-link{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;
       color:var(--text-sec);text-decoration:none;font-size:14px;font-weight:500;transition:0.2s;}
-    .sidebar-link:hover,.sidebar-link.active{background:rgba(201,169,110,0.08);color:var(--gold);}
-    .sidebar-link.active{border-left:3px solid var(--gold);padding-left:13px;}
+    .sidebar-link:hover,.sidebar-link.active{background:rgba(201,169,110,0.1);color:var(--gold);}
+    .sidebar-link.active{border-left:3px solid var(--gold);padding-left:13px; font-weight:600;}
     .sidebar-back{padding:16px 24px;border-top:1px solid var(--border);margin-top:auto;}
-    .sidebar-back a{color:var(--text-sec);text-decoration:none;font-size:13px;transition:0.2s;}
+    .sidebar-back a{color:var(--text-sec);text-decoration:none;font-size:13px;transition:0.2s; display:flex; align-items:center; gap:6px;}
     .sidebar-back a:hover{color:var(--gold);}
 
     /* Main */
-    .main{margin-left:240px;padding:32px 40px;min-height:100vh;}
-    .main-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;}
+    .main{margin-left:260px;padding:32px 40px;min-height:100vh;}
+    .main-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px; flex-wrap:wrap; gap:16px;}
     .main-title{font-size:24px;font-weight:700;}
     .main-title span{color:var(--gold);}
+    .main-header-actions{display:flex; gap:12px; align-items:center;}
+
+    /* KPI Grid */
+    .kpi-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:28px;}
+    .kpi-card{background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:20px; display:flex; flex-direction:column; gap:6px;}
+    .kpi-label{font-size:12px; color:var(--text-sec); font-weight:600; text-transform:uppercase; letter-spacing:0.5px;}
+    .kpi-val{font-size:26px; font-weight:800; color:#fff; font-family:'Inter', sans-serif;}
+    .kpi-val.gold{color:var(--gold);}
+    .kpi-val.green{color:var(--success);}
+    .kpi-sub{font-size:12px; color:var(--text-muted);}
 
     /* Tabs */
-    .tabs{display:flex;gap:0;margin-bottom:32px;border-bottom:1px solid var(--border);}
+    .tabs{display:flex;gap:0;margin-bottom:28px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+    .tabs::-webkit-scrollbar{display:none;}
     .tab{padding:12px 24px;font-size:14px;font-weight:500;color:var(--text-sec);cursor:pointer;
-      border-bottom:2px solid transparent;transition:0.2s;background:none;border-top:none;border-left:none;border-right:none;}
+      border-bottom:2px solid transparent;transition:0.2s;background:none;border-top:none;border-left:none;border-right:none;white-space:nowrap;flex-shrink:0;}
     .tab:hover{color:var(--text);}
-    .tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+    .tab.active{color:var(--gold);border-bottom-color:var(--gold); font-weight:600;}
+
+    /* Panels */
+    .panel{display:none;}
+    .panel.active{display:block;}
 
     /* Cards */
     .card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
-      padding:28px;margin-bottom:24px;}
-    .card-title{font-size:16px;font-weight:600;margin-bottom:20px;display:flex;align-items:center;gap:8px;}
+      padding:24px;margin-bottom:24px;}
+    .card-title{font-size:16px;font-weight:600;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;}
     .card-title .badge{font-size:11px;background:rgba(201,169,110,0.15);color:var(--gold);
       padding:4px 10px;border-radius:20px;font-weight:500;}
+
+    /* Leads Table */
+    .table-responsive{overflow-x:auto;}
+    .leads-table{width:100%; border-collapse:collapse; text-align:left; font-size:13.5px;}
+    .leads-table th{background:rgba(255,255,255,0.03); padding:14px 16px; color:var(--text-sec); font-weight:600; border-bottom:1px solid var(--border); white-space:nowrap;}
+    .leads-table td{padding:16px; border-bottom:1px solid rgba(255,255,255,0.05); vertical-align:middle;}
+    .leads-table tr:hover td{background:rgba(201,169,110,0.03);}
+    .lead-pnr{font-family:'Courier New', monospace; font-weight:700; color:var(--gold); font-size:14px;}
+    .lead-name{font-weight:600; color:#fff;}
+    .lead-contact{font-size:12px; color:var(--text-sec);}
+    .lead-route{font-weight:600; color:#fff;}
+    .lead-flight-sub{font-size:12px; color:var(--text-sec);}
+    .lead-price{font-weight:700; color:var(--success);}
+    .lead-sedan-tag{font-size:11.5px; background:rgba(201,169,110,0.12); color:#e5dfd5; padding:3px 8px; border-radius:4px; display:inline-flex; align-items:center; gap:4px;}
+
+    /* Status Select */
+    .status-select{background:#11131c; border:1px solid rgba(255,255,255,0.15); color:#fff; padding:6px 10px; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; outline:none;}
+    .status-select.new{border-color:var(--warning); color:var(--warning);}
+    .status-select.quoted{border-color:var(--info); color:var(--info);}
+    .status-select.ticketed{border-color:var(--success); color:var(--success);}
+    .status-select.sedan_dispatched{border-color:var(--gold); color:var(--gold);}
+
+    /* Filter Bar */
+    .lead-filter-bar{display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap;}
+    .lead-pill{background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:var(--text-sec); padding:6px 14px; border-radius:20px; font-size:12px; font-weight:500; cursor:pointer; transition:0.2s;}
+    .lead-pill:hover,.lead-pill.active{background:var(--gold); color:#0c0e14; border-color:var(--gold); font-weight:600;}
+
+    /* Action Buttons */
+    .btn-action-group{display:flex; gap:6px; align-items:center;}
+    .btn-wa-action{background:rgba(37,211,102,0.15); border:1px solid rgba(37,211,102,0.3); color:#25d366; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px; transition:0.2s;}
+    .btn-wa-action:hover{background:#25d366; color:#0c0e14;}
+    .btn-view-action{background:rgba(201,169,110,0.12); border:1px solid rgba(201,169,110,0.25); color:var(--gold); padding:6px 12px; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; transition:0.2s;}
+    .btn-view-action:hover{background:var(--gold); color:#0c0e14;}
 
     /* Forms */
     .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
@@ -58,30 +107,29 @@
     .form-group{display:flex;flex-direction:column;gap:6px;}
     .form-label{font-size:13px;color:var(--text-sec);font-weight:500;}
     .form-input{background:var(--bg-input);border:1px solid var(--border);border-radius:8px;
-      padding:10px 14px;color:var(--text);font-size:14px;font-family:inherit;transition:0.2s;outline:none;}
+      padding:12px 14px;color:var(--text);font-size:14px;font-family:inherit;transition:0.2s;outline:none;}
     .form-input:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,169,110,0.1);}
     textarea.form-input{min-height:80px;resize:vertical;}
 
     /* Buttons */
-    .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 24px;border-radius:8px;
-      font-size:14px;font-weight:600;cursor:pointer;transition:0.2s;border:none;font-family:inherit;}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:8px;
+      font-size:13.5px;font-weight:600;cursor:pointer;transition:0.2s;border:none;font-family:inherit;}
     .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#0a0a0f;}
     .btn-gold:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(201,169,110,0.25);}
     .btn-outline{background:transparent;color:var(--gold);border:1px solid var(--border);}
     .btn-outline:hover{border-color:var(--gold);background:rgba(201,169,110,0.05);}
     .btn-danger{background:rgba(248,113,113,0.1);color:var(--danger);border:1px solid rgba(248,113,113,0.2);}
     .btn-danger:hover{background:rgba(248,113,113,0.15);}
-    .btn-row{display:flex;gap:12px;margin-top:20px;}
+    .btn-row{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;}
 
-    /* Deal item */
-    .deal-item{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:16px;align-items:center;
-      padding:16px 0;border-bottom:1px solid var(--border);}
-    .deal-item:last-child{border-bottom:none;}
-    .deal-route-text{font-weight:500;}
-    .deal-badge-text{font-size:13px;color:var(--text-sec);}
-    .deal-price-text{color:var(--gold);font-weight:600;}
-    .deal-actions{display:flex;gap:8px;}
-    .btn-sm{padding:6px 14px;font-size:12px;border-radius:6px;}
+    /* Details Drawer Modal */
+    .modal-backdrop{position:fixed; inset:0; background:rgba(0,0,0,0.7); backdrop-filter:blur(6px); z-index:999; opacity:0; visibility:hidden; transition:0.3s;}
+    .modal-backdrop.active{opacity:1; visibility:visible;}
+    .detail-modal{position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) scale(0.96); width:90%; max-width:700px; max-height:85vh; overflow-y:auto; background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:28px; color:#fff; z-index:1000; opacity:0; visibility:hidden; transition:0.3s;}
+    .detail-modal.active{transform:translate(-50%,-50%) scale(1); opacity:1; visibility:visible;}
+    .modal-header{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1px solid var(--border); padding-bottom:16px;}
+    .modal-close{background:transparent; border:none; color:var(--text-sec); font-size:20px; cursor:pointer;}
+    .modal-close:hover{color:#fff;}
 
     /* Toast */
     .toast{position:fixed;top:24px;right:24px;z-index:9999;padding:14px 24px;border-radius:10px;
@@ -89,18 +137,13 @@
       box-shadow:0 8px 32px rgba(0,0,0,0.3);transform:translateX(120%);transition:0.3s ease;display:flex;align-items:center;gap:8px;}
     .toast.show{transform:translateX(0);}
     .toast.success{border-color:rgba(52,211,153,0.3);color:var(--success);}
+    .toast.error{border-color:rgba(248,113,113,0.3);color:var(--danger);}
 
-    /* Panel Content */
-    .panel{display:none;}
-    .panel.active{display:block;}
-
-    /* Responsive */
     @media(max-width:768px){
       .sidebar{width:100%;height:auto;position:relative;border-right:none;border-bottom:1px solid var(--border);}
-      .sidebar-nav{flex-direction:row;overflow-x:auto;padding:0 12px;gap:4px;}
-      .main{margin-left:0;padding:24px 16px;}
-      .form-row{grid-template-columns:1fr;}
-      .deal-item{grid-template-columns:1fr;gap:8px;}
+      .sidebar-nav{flex-direction:row;overflow-x:auto;padding:0 12px 12px;gap:4px;scrollbar-width:none;}
+      .main{margin-left:0;padding:20px 16px;}
+      .kpi-grid{grid-template-columns:1fr 1fr;}
     }
   </style>
 </head>
@@ -108,9 +151,10 @@
 
   <!-- SIDEBAR -->
   <aside class="sidebar">
-    <div class="sidebar-logo">SMART<span>VOYAGE</span> Admin</div>
+    <div class="sidebar-logo">SMART<span>VOYAGE</span> <span class="sidebar-badge">v2.0 CRM</span></div>
     <nav class="sidebar-nav">
-      <a href="#" class="sidebar-link active" data-panel="premium-content">✈ Premium Content</a>
+      <a href="#" class="sidebar-link active" data-panel="leads-crm">🎯 Live Leads & Bookings</a>
+      <a href="#" class="sidebar-link" data-panel="premium-content">✈ Premium Content</a>
       <a href="#" class="sidebar-link" data-panel="economy-deals">💰 Economy Deals</a>
       <a href="#" class="sidebar-link" data-panel="premium-destinations">🗺 Destinations</a>
       <a href="#" class="sidebar-link" data-panel="settings">⚙ Settings</a>
@@ -123,18 +167,90 @@
   <!-- MAIN -->
   <div class="main">
     <div class="main-header">
-      <div class="main-title">Admin <span>Dashboard</span></div>
+      <div class="main-title">Admin <span>Command Center</span></div>
+      <div class="main-header-actions">
+        <button class="btn btn-outline" id="btn-refresh-leads">🔄 Refresh Leads</button>
+        <button class="btn btn-gold" onclick="window.open('premium.html','_blank')">👁 View Live Website</button>
+      </div>
     </div>
 
+    <!-- KPI Metric Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Inbound Leads</div>
+        <div class="kpi-val" id="kpi-total-leads">0</div>
+        <div class="kpi-sub">Verified inquiries</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pipeline Wholesale Volume</div>
+        <div class="kpi-val gold" id="kpi-total-revenue">₹0</div>
+        <div class="kpi-sub">Negotiated consolidator fares</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Wholesale Savings Provided</div>
+        <div class="kpi-val green" id="kpi-total-savings">₹0</div>
+        <div class="kpi-sub">Compared to retail GDS</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Luxury Sedans Scheduled</div>
+        <div class="kpi-val" id="kpi-total-sedan">0</div>
+        <div class="kpi-sub">Private airport chauffeurs</div>
+      </div>
+    </div>
+
+    <!-- Tabs Navigation -->
     <div class="tabs">
-      <button class="tab active" data-panel="premium-content">Premium Page</button>
+      <button class="tab active" data-panel="leads-crm">🎯 Live Leads CRM</button>
+      <button class="tab" data-panel="premium-content">Premium Page Content</button>
       <button class="tab" data-panel="economy-deals">Economy Deals</button>
       <button class="tab" data-panel="premium-destinations">Destinations</button>
       <button class="tab" data-panel="settings">Settings</button>
     </div>
 
+    <!-- =========================================================================
+         PANEL 1: LIVE LEADS & BOOKINGS CRM
+         ========================================================================= -->
+    <div class="panel active" id="panel-leads-crm">
+      <div class="card">
+        <div class="card-title">
+          <span>Inbound Booking Pipeline</span>
+          <span class="badge" id="crm-active-count">Live</span>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="lead-filter-bar">
+          <button class="lead-pill active" data-status="all">All Leads (<span id="count-status-all">0</span>)</button>
+          <button class="lead-pill" data-status="new">New Inbound (<span id="count-status-new">0</span>)</button>
+          <button class="lead-pill" data-status="quoted">Quoted (<span id="count-status-quoted">0</span>)</button>
+          <button class="lead-pill" data-status="ticketed">Ticket Issued (<span id="count-status-ticketed">0</span>)</button>
+          <button class="lead-pill" data-status="sedan_dispatched">Sedan Dispatched (<span id="count-status-sedan">0</span>)</button>
+        </div>
+
+        <!-- Table -->
+        <div class="table-responsive">
+          <table class="leads-table">
+            <thead>
+              <tr>
+                <th>PNR</th>
+                <th>Lead Passenger</th>
+                <th>Flight Corridor</th>
+                <th>Class & Pax</th>
+                <th>Wholesale Value</th>
+                <th>Luxury Sedan</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="leads-table-body">
+              <tr><td colspan="8" style="text-align:center; padding:30px; color:#888;">Loading live leads...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
     <!-- PANEL: Premium Content -->
-    <div class="panel active" id="panel-premium-content">
+    <div class="panel" id="panel-premium-content">
       <div class="card">
         <div class="card-title">Hero Section <span class="badge">Premium</span></div>
         <div class="form-row full">
@@ -151,67 +267,9 @@
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">Special Offer <span class="badge">Singapore Airlines</span></div>
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">Airline Name</label>
-            <input type="text" class="form-input" id="adm-offer-airline" value="Singapore Airlines">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Offer Title</label>
-            <input type="text" class="form-input" id="adm-offer-title" value="Business & First Class">
-          </div>
-        </div>
-        <div id="adm-routes-container">
-          <div class="form-row" data-route="0">
-            <div class="form-group"><label class="form-label">Route 1</label>
-              <input type="text" class="form-input adm-route" value="India ⇄ Singapore"></div>
-          </div>
-          <div class="form-row" data-route="1">
-            <div class="form-group"><label class="form-label">Route 2</label>
-              <input type="text" class="form-input adm-route" value="India ⇄ London"></div>
-          </div>
-          <div class="form-row" data-route="2">
-            <div class="form-group"><label class="form-label">Route 3</label>
-              <input type="text" class="form-input adm-route" value="London ⇄ USA"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Premium Benefits</div>
-        <div id="adm-benefits-container">
-          <div class="form-row" data-benefit="0">
-            <div class="form-group"><label class="form-label">Benefit 1 Title</label>
-              <input type="text" class="form-input adm-benefit-title" value="Complimentary Luxury Sedan"></div>
-            <div class="form-group"><label class="form-label">Description</label>
-              <input type="text" class="form-input adm-benefit-desc" value="Airport pickup & drop in a premium sedan — included with every booking."></div>
-          </div>
-          <div class="form-row" data-benefit="1">
-            <div class="form-group"><label class="form-label">Benefit 2 Title</label>
-              <input type="text" class="form-input adm-benefit-title" value="Up to 25% Off Market Price"></div>
-            <div class="form-group"><label class="form-label">Description</label>
-              <input type="text" class="form-input adm-benefit-desc" value="Exclusive negotiated rates that you won't find on any public platform."></div>
-          </div>
-          <div class="form-row" data-benefit="2">
-            <div class="form-group"><label class="form-label">Benefit 3 Title</label>
-              <input type="text" class="form-input adm-benefit-title" value="Personalized Booking Support"></div>
-            <div class="form-group"><label class="form-label">Description</label>
-              <input type="text" class="form-input adm-benefit-desc" value="A dedicated travel concierge to handle every detail of your journey."></div>
-          </div>
-          <div class="form-row" data-benefit="3">
-            <div class="form-group"><label class="form-label">Benefit 4 Title</label>
-              <input type="text" class="form-input adm-benefit-title" value="First Class Upgrade"></div>
-            <div class="form-group"><label class="form-label">Description</label>
-              <input type="text" class="form-input adm-benefit-desc" value="Lucky customers receive a complimentary upgrade to First Class."></div>
-          </div>
-        </div>
-      </div>
-
       <div class="btn-row">
         <button class="btn btn-gold" id="save-premium">💾 Save Changes</button>
-        <button class="btn btn-outline" id="preview-premium" onclick="window.open('premium.html','_blank')">👁 Preview</button>
+        <button class="btn btn-outline" onclick="window.open('premium.html','_blank')">👁 Preview</button>
       </div>
     </div>
 
@@ -226,41 +284,10 @@
             <div><input type="text" class="form-input adm-deal-badge" value="Hot Deal" style="width:100%"></div>
             <div class="deal-actions"><button class="btn btn-danger btn-sm" onclick="this.closest('.deal-item').remove()">✕</button></div>
           </div>
-          <div class="deal-item" data-deal="1">
-            <div><input type="text" class="form-input adm-deal-route" value="Mumbai → Delhi" style="width:100%"></div>
-            <div><input type="text" class="form-input adm-deal-price" value="₹4,999" style="width:100%"></div>
-            <div><input type="text" class="form-input adm-deal-badge" value="Popular" style="width:100%"></div>
-            <div class="deal-actions"><button class="btn btn-danger btn-sm" onclick="this.closest('.deal-item').remove()">✕</button></div>
-          </div>
-          <div class="deal-item" data-deal="2">
-            <div><input type="text" class="form-input adm-deal-route" value="Mumbai → Kerala" style="width:100%"></div>
-            <div><input type="text" class="form-input adm-deal-price" value="₹3,999" style="width:100%"></div>
-            <div><input type="text" class="form-input adm-deal-badge" value="Best Value" style="width:100%"></div>
-            <div class="deal-actions"><button class="btn btn-danger btn-sm" onclick="this.closest('.deal-item').remove()">✕</button></div>
-          </div>
-          <div class="deal-item" data-deal="3">
-            <div><input type="text" class="form-input adm-deal-route" value="Mumbai → Srinagar" style="width:100%"></div>
-            <div><input type="text" class="form-input adm-deal-price" value="₹5,499" style="width:100%"></div>
-            <div><input type="text" class="form-input adm-deal-badge" value="Scenic" style="width:100%"></div>
-            <div class="deal-actions"><button class="btn btn-danger btn-sm" onclick="this.closest('.deal-item').remove()">✕</button></div>
-          </div>
-          <div class="deal-item" data-deal="4">
-            <div><input type="text" class="form-input adm-deal-route" value="Mumbai → Jaipur" style="width:100%"></div>
-            <div><input type="text" class="form-input adm-deal-price" value="₹4,499" style="width:100%"></div>
-            <div><input type="text" class="form-input adm-deal-badge" value="Trending" style="width:100%"></div>
-            <div class="deal-actions"><button class="btn btn-danger btn-sm" onclick="this.closest('.deal-item').remove()">✕</button></div>
-          </div>
-          <div class="deal-item" data-deal="5">
-            <div><input type="text" class="form-input adm-deal-route" value="Mumbai → Muscat" style="width:100%"></div>
-            <div><input type="text" class="form-input adm-deal-price" value="₹9,999" style="width:100%"></div>
-            <div><input type="text" class="form-input adm-deal-badge" value="International" style="width:100%"></div>
-            <div class="deal-actions"><button class="btn btn-danger btn-sm" onclick="this.closest('.deal-item').remove()">✕</button></div>
-          </div>
         </div>
       </div>
       <div class="btn-row">
         <button class="btn btn-gold" id="save-economy">💾 Save Deals</button>
-        <button class="btn btn-outline" onclick="window.open('economy.html','_blank')">👁 Preview Economy Page</button>
       </div>
     </div>
 
@@ -275,30 +302,17 @@
             <div class="form-group"><label class="form-label">Price</label>
               <input type="text" class="form-input adm-dest-price" value="₹42,999"></div>
           </div>
-          <div class="form-row" data-dest="1">
-            <div class="form-group"><label class="form-label">Name</label>
-              <input type="text" class="form-input adm-dest-name" value="London"></div>
-            <div class="form-group"><label class="form-label">Price</label>
-              <input type="text" class="form-input adm-dest-price" value="₹89,999"></div>
-          </div>
-          <div class="form-row" data-dest="2">
-            <div class="form-group"><label class="form-label">Name</label>
-              <input type="text" class="form-input adm-dest-name" value="New York"></div>
-            <div class="form-group"><label class="form-label">Price</label>
-              <input type="text" class="form-input adm-dest-price" value="₹1,49,999"></div>
-          </div>
         </div>
       </div>
       <div class="btn-row">
         <button class="btn btn-gold" id="save-destinations">💾 Save Destinations</button>
-        <button class="btn btn-outline" onclick="window.open('premium.html#p-destinations','_blank')">👁 Preview</button>
       </div>
     </div>
 
     <!-- PANEL: Settings -->
     <div class="panel" id="panel-settings">
       <div class="card">
-        <div class="card-title">WhatsApp Configuration <span class="badge">Both Pages</span></div>
+        <div class="card-title">WhatsApp & Concierge Configuration</div>
         <div class="form-row">
           <div class="form-group">
             <label class="form-label">WhatsApp Number (with country code, no +)</label>
@@ -322,12 +336,22 @@
 
   </div>
 
+  <!-- Lead Detail Modal -->
+  <div class="modal-backdrop" id="detail-modal-backdrop"></div>
+  <div class="detail-modal" id="detail-modal">
+    <div class="modal-header">
+      <h3 style="font-size:18px; font-weight:700;">Booking Lead Details (<span id="dm-pnr" style="color:var(--gold);"></span>)</h3>
+      <button class="modal-close" id="dm-close">✕</button>
+    </div>
+    <div id="dm-body"></div>
+  </div>
+
   <!-- Toast -->
   <div class="toast" id="toast"></div>
 
   <script src="data.js"></script>
   <script>
-    // ===== Admin Panel Logic =====
+    // ===== Admin Tabs & Panel Switcher =====
     const panels = document.querySelectorAll('.panel');
     const tabs = document.querySelectorAll('.tab');
     const sidebarLinks = document.querySelectorAll('.sidebar-link');
@@ -342,6 +366,8 @@
       if (tab) tab.classList.add('active');
       const link = document.querySelector(`.sidebar-link[data-panel="${panelId}"]`);
       if (link) link.classList.add('active');
+
+      if (panelId === 'leads-crm') loadLiveLeads();
     }
 
     tabs.forEach(t => t.addEventListener('click', () => switchPanel(t.dataset.panel)));
@@ -358,137 +384,233 @@
       setTimeout(() => toast.classList.remove('show'), 2500);
     }
 
-    // Deep merge helper
-    function deepMerge(target, source) {
-      const out = Object.assign({}, target);
-      for (const key of Object.keys(source)) {
-        if (source[key] && typeof source[key] === 'object' && !Array.isArray(source[key])) {
-          out[key] = deepMerge(out[key] || {}, source[key]);
-        } else if (!(key in out)) {
-          out[key] = source[key];
+    function formatINR(val) {
+      if (!val) return '₹0';
+      return '₹' + Number(val).toLocaleString('en-IN');
+    }
+
+    // ===== LIVE LEADS CRM LOGIC =====
+    let allLeads = [];
+    let currentFilter = 'all';
+
+    async function loadLiveLeads() {
+      const tableBody = document.getElementById('leads-table-body');
+      try {
+        const res = await fetch('/api/admin/leads');
+        const data = await res.json();
+        if (!data.success) throw new Error(data.error || 'Failed to fetch leads');
+
+        allLeads = data.leads || [];
+
+        // Update KPIs
+        document.getElementById('kpi-total-leads').textContent = data.stats.totalLeads;
+        document.getElementById('kpi-total-revenue').textContent = formatINR(data.stats.totalRevenue);
+        document.getElementById('kpi-total-savings').textContent = formatINR(data.stats.totalSavingsGiven);
+        document.getElementById('kpi-total-sedan').textContent = data.stats.sedanTransfers;
+
+        // Update filter counts
+        updateStatusCounts();
+
+        // Render Table
+        renderLeadsTable();
+      } catch (err) {
+        console.error('Failed to load leads:', err);
+        if (tableBody) {
+          tableBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px; color:#f87171;">Error connecting to API server: ${err.message}</td></tr>`;
         }
       }
-      return out;
     }
 
-    // Load data with safe fallback
-    let data;
-    try {
-      const raw = loadSVData();
-      data = deepMerge(raw, DEFAULT_DATA);
-    } catch(e) {
-      data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    function updateStatusCounts() {
+      const counts = { all: allLeads.length, new: 0, quoted: 0, ticketed: 0, sedan_dispatched: 0 };
+      allLeads.forEach(l => {
+        if (counts[l.status] !== undefined) counts[l.status]++;
+      });
+      document.getElementById('count-status-all').textContent = counts.all;
+      document.getElementById('count-status-new').textContent = counts.new;
+      document.getElementById('count-status-quoted').textContent = counts.quoted;
+      document.getElementById('count-status-ticketed').textContent = counts.ticketed;
+      document.getElementById('count-status-sedan').textContent = counts.sedan_dispatched;
     }
 
-    // Populate fields safely
-    try {
-      if (data.premium && data.premium.hero) {
-        const hl = document.getElementById('adm-hero-headline');
-        if (hl) hl.value = (data.premium.hero.headline || '').replace('\n', ' ');
-        const sub = document.getElementById('adm-hero-sub');
-        if (sub) sub.value = data.premium.hero.subheadline || '';
+    function renderLeadsTable() {
+      const tableBody = document.getElementById('leads-table-body');
+      if (!tableBody) return;
+
+      const filtered = currentFilter === 'all' ? allLeads : allLeads.filter(l => l.status === currentFilter);
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:30px; color:#888;">No leads found in this view.</td></tr>`;
+        return;
       }
-      if (data.premium && data.premium.specialOffer) {
-        const airline = document.getElementById('adm-offer-airline');
-        if (airline) airline.value = data.premium.specialOffer.airline || '';
-        const title = document.getElementById('adm-offer-title');
-        if (title) title.value = data.premium.specialOffer.title || '';
-      }
-      if (data.whatsappNumber) {
-        const wn = document.getElementById('adm-wa-number');
-        if (wn) wn.value = data.whatsappNumber;
-        const wm = document.getElementById('adm-wa-message');
-        if (wm) wm.value = data.whatsappMessage || '';
-      }
-    } catch(e) { console.warn('Admin load error:', e); }
 
-    // Save premium
-    document.getElementById('save-premium')?.addEventListener('click', () => {
-      try {
-        const d = deepMerge(loadSVData(), DEFAULT_DATA);
-        d.premium.hero.headline = document.getElementById('adm-hero-headline')?.value || '';
-        d.premium.hero.subheadline = document.getElementById('adm-hero-sub')?.value || '';
-        d.premium.specialOffer.airline = document.getElementById('adm-offer-airline')?.value || '';
-        d.premium.specialOffer.title = document.getElementById('adm-offer-title')?.value || '';
-        const routes = document.querySelectorAll('.adm-route');
-        d.premium.specialOffer.routes = Array.from(routes).map(r => ({ label: r.value }));
-        const titles = document.querySelectorAll('.adm-benefit-title');
-        const descs = document.querySelectorAll('.adm-benefit-desc');
-        d.premium.benefits = Array.from(titles).map((t, i) => ({
-          icon: (d.premium.benefits && d.premium.benefits[i]?.icon) || '✨',
-          title: t.value,
-          description: descs[i]?.value || '',
-        }));
-        saveSVData(d);
-        showToast('Premium content saved successfully!');
-      } catch(e) { showToast('Error saving: ' + e.message, 'error'); }
+      tableBody.innerHTML = filtered.map(lead => {
+        const leadPax = (lead.passengers && lead.passengers[0]) || {};
+        const flight = lead.flight || {};
+        const sedan = lead.sedanTransfer || {};
+        const wholesaleVal = flight.finalTotal || flight.totalWholesale || (flight.pricePerPax * (lead.passengers?.length || 1));
+        const waPhone = (leadPax.phone || '917738836277').replace(/[^0-9]/g, '');
+        const waMsg = encodeURIComponent(`Hi ${leadPax.title || ''} ${leadPax.firstName || ''}, this is Smart Voyage VIP Concierge regarding your booking reference ${lead.pnr} for ${flight.airline || ''} (${flight.from} → ${flight.to}). Your negotiated wholesale fare is confirmed at ${formatINR(wholesaleVal)} with complimentary ${sedan.vehicleClass || 'Sedan'} transfer. Let me know if you would like me to issue your tickets.`);
+
+        return `
+          <tr>
+            <td><span class="lead-pnr">${lead.pnr}</span></td>
+            <td>
+              <div class="lead-name">${leadPax.title || ''} ${leadPax.firstName || 'Traveler'} ${leadPax.lastName || ''}</div>
+              <div class="lead-contact">📞 ${leadPax.phone || 'N/A'} · ✉ ${leadPax.email || 'N/A'}</div>
+            </td>
+            <td>
+              <div class="lead-route">${flight.fromCity || flight.from || 'BOM'} ➔ ${flight.toCity || flight.to || 'LHR'}</div>
+              <div class="lead-flight-sub">${flight.airline || 'Emirates'} ${flight.flightNumber || ''} (${flight.departDate || 'Direct'})</div>
+            </td>
+            <td>
+              <strong>${flight.tier || flight.cabinClass || 'Business'}</strong>
+              <div class="lead-flight-sub">${(lead.passengers && lead.passengers.length) || 1} Passenger(s)</div>
+            </td>
+            <td><span class="lead-price">${formatINR(wholesaleVal)}</span></td>
+            <td>
+              <span class="lead-sedan-tag">🚘 ${sedan.vehicleClass || 'Mercedes E-Class'}</span>
+            </td>
+            <td>
+              <select class="status-select ${lead.status}" data-lead-id="${lead.id}">
+                <option value="new" ${lead.status === 'new' ? 'selected' : ''}>New Inbound</option>
+                <option value="quoted" ${lead.status === 'quoted' ? 'selected' : ''}>Quoted</option>
+                <option value="ticketed" ${lead.status === 'ticketed' ? 'selected' : ''}>Ticket Issued</option>
+                <option value="sedan_dispatched" ${lead.status === 'sedan_dispatched' ? 'selected' : ''}>Sedan Dispatched</option>
+                <option value="completed" ${lead.status === 'completed' ? 'selected' : ''}>Completed</option>
+              </select>
+            </td>
+            <td>
+              <div class="btn-action-group">
+                <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn-wa-action" title="Send WhatsApp Quote">💬 Quote</a>
+                <button class="btn-view-action" data-lead-id="${lead.id}">🔍 Details</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Bind status changes
+      tableBody.querySelectorAll('.status-select').forEach(sel => {
+        sel.addEventListener('change', async () => {
+          const leadId = sel.dataset.leadId;
+          const newStatus = sel.value;
+          sel.className = `status-select ${newStatus}`;
+          try {
+            const res = await fetch(`/api/admin/leads/${leadId}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ status: newStatus })
+            });
+            const data = await res.json();
+            if (data.success) {
+              showToast(`Lead ${leadId} updated to "${newStatus}"!`);
+              loadLiveLeads();
+            }
+          } catch (e) {
+            showToast('Update failed: ' + e.message, 'error');
+          }
+        });
+      });
+
+      // Bind View Details
+      tableBody.querySelectorAll('.btn-view-action').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const leadId = btn.dataset.leadId;
+          const lead = allLeads.find(l => l.id === leadId);
+          if (lead) openLeadDetails(lead);
+        });
+      });
+    }
+
+    // Lead Filter Pills
+    document.querySelectorAll('.lead-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.lead-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        currentFilter = pill.dataset.status;
+        renderLeadsTable();
+      });
     });
 
-    // Save economy deals
-    document.getElementById('save-economy')?.addEventListener('click', () => {
-      try {
-        const d = deepMerge(loadSVData(), DEFAULT_DATA);
-        const items = document.querySelectorAll('#adm-deals-list .deal-item');
-        d.economy = d.economy || {};
-        d.economy.deals = Array.from(items).map(item => ({
-          route: item.querySelector('.adm-deal-route')?.value || '',
-          price: item.querySelector('.adm-deal-price')?.value || '',
-          badge: item.querySelector('.adm-deal-badge')?.value || '',
-        }));
-        saveSVData(d);
-        showToast('Economy deals saved!');
-      } catch(e) { showToast('Error saving: ' + e.message, 'error'); }
+    // Refresh button
+    document.getElementById('btn-refresh-leads')?.addEventListener('click', () => {
+      loadLiveLeads();
+      showToast('Leads refreshed!');
     });
 
-    // Save destinations
-    document.getElementById('save-destinations')?.addEventListener('click', () => {
-      try {
-        const d = deepMerge(loadSVData(), DEFAULT_DATA);
-        const names = document.querySelectorAll('.adm-dest-name');
-        const prices = document.querySelectorAll('.adm-dest-price');
-        d.premium.destinations = Array.from(names).map((n, i) => ({
-          name: n.value,
-          from: prices[i]?.value || '',
-          image: (d.premium.destinations && d.premium.destinations[i]?.image) || '',
-          class: (d.premium.destinations && d.premium.destinations[i]?.class) || 'Business Class',
-        }));
-        saveSVData(d);
-        showToast('Destinations saved!');
-      } catch(e) { showToast('Error saving: ' + e.message, 'error'); }
-    });
+    // Lead Details Modal
+    const detailModal = document.getElementById('detail-modal');
+    const detailBackdrop = document.getElementById('detail-modal-backdrop');
+    const dmClose = document.getElementById('dm-close');
 
-    // Save settings
-    document.getElementById('save-settings')?.addEventListener('click', () => {
-      try {
-        const d = deepMerge(loadSVData(), DEFAULT_DATA);
-        d.whatsappNumber = document.getElementById('adm-wa-number')?.value || '';
-        d.whatsappMessage = document.getElementById('adm-wa-message')?.value || '';
-        saveSVData(d);
-        showToast('Settings saved!');
-      } catch(e) { showToast('Error saving: ' + e.message, 'error'); }
-    });
+    function openLeadDetails(lead) {
+      document.getElementById('dm-pnr').textContent = lead.pnr;
+      const dmBody = document.getElementById('dm-body');
+      const flight = lead.flight || {};
+      const sedan = lead.sedanTransfer || {};
 
-    // Reset
-    document.getElementById('reset-data')?.addEventListener('click', () => {
-      if (confirm('Reset all data to defaults? This cannot be undone.')) {
-        resetSVData();
-        showToast('All data reset to defaults. Refreshing...');
-        setTimeout(() => location.reload(), 1000);
-      }
-    });
+      const paxHtml = (lead.passengers || []).map((p, i) => `
+        <div style="background:#1c202d; padding:14px; border-radius:8px; margin-bottom:10px; font-size:13px;">
+          <strong style="color:var(--gold);">Passenger ${i+1}: ${p.title || ''} ${p.firstName} ${p.lastName}</strong><br>
+          DOB: ${p.dob || 'N/A'} | Nationality: ${p.nationality || 'Indian'}<br>
+          Passport No: <strong style="color:#fff;">${p.passportNo || 'N/A'}</strong> (Expires: ${p.passportExpiry || 'N/A'})<br>
+          ${p.frequentFlyer ? `FFP: ${p.frequentFlyer}<br>` : ''}
+          ${p.email ? `Email: ${p.email} | Phone: ${p.phone}` : ''}
+        </div>
+      `).join('');
 
-    // Export
-    document.getElementById('export-data')?.addEventListener('click', () => {
-      try {
-        const d = loadSVData();
-        const blob = new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url; a.download = 'smartvoyage-data.json'; a.click();
-        URL.revokeObjectURL(url);
-        showToast('Data exported!');
-      } catch(e) { showToast('Error exporting: ' + e.message, 'error'); }
-    });
+      dmBody.innerHTML = `
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; font-size:13.5px;">
+          <div><strong style="color:var(--text-sec);">Flight:</strong> ${flight.airline} ${flight.flightNumber} (${flight.from} → ${flight.to})</div>
+          <div><strong style="color:var(--text-sec);">Cabin Tier:</strong> ${flight.tier || 'Business Class'}</div>
+          <div><strong style="color:var(--text-sec);">Dates:</strong> Depart: ${flight.departDate || 'N/A'} ${flight.returnDate ? `| Return: ${flight.returnDate}` : ''}</div>
+          <div><strong style="color:var(--text-sec);">Wholesale Fare:</strong> <span style="color:var(--success); font-weight:700;">${formatINR(flight.finalTotal || flight.totalWholesale)}</span></div>
+        </div>
+
+        <h4 style="font-size:14px; margin-bottom:10px; color:#fff;">Travelers Information:</h4>
+        ${paxHtml}
+
+        <h4 style="font-size:14px; margin:16px 0 8px; color:#fff;">Chauffeur Sedan Transfer Details:</h4>
+        <div style="background:#1c202d; padding:14px; border-radius:8px; font-size:13px; line-height:1.5;">
+          <strong>Vehicle:</strong> ${sedan.vehicleClass || 'Mercedes-Benz E-Class'}<br>
+          <strong>Pickup Time:</strong> ${sedan.pickupDate || flight.departDate} at ${sedan.pickupTime || '01:30'}<br>
+          <strong>Doorstep Address:</strong> ${sedan.pickupAddress || 'None provided'}<br>
+          <strong>Luggage Count:</strong> ${sedan.luggageCount || 2} bags<br>
+          <strong>Special Instructions:</strong> ${sedan.specialInstructions || 'None'}
+        </div>
+
+        <div style="margin-top:20px; text-align:right;">
+          <button class="btn btn-gold" id="btn-dm-status-toggle">Mark as Ticket Issued</button>
+        </div>
+      `;
+
+      document.getElementById('btn-dm-status-toggle')?.addEventListener('click', async () => {
+        await fetch(`/api/admin/leads/${lead.id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: 'ticketed' })
+        });
+        showToast('Status updated to Ticket Issued!');
+        closeLeadDetails();
+        loadLiveLeads();
+      });
+
+      detailBackdrop?.classList.add('active');
+      detailModal?.classList.add('active');
+    }
+
+    function closeLeadDetails() {
+      detailBackdrop?.classList.remove('active');
+      detailModal?.classList.remove('active');
+    }
+
+    dmClose?.addEventListener('click', closeLeadDetails);
+    detailBackdrop?.addEventListener('click', closeLeadDetails);
+
+    // Initial Load
+    loadLiveLeads();
+    setInterval(loadLiveLeads, 30000); // Auto-refresh leads every 30s
   </script>
 </body>
 </html>

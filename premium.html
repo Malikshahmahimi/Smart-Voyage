@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description"
     content="Smart Voyage Premium — Exclusive Business & First Class flight deals. Luxury sedan pickup, up to 25% off market prices, personalized concierge service.">
   <title>Smart Voyage Premium — Business & First Class Flight Deals</title>
@@ -28,10 +28,17 @@
     </svg>
   </div> -->
 
+  <!-- FLOATING GLASS TOGGLE -->
+  <div class="glass-toggle" id="class-toggle" data-active="business">
+    <a href="premium.html" class="glass-toggle-btn active">Business</a>
+    <a href="economy.html" class="glass-toggle-btn">Economy</a>
+    <div class="glass-toggle-slider"></div>
+  </div>
+
   <!-- HERO (No navbar - clean full-screen like business-class.com) -->
   <section class="p-hero" id="p-hero">
     <div class="p-hero-bg">
-      <video autoplay muted loop playsinline preload="auto" poster="images/premium-hero-bg.png"
+      <video autoplay muted loop playsinline preload="auto"
         id="hero-video" disableRemotePlayback disablePictureInPicture>
         <source src="images/video.mp4" type="video/mp4">
       </video>
@@ -50,6 +57,10 @@
         </svg>
       </a>
       <div class="p-topbar-right">
+        <button class="p-topbar-manage-btn" id="open-manage-booking-btn" aria-label="Manage Booking">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>Manage Booking</span>
+        </button>
         <a href="tel:+917738836277" class="p-topbar-phone">
           <span class="p-topbar-phone-label">24/7 DEALS</span>
           <span class="p-topbar-phone-num">IND +91 7738836277</span>
@@ -392,15 +403,99 @@
     </div>
   </section>
 
-  <!-- MOBILE NAV -->
-  <div class="p-mobile-nav" id="p-mobile-nav">
-    <button class="p-mobile-close" id="p-mobile-close">✕</button>
-    <a href="#p-hero" class="p-mob-link">Home</a>
-    <a href="#p-deals" class="p-mob-link">Deals</a>
-    <a href="#p-offer" class="p-mob-link">About</a>
-    <a href="#p-faq" class="p-mob-link">FAQ</a>
-    <a href="#p-contact" class="p-mob-link">Contact</a>
-    <a href="https://wa.me/917738836277" target="_blank" class="p-mob-link">Book Now →</a>
+  <!-- FLIGHT SEARCH RESULTS FEED SECTION -->
+  <section class="p-flight-results-section" id="flight-results-view" style="display:none;">
+    <div class="container">
+      <div class="p-results-header">
+        <div class="p-results-title-group">
+          <div class="p-results-eyebrow"><span class="sv-pulse-dot"></span> UNPUBLISHED WHOLESALE FARES FOUND</div>
+          <h2 class="p-results-main-title" id="results-route-title">Mumbai (BOM) → London (LHR)</h2>
+          <p class="p-results-subtitle" id="results-meta-subtitle">Business Class · 1 Traveler · Guaranteed Chauffeur Sedan Included</p>
+        </div>
+        <div class="p-results-header-actions">
+          <button class="p-btn-modify-search" id="btn-modify-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            <span>Modify Search</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Filters Bar -->
+      <div class="p-results-filter-bar">
+        <div class="p-filter-pills" id="airline-filter-pills">
+          <button class="p-filter-pill active" data-airline="all">All Airlines (<span id="pill-count-all">0</span>)</button>
+        </div>
+        <div class="p-filter-sort-wrap">
+          <label for="results-sort-select">Sort by:</label>
+          <select id="results-sort-select" class="p-filter-select">
+            <option value="price-asc">Wholesale Price: Lowest First</option>
+            <option value="savings-desc">Maximum Savings (%)</option>
+            <option value="duration-asc">Fastest Flight Time</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active Guarantee Banner -->
+      <div class="p-results-guarantee-banner">
+        <div class="p-guarantee-badge">🚘 COMPLIMENTARY LUXURY SEDAN</div>
+        <div class="p-guarantee-text">
+          Every Business & First Class booking includes <strong>private chauffeur airport pickup & drop</strong> (Mercedes E-Class / BMW 5-Series) + full <strong>VIP Lounge Access</strong>.
+        </div>
+      </div>
+
+      <!-- Results Feed List -->
+      <div class="p-results-list" id="flight-results-list">
+        <!-- Dynamic Flight Cards Injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- MOBILE NAV DRAWER -->
+  <div class="p-mobile-nav-backdrop" id="p-mobile-nav-backdrop"></div>
+  <div class="p-mobile-nav" id="p-mobile-nav" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="p-mob-nav-header">
+      <a href="#" class="p-topbar-logo">
+        <div class="nav-logo-text">SMART<span>VOYAGE</span></div>
+        <svg class="nav-logo-plane" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)"
+          stroke-width="1.5">
+          <path d="M22 2L11 13" />
+          <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+        </svg>
+      </a>
+      <button class="p-mobile-close" id="p-mobile-close" aria-label="Close menu">✕</button>
+    </div>
+
+    <div class="p-mob-nav-body">
+      <div class="p-mob-class-switch">
+        <a href="premium.html" class="p-mob-switch-btn active">Business</a>
+        <a href="economy.html" class="p-mob-switch-btn">Economy</a>
+      </div>
+
+      <nav class="p-mob-nav-links">
+        <a href="#p-hero" class="p-mob-link"><span class="p-mob-link-icon">✈</span> Home</a>
+        <a href="#" class="p-mob-link" id="p-mob-manage-link"><span class="p-mob-link-icon">📋</span> Manage Booking / E-Ticket</a>
+        <a href="#p-mobile-booking" class="p-mob-link"><span class="p-mob-link-icon">🔍</span> Search Flights</a>
+        <a href="#p-deals" class="p-mob-link"><span class="p-mob-link-icon">💎</span> Exclusive Deals</a>
+        <a href="#p-destinations" class="p-mob-link"><span class="p-mob-link-icon">🌍</span> Destinations</a>
+        <a href="#hajj-offer" class="p-mob-link"><span class="p-mob-link-icon">🕌</span> Hajj & Umrah</a>
+        <a href="#p-reviews" class="p-mob-link"><span class="p-mob-link-icon">★</span> Reviews</a>
+        <a href="#p-benefits" class="p-mob-link"><span class="p-mob-link-icon">🚘</span> Luxury Perks</a>
+        <a href="#p-faq" class="p-mob-link"><span class="p-mob-link-icon">❓</span> FAQ</a>
+        <a href="#p-contact" class="p-mob-link"><span class="p-mob-link-icon">✉</span> Contact</a>
+      </nav>
+
+      <div class="p-mob-nav-cta">
+        <a href="tel:+917738836277" class="p-mob-cta-phone">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z" />
+          </svg>
+          <span>Call: +91 7738836277</span>
+        </a>
+        <a href="https://wa.me/917738836277?text=Hi%20Smart%20Voyage%2C%20I%20want%20to%20inquire%20about%20exclusive%20business%20class%20flight%20deals." target="_blank" class="p-mob-cta-wa">
+          <span>Chat on WhatsApp</span>
+        </a>
+      </div>
+    </div>
   </div>
 
   <!-- AIRLINES SECTION -->
@@ -1175,12 +1270,6 @@
       </div>
     </div>
   </section>
-  <!-- FLOATING GLASS TOGGLE -->
-  <div class="glass-toggle" id="class-toggle" data-active="business">
-    <a href="premium.html" class="glass-toggle-btn active">Business</a>
-    <a href="economy.html" class="glass-toggle-btn">Economy</a>
-    <div class="glass-toggle-slider"></div>
-  </div>
 
   <!-- TRUSTED REVIEWS SECTION -->
   <section class="p-trusted" id="p-reviews">
@@ -1504,6 +1593,275 @@
         d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
     </svg>
   </a>
+
+  <!-- MOBILE BOTTOM STICKY ACTION BAR -->
+  <div class="p-mobile-sticky-bar" id="mobile-sticky-bar">
+    <a href="tel:+917738836277" class="p-sticky-btn p-sticky-call" aria-label="Call Deals">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+        <path
+          d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z" />
+      </svg>
+      <span>Call Deals</span>
+    </a>
+    <a href="https://wa.me/917738836277?text=Hi%20Smart%20Voyage%2C%20I'd%20like%20to%20get%20an%20exclusive%20business%20class%20flight%20quote." target="_blank" class="p-sticky-btn p-sticky-wa" aria-label="WhatsApp Quote">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </svg>
+      <span>WhatsApp Quote</span>
+    </a>
+  </div>
+
+  <!-- 4-STEP LUXURY BOOKING & SEDAN FUNNEL MODAL -->
+  <div class="sv-modal-backdrop" id="booking-modal-backdrop"></div>
+  <div class="sv-booking-modal" id="booking-funnel-modal" role="dialog" aria-modal="true" aria-labelledby="modal-step-heading">
+    <button class="sv-modal-close" id="booking-modal-close" aria-label="Close modal">✕</button>
+
+    <!-- Progress Wizard Header -->
+    <div class="sv-wizard-header">
+      <div class="sv-wizard-steps">
+        <div class="sv-step-item active" data-step="1">
+          <div class="sv-step-num">1</div>
+          <div class="sv-step-label">Select Tier</div>
+        </div>
+        <div class="sv-step-line"></div>
+        <div class="sv-step-item" data-step="2">
+          <div class="sv-step-num">2</div>
+          <div class="sv-step-label">Travelers</div>
+        </div>
+        <div class="sv-step-line"></div>
+        <div class="sv-step-item" data-step="3">
+          <div class="sv-step-num">3</div>
+          <div class="sv-step-label">Luxury Sedan</div>
+        </div>
+        <div class="sv-step-line"></div>
+        <div class="sv-step-item" data-step="4">
+          <div class="sv-step-num">4</div>
+          <div class="sv-step-label">Confirmation</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flight Overview Ribbon inside modal -->
+    <div class="sv-selected-flight-ribbon" id="modal-flight-ribbon">
+      <!-- Injected dynamically -->
+    </div>
+
+    <!-- STEP 1: FARE TIER SELECTION -->
+    <div class="sv-wizard-content active" id="wizard-step-1">
+      <h3 class="sv-step-title" id="modal-step-heading">Choose Your Cabin Fare Tier</h3>
+      <p class="sv-step-desc">Select the fare conditions and privileges tailored for your journey.</p>
+
+      <div class="sv-tier-cards-grid">
+        <!-- Tier 1: Business Saver -->
+        <div class="sv-tier-card selected" id="tier-saver-card" data-tier="Saver">
+          <div class="sv-tier-badge">POPULAR VALUE</div>
+          <h4 class="sv-tier-name">Business Saver</h4>
+          <div class="sv-tier-price" id="tier-saver-price">₹1,38,000</div>
+          <div class="sv-tier-price-sub">per traveler · all taxes & fees included</div>
+          <ul class="sv-tier-perks">
+            <li><span class="sv-check">✓</span> 180° Fully Lie-Flat Bed with Luxury Bedding</li>
+            <li><span class="sv-check">✓</span> <strong>Complimentary Luxury Sedan Pickup</strong></li>
+            <li><span class="sv-check">✓</span> International Business Class Lounge Access</li>
+            <li><span class="sv-check">✓</span> 40kg Checked Luggage + 2 Cabin Bags</li>
+            <li><span class="sv-check">✓</span> Standard Date Change (Fare diff applies)</li>
+          </ul>
+          <button type="button" class="sv-btn-tier-select active" data-tier="Saver">Selected</button>
+        </div>
+
+        <!-- Tier 2: Business Flex -->
+        <div class="sv-tier-card" id="tier-flex-card" data-tier="Flex">
+          <div class="sv-tier-badge sv-badge-gold">✦ VIP MAXIMUM FLEXIBILITY</div>
+          <h4 class="sv-tier-name">Business Flex</h4>
+          <div class="sv-tier-price" id="tier-flex-price">₹1,52,000</div>
+          <div class="sv-tier-price-sub">per traveler · all taxes & fees included</div>
+          <ul class="sv-tier-perks">
+            <li><span class="sv-check">✓</span> <strong>100% Fully Refundable / Free Cancellations</strong></li>
+            <li><span class="sv-check">✓</span> <strong>Unlimited Zero-Fee Date Changes</strong></li>
+            <li><span class="sv-check">✓</span> <strong>Round-Trip Luxury Sedan (Both Ends)</strong></li>
+            <li><span class="sv-check">✓</span> VIP Priority Boarding & Fast-Track Customs</li>
+            <li><span class="sv-check">✓</span> 50kg Checked Luggage Allowance</li>
+          </ul>
+          <button type="button" class="sv-btn-tier-select" data-tier="Flex">Select Business Flex</button>
+        </div>
+      </div>
+
+      <div class="sv-modal-actions">
+        <div></div>
+        <button type="button" class="sv-btn-next" id="btn-step1-next">Continue to Traveler Info →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: PASSENGER DETAILS FORM -->
+    <div class="sv-wizard-content" id="wizard-step-2">
+      <h3 class="sv-step-title">Traveler & Passport Information</h3>
+      <p class="sv-step-desc">Please enter traveler details exactly as they appear on official passports.</p>
+
+      <form id="passenger-info-form">
+        <div id="passenger-forms-container">
+          <!-- Dynamic passenger fields generated per traveler -->
+        </div>
+
+        <div class="sv-modal-actions">
+          <button type="button" class="sv-btn-back" id="btn-step2-back">← Back</button>
+          <button type="submit" class="sv-btn-next" id="btn-step2-next">Continue to Sedan Transfer →</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- STEP 3: LUXURY SEDAN TRANSFER SCHEDULER -->
+    <div class="sv-wizard-content" id="wizard-step-3">
+      <div class="sv-sedan-header-badge">
+        <span>🚘 INCLUDED PRIVILEGE</span>
+        <strong>Complimentary Chauffeur Airport Transfer</strong>
+      </div>
+      <h3 class="sv-step-title">Schedule Your Luxury Sedan Pickup</h3>
+      <p class="sv-step-desc">A professional chauffeur in executive attire will arrive at your designated doorstep.</p>
+
+      <div class="sv-sedan-car-selector">
+        <div class="sv-car-option active" data-car="Mercedes-Benz E-Class">
+          <div class="sv-car-icon">🏎</div>
+          <div class="sv-car-info">
+            <div class="sv-car-title">Mercedes-Benz E-Class</div>
+            <div class="sv-car-sub">Executive Luxury · 3 Pax · 3 Bags</div>
+          </div>
+          <div class="sv-car-badge">INCLUDED</div>
+        </div>
+        <div class="sv-car-option" data-car="BMW 5 Series">
+          <div class="sv-car-icon">🚘</div>
+          <div class="sv-car-info">
+            <div class="sv-car-title">BMW 5 Series</div>
+            <div class="sv-car-sub">Sport Luxury · 3 Pax · 3 Bags</div>
+          </div>
+          <div class="sv-car-badge">INCLUDED</div>
+        </div>
+        <div class="sv-car-option" data-car="Audi A6">
+          <div class="sv-car-icon">🚗</div>
+          <div class="sv-car-info">
+            <div class="sv-car-title">Audi A6 Luxury Line</div>
+            <div class="sv-car-sub">Progressive Elegance · 3 Pax · 3 Bags</div>
+          </div>
+          <div class="sv-car-badge">INCLUDED</div>
+        </div>
+      </div>
+
+      <form id="sedan-scheduler-form">
+        <div class="sv-form-grid">
+          <div class="sv-form-group sv-full">
+            <label class="sv-label">Pickup Address (Doorstep Location) *</label>
+            <input type="text" class="sv-input" id="sedan-address" placeholder="e.g. 402 Sea View Tower, Worli Sea Face, Mumbai" required>
+          </div>
+          <div class="sv-form-group">
+            <label class="sv-label">Pickup Date *</label>
+            <input type="date" class="sv-input" id="sedan-date" required>
+          </div>
+          <div class="sv-form-group">
+            <label class="sv-label">Pickup Time *</label>
+            <input type="time" class="sv-input" id="sedan-time" value="01:30" required>
+          </div>
+          <div class="sv-form-group">
+            <label class="sv-label">Total Luggage Bags</label>
+            <select class="sv-input" id="sedan-luggage">
+              <option value="1">1 Luggage Bag</option>
+              <option value="2" selected>2 Luggage Bags</option>
+              <option value="3">3 Luggage Bags</option>
+              <option value="4">4+ Luggage Bags (Complimentary Van Upgrade)</option>
+            </select>
+          </div>
+          <div class="sv-form-group">
+            <label class="sv-label">Special Chauffeur Requests (Optional)</label>
+            <input type="text" class="sv-input" id="sedan-notes" placeholder="e.g. Flight tracking, cold water bottles, child seat">
+          </div>
+        </div>
+
+        <div class="sv-modal-actions">
+          <button type="button" class="sv-btn-back" id="btn-step3-back">← Back</button>
+          <button type="submit" class="sv-btn-gold" id="btn-step3-submit">
+            <span>Hold Fare & Generate PNR</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- STEP 4: CONFIRMATION & INSTANT PNR GENERATION -->
+    <div class="sv-wizard-content" id="wizard-step-4">
+      <div class="sv-confirm-card">
+        <div class="sv-confirm-success-icon">✓</div>
+        <span class="sv-confirm-pill">FARE SECURED & HELD</span>
+        <h3 class="sv-confirm-pnr-title">Booking Reference: <span id="conf-pnr-code">SV-92841</span></h3>
+        <p class="sv-confirm-desc">Your wholesale Business Class seats and luxury sedan transfer have been reserved. Our VIP Concierge is preparing your final ticketing documentation.</p>
+
+        <!-- Timer Pill -->
+        <div class="sv-hold-timer-bar">
+          <span class="sv-timer-icon">⏳</span>
+          <span>Wholesale rate locked for: <strong id="hold-countdown">23:59:45</strong></span>
+        </div>
+
+        <!-- Summary Itinerary Box -->
+        <div class="sv-confirm-summary-box" id="conf-summary-box">
+          <!-- Injected via JS -->
+        </div>
+
+        <!-- Action CTAs -->
+        <div class="sv-confirm-actions">
+          <button type="button" class="sv-btn-wa-confirm" id="btn-wa-confirm">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span>Notify Concierge on WhatsApp</span>
+          </button>
+          <button type="button" class="sv-btn-outline-eticket" id="btn-view-eticket">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>View & Print E-Ticket</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLIENT MANAGE BOOKING & DIGITAL E-TICKET MODAL -->
+  <div class="sv-modal-backdrop" id="manage-modal-backdrop"></div>
+  <div class="sv-manage-modal" id="manage-booking-modal" role="dialog" aria-modal="true" aria-labelledby="manage-heading">
+    <button class="sv-modal-close" id="manage-modal-close" aria-label="Close modal">✕</button>
+
+    <!-- Search PNR Form -->
+    <div class="sv-manage-search-view" id="manage-search-view">
+      <div class="sv-manage-header">
+        <div class="sv-manage-logo">SMART<span>VOYAGE</span></div>
+        <h3 class="sv-manage-title" id="manage-heading">Client Concierge Portal</h3>
+        <p class="sv-manage-sub">Retrieve your live flight reservation, digital e-ticket, and scheduled luxury sedan transfer.</p>
+      </div>
+
+      <form id="pnr-lookup-form" class="sv-manage-form">
+        <div class="sv-form-group">
+          <label class="sv-label">Booking Reference (PNR) *</label>
+          <input type="text" class="sv-input" id="lookup-pnr" placeholder="e.g. SV-92841" required autocomplete="off" style="text-transform:uppercase;">
+        </div>
+        <div class="sv-form-group">
+          <label class="sv-label">Phone Number (Optional Verification)</label>
+          <input type="tel" class="sv-input" id="lookup-phone" placeholder="e.g. +91 9820199882">
+        </div>
+        <div class="sv-lookup-error" id="lookup-error" style="display:none;"></div>
+        <button type="submit" class="sv-btn-gold sv-btn-full" id="btn-lookup-submit">
+          <span>Retrieve E-Ticket & Itinerary</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Live E-Ticket Display View (Rendered after successful lookup) -->
+    <div class="sv-eticket-view" id="manage-ticket-view" style="display:none;">
+      <div class="sv-eticket-actions-top no-print">
+        <button type="button" class="sv-btn-back-lookup" id="btn-back-lookup">← Search Another Booking</button>
+        <button type="button" class="sv-btn-print" id="btn-print-ticket" onclick="window.print()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print / Save PDF</span>
+        </button>
+      </div>
+
+      <div class="sv-eticket-card" id="eticket-printable-card">
+        <!-- Injected via JS with Gold Trimmed Boarding Pass & Sedan Voucher -->
+      </div>
+    </div>
+  </div>
 
   <!-- PAGE TRANSITION OVERLAY -->
   <div class="page-transition-overlay" id="page-transition"></div>
