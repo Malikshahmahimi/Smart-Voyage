@@ -11,8 +11,8 @@ import { supabaseAdmin } from '@/lib/supabase';
  */
 const TOKEN_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours
 const LOGIN_MAX_FAILURES = 5;
+const LOGIN_MAX_FAILURES_PER_EMAIL = 10; // stops guessing one account's password from many IPs
 const LOGIN_LOCKOUT_MS = 15 * 60 * 1000;
-const loginFailures = new Map<string, { count: number; firstAt: number }>();
 
 export type AdminUser = { user_id: string; email: string; full_name: string | null; role: 'owner' | 'staff' };
 
@@ -62,27 +62,42 @@ export function clientIp(req: Request): string {
   return req.headers.get('cf-connecting-ip') || req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
 }
 
-export function isLockedOut(ip: string): boolean {
-  const entry = loginFailures.get(ip);
-  if (!entry) return false;
-  if (Date.now() - entry.firstAt > LOGIN_LOCKOUT_MS) {
-    loginFailures.delete(ip);
-    return false;
-  }
-  return entry.count >= LOGIN_MAX_FAILURES;
+// Failed logins are stored in Supabase (admin_login_failures), not in memory: Cloudflare runs many
+// copies of the Worker, and an in-memory counter would reset with every copy.
+const sinceLockoutWindow = () => new Date(Date.now() - LOGIN_LOCKOUT_MS).toISOString();
+
+/** True when this IP, or this email from any IP, has too many recent failed logins. */
+export async function isLockedOut(ip: string, email: string): Promise<boolean> {
+  const db = supabaseAdmin();
+  if (!db) return false;
+  const since = sinceLockoutWindow();
+  const count = async (column: 'ip' | 'email', value: string) => {
+    const { count: n, error } = await db
+      .from('admin_login_failures')
+      .select('id', { count: 'exact', head: true })
+      .eq(column, value)
+      .gte('created_at', since);
+    if (error) throw error; // fail closed: no login while the counter cannot be read
+    return n || 0;
+  };
+  if ((await count('ip', ip)) >= LOGIN_MAX_FAILURES) return true;
+  return !!email && (await count('email', email)) >= LOGIN_MAX_FAILURES_PER_EMAIL;
 }
 
-export function recordLoginFailure(ip: string): void {
-  const entry = loginFailures.get(ip);
-  if (!entry || Date.now() - entry.firstAt > LOGIN_LOCKOUT_MS) {
-    loginFailures.set(ip, { count: 1, firstAt: Date.now() });
-  } else {
-    entry.count++;
-  }
+export async function recordLoginFailure(ip: string, email: string): Promise<void> {
+  const db = supabaseAdmin();
+  if (!db) return;
+  const { error } = await db.from('admin_login_failures').insert({ ip, email: email || null });
+  if (error) console.error('Could not record failed login:', error);
+  // Housekeeping: drop entries older than a day
+  await db.from('admin_login_failures').delete().lt('created_at', new Date(Date.now() - 864e5).toISOString());
 }
 
-export function clearLoginFailures(ip: string): void {
-  loginFailures.delete(ip);
+export async function clearLoginFailures(ip: string, email: string): Promise<void> {
+  const db = supabaseAdmin();
+  if (!db) return;
+  await db.from('admin_login_failures').delete().eq('ip', ip);
+  if (email) await db.from('admin_login_failures').delete().eq('email', email);
 }
 
 export const dbMissing = () =>
