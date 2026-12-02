@@ -2,11 +2,88 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const url = require('url');
+const crypto = require('crypto');
 
 const PORT = process.env.PORT || 3000;
 const ROOT = __dirname;
 const FLIGHTS_FILE = path.join(ROOT, 'data', 'flights.json');
 const BOOKINGS_FILE = path.join(ROOT, 'data', 'bookings.json');
+
+// --- Admin Authentication ---
+// Set ADMIN_PASSWORD in the environment. If it is missing, the admin API stays locked.
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+// Tokens are signed with this secret. If ADMIN_TOKEN_SECRET is not set, a random one is
+// generated at startup, which means admins must log in again after every server restart.
+const TOKEN_SECRET = process.env.ADMIN_TOKEN_SECRET || crypto.randomBytes(32).toString('hex');
+const TOKEN_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours
+const LOGIN_MAX_FAILURES = 5;
+const LOGIN_LOCKOUT_MS = 15 * 60 * 1000;
+const loginFailures = new Map(); // ip -> { count, firstAt }
+
+const VALID_STATUSES = ['new', 'contacted', 'quoted', 'ticketed', 'sedan_dispatched', 'completed'];
+
+if (!ADMIN_PASSWORD) {
+  console.warn('WARNING: ADMIN_PASSWORD is not set. The admin API is disabled until you set it.');
+}
+
+function safeEqual(a, b) {
+  // Hash both sides so lengths match, then compare in constant time
+  const ha = crypto.createHash('sha256').update(String(a)).digest();
+  const hb = crypto.createHash('sha256').update(String(b)).digest();
+  return crypto.timingSafeEqual(ha, hb);
+}
+
+function signToken(expiresAt) {
+  const sig = crypto.createHmac('sha256', TOKEN_SECRET).update(String(expiresAt)).digest('hex');
+  return `${expiresAt}.${sig}`;
+}
+
+function verifyToken(token) {
+  if (!token || typeof token !== 'string') return false;
+  const [expStr, sig] = token.split('.');
+  const expiresAt = Number(expStr);
+  if (!expiresAt || !sig || Date.now() > expiresAt) return false;
+  return safeEqual(signToken(expiresAt), token);
+}
+
+function isAdminRequest(req) {
+  const header = req.headers['authorization'] || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
+  return verifyToken(token);
+}
+
+function clientIp(req) {
+  return req.socket.remoteAddress || 'unknown';
+}
+
+function isLockedOut(ip) {
+  const entry = loginFailures.get(ip);
+  if (!entry) return false;
+  if (Date.now() - entry.firstAt > LOGIN_LOCKOUT_MS) {
+    loginFailures.delete(ip);
+    return false;
+  }
+  return entry.count >= LOGIN_MAX_FAILURES;
+}
+
+function recordLoginFailure(ip) {
+  const entry = loginFailures.get(ip);
+  if (!entry || Date.now() - entry.firstAt > LOGIN_LOCKOUT_MS) {
+    loginFailures.set(ip, { count: 1, firstAt: Date.now() });
+  } else {
+    entry.count++;
+  }
+}
+
+// Files and folders that must never be served as static files
+function isBlockedStaticPath(relPath) {
+  const parts = relPath.split(/[\\/]+/).filter(Boolean);
+  if (parts.some(p => p.startsWith('.'))) return true;           // .env, .git, etc.
+  const first = (parts[0] || '').toLowerCase();
+  if (first === 'data' || first === 'node_modules') return true;  // bookings & flight data
+  if (parts.length === 1 && /^(server\.js|package(-lock)?\.json)$/i.test(parts[0])) return true;
+  return false;
+}
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -424,6 +501,44 @@ const server = http.createServer(async (req, res) => {
   }
 
   // ==========================================
+  // REST API: POST /api/admin/login
+  // ==========================================
+  if (method === 'POST' && pathname === '/api/admin/login') {
+    const ip = clientIp(req);
+    if (!ADMIN_PASSWORD) {
+      sendJSON(res, 503, { success: false, error: 'Admin access is disabled. Set ADMIN_PASSWORD on the server.' });
+      return;
+    }
+    if (isLockedOut(ip)) {
+      sendJSON(res, 429, { success: false, error: 'Too many failed attempts. Try again in 15 minutes.' });
+      return;
+    }
+    let body = {};
+    try { body = await parseBody(req); } catch (e) { /* treated as empty */ }
+    if (!body.password || !safeEqual(body.password, ADMIN_PASSWORD)) {
+      recordLoginFailure(ip);
+      sendJSON(res, 401, { success: false, error: 'Incorrect password.' });
+      return;
+    }
+    loginFailures.delete(ip);
+    const expiresAt = Date.now() + TOKEN_TTL_MS;
+    sendJSON(res, 200, { success: true, token: signToken(expiresAt), expiresAt });
+    return;
+  }
+
+  // Every other /api/admin/* route requires a valid token
+  if (pathname.startsWith('/api/admin/')) {
+    if (!ADMIN_PASSWORD) {
+      sendJSON(res, 503, { success: false, error: 'Admin access is disabled. Set ADMIN_PASSWORD on the server.' });
+      return;
+    }
+    if (!isAdminRequest(req)) {
+      sendJSON(res, 401, { success: false, error: 'Unauthorized. Please log in.' });
+      return;
+    }
+  }
+
+  // ==========================================
   // REST API: GET /api/admin/leads
   // ==========================================
   if (method === 'GET' && pathname === '/api/admin/leads') {
@@ -477,9 +592,14 @@ const server = http.createServer(async (req, res) => {
         return;
       }
 
+      if (body.status !== undefined && !VALID_STATUSES.includes(body.status)) {
+        sendJSON(res, 400, { success: false, error: `Invalid status. Allowed: ${VALID_STATUSES.join(', ')}` });
+        return;
+      }
+
       if (body.status) bookings[index].status = body.status;
-      if (body.notes !== undefined) bookings[index].notes = body.notes;
-      if (body.tier && bookings[index].flight) bookings[index].flight.tier = body.tier;
+      if (body.notes !== undefined) bookings[index].notes = String(body.notes).slice(0, 5000);
+      if (body.tier && bookings[index].flight) bookings[index].flight.tier = String(body.tier).slice(0, 100);
       if (body.status === 'quoted' && !bookings[index].quoteSentAt) {
         bookings[index].quoteSentAt = new Date().toISOString();
       }
@@ -505,8 +625,26 @@ const server = http.createServer(async (req, res) => {
   // ==========================================
   // Static File Serving
   // ==========================================
+  if (method !== 'GET' && method !== 'HEAD') {
+    res.writeHead(405, { 'Content-Type': 'text/plain' });
+    res.end('405 Method Not Allowed');
+    return;
+  }
+
   let reqUrl = pathname === '/' ? '/index.html' : pathname;
-  const filePath = path.join(ROOT, reqUrl);
+  try { reqUrl = decodeURIComponent(reqUrl); } catch (e) {
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    res.end('400 Bad Request');
+    return;
+  }
+  const filePath = path.resolve(ROOT, '.' + reqUrl);
+  const relPath = path.relative(ROOT, filePath);
+  // Block path traversal (../) and private files such as data/bookings.json and .env
+  if (relPath.startsWith('..') || path.isAbsolute(relPath) || reqUrl.includes('\0') || isBlockedStaticPath(relPath)) {
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.end('404 Not Found');
+    return;
+  }
   const ext = path.extname(filePath).toLowerCase();
 
   fs.stat(filePath, (err, stats) => {

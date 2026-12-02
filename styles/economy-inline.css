@@ -1,0 +1,109 @@
+
+    .glass-toggle-eco {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      z-index: 1100;
+      display: flex;
+      gap: 0;
+      padding: 4px;
+      border-radius: 40px;
+      background: rgba(6, 7, 11, 0.55);
+      backdrop-filter: blur(24px) saturate(1.4);
+      -webkit-backdrop-filter: blur(24px) saturate(1.4);
+      border: 1px solid rgba(191, 163, 100, 0.15);
+      box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.25),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+        0 1px 0 rgba(255, 255, 255, 0.06) inset;
+    }
+
+    .gt-btn-eco {
+      position: relative;
+      z-index: 2;
+      text-decoration: none;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 22px;
+      border-radius: 36px;
+      color: rgba(255, 255, 255, 0.45);
+      transition: color 0.35s ease, text-shadow 0.35s ease;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .gt-btn-eco.active {
+      color: #fff;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(191, 163, 100, 0.3);
+    }
+
+    .gt-btn-eco:hover:not(.active) {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .gt-slider-eco {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: calc(50% - 4px);
+      height: calc(100% - 8px);
+      background: linear-gradient(135deg, rgba(191, 163, 100, 0.6), rgba(154, 125, 63, 0.55));
+      backdrop-filter: blur(6px);
+      border-radius: 36px;
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.15, 1), box-shadow 0.45s ease;
+      box-shadow: 0 2px 12px rgba(191, 163, 100, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      z-index: 1;
+    }
+
+    /* When Business (1st link) is active, slider moves left */
+    .glass-toggle-eco[data-active="business"] .gt-slider-eco {
+      transform: translateX(-100%);
+    }
+
+    .page-transition-eco {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      background: rgba(6, 7, 11, 0.0);
+      backdrop-filter: blur(0px);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      opacity: 0;
+    }
+
+    .page-transition-eco.active {
+      opacity: 1;
+      pointer-events: all;
+      background: rgba(6, 7, 11, 0.6);
+      backdrop-filter: blur(20px);
+    }
+
+    @media(max-width:768px) {
+      .glass-toggle-eco {
+        top: 14px;
+        right: 16px;
+      }
+
+      .gt-btn-eco {
+        padding: 6px 16px;
+        font-size: 12px;
+      }
+    }
+
+    /* Give nav room for toggle */
+    .nav-links {
+      padding-right: 200px !important;
+    }
+  
+
+/* Shake animation for the contact form button (was injected by script.js) */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}

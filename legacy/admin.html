@@ -139,6 +139,20 @@
     .toast.success{border-color:rgba(52,211,153,0.3);color:var(--success);}
     .toast.error{border-color:rgba(248,113,113,0.3);color:var(--danger);}
 
+    /* Admin Login */
+    .login-overlay{position:fixed;inset:0;background:var(--bg);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;}
+    .login-overlay.hidden{display:none;}
+    .login-card{width:100%;max-width:380px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;display:flex;flex-direction:column;gap:16px;}
+    .login-card h1{font-size:20px;font-weight:700;letter-spacing:1px;}
+    .login-card h1 span{color:var(--gold);}
+    .login-card p{font-size:13px;color:var(--text-sec);}
+    .login-card input{background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:12px 14px;color:var(--text);font-size:14px;font-family:inherit;}
+    .login-card input:focus{outline:none;border-color:var(--gold);}
+    .login-card button{background:var(--gold);color:#0c0e14;border:none;border-radius:8px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;}
+    .login-card button:disabled{opacity:0.6;cursor:wait;}
+    .login-error{font-size:13px;color:var(--danger);min-height:18px;}
+    body.locked .sidebar, body.locked .main{display:none;}
+
     @media(max-width:768px){
       .sidebar{width:100%;height:auto;position:relative;border-right:none;border-bottom:1px solid var(--border);}
       .sidebar-nav{flex-direction:row;overflow-x:auto;padding:0 12px 12px;gap:4px;scrollbar-width:none;}
@@ -147,7 +161,18 @@
     }
   </style>
 </head>
-<body>
+<body class="locked">
+
+  <!-- ADMIN LOGIN -->
+  <div class="login-overlay" id="login-overlay">
+    <form class="login-card" id="login-form" autocomplete="on">
+      <h1>SMART<span>VOYAGE</span> Admin</h1>
+      <p>Enter the admin password to manage leads and bookings.</p>
+      <input type="password" id="login-password" placeholder="Admin password" autocomplete="current-password" required>
+      <div class="login-error" id="login-error"></div>
+      <button type="submit" id="login-submit">Log in</button>
+    </form>
+  </div>
 
   <!-- SIDEBAR -->
   <aside class="sidebar">
@@ -161,6 +186,7 @@
     </nav>
     <div class="sidebar-back">
       <a href="premium.html">← Back to Website</a>
+      <a href="#" id="btn-logout" style="margin-top:10px;">⎋ Log out</a>
     </div>
   </aside>
 
@@ -351,6 +377,87 @@
 
   <script src="data.js"></script>
   <script>
+    // ===== Admin Auth =====
+    const TOKEN_KEY = 'sv_admin_token';
+    let refreshTimer = null;
+
+    function getToken() {
+      const raw = sessionStorage.getItem(TOKEN_KEY);
+      if (!raw) return null;
+      const expiresAt = Number(raw.split('.')[0]);
+      if (!expiresAt || Date.now() > expiresAt) {
+        sessionStorage.removeItem(TOKEN_KEY);
+        return null;
+      }
+      return raw;
+    }
+
+    function showLogin(message) {
+      sessionStorage.removeItem(TOKEN_KEY);
+      if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
+      document.body.classList.add('locked');
+      document.getElementById('login-overlay').classList.remove('hidden');
+      document.getElementById('login-error').textContent = message || '';
+      document.getElementById('login-password').value = '';
+      document.getElementById('login-password').focus();
+    }
+
+    function unlockAdmin() {
+      document.body.classList.remove('locked');
+      document.getElementById('login-overlay').classList.add('hidden');
+      loadLiveLeads();
+      if (!refreshTimer) refreshTimer = setInterval(loadLiveLeads, 30000); // Auto-refresh leads every 30s
+    }
+
+    // fetch wrapper that sends the admin token and returns to the login screen on 401
+    async function adminFetch(input, options = {}) {
+      const token = getToken();
+      if (!token) {
+        showLogin('Your session has expired. Please log in again.');
+        throw new Error('Not logged in');
+      }
+      const headers = Object.assign({}, options.headers, { Authorization: 'Bearer ' + token });
+      const res = await fetch(input, Object.assign({}, options, { headers }));
+      if (res.status === 401) {
+        showLogin('Your session has expired. Please log in again.');
+        throw new Error('Not logged in');
+      }
+      return res;
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('login-submit');
+      const errEl = document.getElementById('login-error');
+      btn.disabled = true;
+      errEl.textContent = '';
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: document.getElementById('login-password').value })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) throw new Error(data.error || 'Login failed');
+        sessionStorage.setItem(TOKEN_KEY, data.token);
+        unlockAdmin();
+      } catch (err) {
+        errEl.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('btn-logout').addEventListener('click', (e) => {
+      e.preventDefault();
+      showLogin('');
+    });
+
+    // Escape customer-supplied text before inserting it into HTML
+    function esc(val) {
+      return String(val ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
     // ===== Admin Tabs & Panel Switcher =====
     const panels = document.querySelectorAll('.panel');
     const tabs = document.querySelectorAll('.tab');
@@ -396,7 +503,7 @@
     async function loadLiveLeads() {
       const tableBody = document.getElementById('leads-table-body');
       try {
-        const res = await fetch('/api/admin/leads');
+        const res = await adminFetch('/api/admin/leads');
         const data = await res.json();
         if (!data.success) throw new Error(data.error || 'Failed to fetch leads');
 
@@ -416,7 +523,7 @@
       } catch (err) {
         console.error('Failed to load leads:', err);
         if (tableBody) {
-          tableBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px; color:#f87171;">Error connecting to API server: ${err.message}</td></tr>`;
+          tableBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px; color:#f87171;">Error connecting to API server: ${esc(err.message)}</td></tr>`;
         }
       }
     }
@@ -454,25 +561,25 @@
 
         return `
           <tr>
-            <td><span class="lead-pnr">${lead.pnr}</span></td>
+            <td><span class="lead-pnr">${esc(lead.pnr)}</span></td>
             <td>
-              <div class="lead-name">${leadPax.title || ''} ${leadPax.firstName || 'Traveler'} ${leadPax.lastName || ''}</div>
-              <div class="lead-contact">📞 ${leadPax.phone || 'N/A'} · ✉ ${leadPax.email || 'N/A'}</div>
+              <div class="lead-name">${esc(leadPax.title)} ${esc(leadPax.firstName || 'Traveler')} ${esc(leadPax.lastName)}</div>
+              <div class="lead-contact">📞 ${esc(leadPax.phone || 'N/A')} · ✉ ${esc(leadPax.email || 'N/A')}</div>
             </td>
             <td>
-              <div class="lead-route">${flight.fromCity || flight.from || 'BOM'} ➔ ${flight.toCity || flight.to || 'LHR'}</div>
-              <div class="lead-flight-sub">${flight.airline || 'Emirates'} ${flight.flightNumber || ''} (${flight.departDate || 'Direct'})</div>
+              <div class="lead-route">${esc(flight.fromCity || flight.from || 'BOM')} ➔ ${esc(flight.toCity || flight.to || 'LHR')}</div>
+              <div class="lead-flight-sub">${esc(flight.airline || 'Emirates')} ${esc(flight.flightNumber)} (${esc(flight.departDate || 'Direct')})</div>
             </td>
             <td>
-              <strong>${flight.tier || flight.cabinClass || 'Business'}</strong>
+              <strong>${esc(flight.tier || flight.cabinClass || 'Business')}</strong>
               <div class="lead-flight-sub">${(lead.passengers && lead.passengers.length) || 1} Passenger(s)</div>
             </td>
             <td><span class="lead-price">${formatINR(wholesaleVal)}</span></td>
             <td>
-              <span class="lead-sedan-tag">🚘 ${sedan.vehicleClass || 'Mercedes E-Class'}</span>
+              <span class="lead-sedan-tag">🚘 ${esc(sedan.vehicleClass || 'Mercedes E-Class')}</span>
             </td>
             <td>
-              <select class="status-select ${lead.status}" data-lead-id="${lead.id}">
+              <select class="status-select ${esc(lead.status)}" data-lead-id="${esc(lead.id)}">
                 <option value="new" ${lead.status === 'new' ? 'selected' : ''}>New Inbound</option>
                 <option value="quoted" ${lead.status === 'quoted' ? 'selected' : ''}>Quoted</option>
                 <option value="ticketed" ${lead.status === 'ticketed' ? 'selected' : ''}>Ticket Issued</option>
@@ -482,8 +589,8 @@
             </td>
             <td>
               <div class="btn-action-group">
-                <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn-wa-action" title="Send WhatsApp Quote">💬 Quote</a>
-                <button class="btn-view-action" data-lead-id="${lead.id}">🔍 Details</button>
+                <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" rel="noopener" class="btn-wa-action" title="Send WhatsApp Quote">💬 Quote</a>
+                <button class="btn-view-action" data-lead-id="${esc(lead.id)}">🔍 Details</button>
               </div>
             </td>
           </tr>
@@ -497,7 +604,7 @@
           const newStatus = sel.value;
           sel.className = `status-select ${newStatus}`;
           try {
-            const res = await fetch(`/api/admin/leads/${leadId}`, {
+            const res = await adminFetch(`/api/admin/leads/${encodeURIComponent(leadId)}`, {
               method: 'PATCH',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ status: newStatus })
@@ -506,6 +613,8 @@
             if (data.success) {
               showToast(`Lead ${leadId} updated to "${newStatus}"!`);
               loadLiveLeads();
+            } else {
+              showToast('Update failed: ' + (data.error || 'Unknown error'), 'error');
             }
           } catch (e) {
             showToast('Update failed: ' + e.message, 'error');
@@ -552,19 +661,19 @@
 
       const paxHtml = (lead.passengers || []).map((p, i) => `
         <div style="background:#1c202d; padding:14px; border-radius:8px; margin-bottom:10px; font-size:13px;">
-          <strong style="color:var(--gold);">Passenger ${i+1}: ${p.title || ''} ${p.firstName} ${p.lastName}</strong><br>
-          DOB: ${p.dob || 'N/A'} | Nationality: ${p.nationality || 'Indian'}<br>
-          Passport No: <strong style="color:#fff;">${p.passportNo || 'N/A'}</strong> (Expires: ${p.passportExpiry || 'N/A'})<br>
-          ${p.frequentFlyer ? `FFP: ${p.frequentFlyer}<br>` : ''}
-          ${p.email ? `Email: ${p.email} | Phone: ${p.phone}` : ''}
+          <strong style="color:var(--gold);">Passenger ${i+1}: ${esc(p.title)} ${esc(p.firstName)} ${esc(p.lastName)}</strong><br>
+          DOB: ${esc(p.dob || 'N/A')} | Nationality: ${esc(p.nationality || 'Indian')}<br>
+          Passport No: <strong style="color:#fff;">${esc(p.passportNo || 'N/A')}</strong> (Expires: ${esc(p.passportExpiry || 'N/A')})<br>
+          ${p.frequentFlyer ? `FFP: ${esc(p.frequentFlyer)}<br>` : ''}
+          ${p.email ? `Email: ${esc(p.email)} | Phone: ${esc(p.phone)}` : ''}
         </div>
       `).join('');
 
       dmBody.innerHTML = `
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; font-size:13.5px;">
-          <div><strong style="color:var(--text-sec);">Flight:</strong> ${flight.airline} ${flight.flightNumber} (${flight.from} → ${flight.to})</div>
-          <div><strong style="color:var(--text-sec);">Cabin Tier:</strong> ${flight.tier || 'Business Class'}</div>
-          <div><strong style="color:var(--text-sec);">Dates:</strong> Depart: ${flight.departDate || 'N/A'} ${flight.returnDate ? `| Return: ${flight.returnDate}` : ''}</div>
+          <div><strong style="color:var(--text-sec);">Flight:</strong> ${esc(flight.airline)} ${esc(flight.flightNumber)} (${esc(flight.from)} → ${esc(flight.to)})</div>
+          <div><strong style="color:var(--text-sec);">Cabin Tier:</strong> ${esc(flight.tier || 'Business Class')}</div>
+          <div><strong style="color:var(--text-sec);">Dates:</strong> Depart: ${esc(flight.departDate || 'N/A')} ${flight.returnDate ? `| Return: ${esc(flight.returnDate)}` : ''}</div>
           <div><strong style="color:var(--text-sec);">Wholesale Fare:</strong> <span style="color:var(--success); font-weight:700;">${formatINR(flight.finalTotal || flight.totalWholesale)}</span></div>
         </div>
 
@@ -573,11 +682,11 @@
 
         <h4 style="font-size:14px; margin:16px 0 8px; color:#fff;">Chauffeur Sedan Transfer Details:</h4>
         <div style="background:#1c202d; padding:14px; border-radius:8px; font-size:13px; line-height:1.5;">
-          <strong>Vehicle:</strong> ${sedan.vehicleClass || 'Mercedes-Benz E-Class'}<br>
-          <strong>Pickup Time:</strong> ${sedan.pickupDate || flight.departDate} at ${sedan.pickupTime || '01:30'}<br>
-          <strong>Doorstep Address:</strong> ${sedan.pickupAddress || 'None provided'}<br>
-          <strong>Luggage Count:</strong> ${sedan.luggageCount || 2} bags<br>
-          <strong>Special Instructions:</strong> ${sedan.specialInstructions || 'None'}
+          <strong>Vehicle:</strong> ${esc(sedan.vehicleClass || 'Mercedes-Benz E-Class')}<br>
+          <strong>Pickup Time:</strong> ${esc(sedan.pickupDate || flight.departDate)} at ${esc(sedan.pickupTime || '01:30')}<br>
+          <strong>Doorstep Address:</strong> ${esc(sedan.pickupAddress || 'None provided')}<br>
+          <strong>Luggage Count:</strong> ${esc(sedan.luggageCount || 2)} bags<br>
+          <strong>Special Instructions:</strong> ${esc(sedan.specialInstructions || 'None')}
         </div>
 
         <div style="margin-top:20px; text-align:right;">
@@ -586,11 +695,15 @@
       `;
 
       document.getElementById('btn-dm-status-toggle')?.addEventListener('click', async () => {
-        await fetch(`/api/admin/leads/${lead.id}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ status: 'ticketed' })
-        });
+        try {
+          await adminFetch(`/api/admin/leads/${encodeURIComponent(lead.id)}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: 'ticketed' })
+          });
+        } catch (e) {
+          return; // adminFetch already sent the user back to login
+        }
         showToast('Status updated to Ticket Issued!');
         closeLeadDetails();
         loadLiveLeads();
@@ -608,9 +721,9 @@
     dmClose?.addEventListener('click', closeLeadDetails);
     detailBackdrop?.addEventListener('click', closeLeadDetails);
 
-    // Initial Load
-    loadLiveLeads();
-    setInterval(loadLiveLeads, 30000); // Auto-refresh leads every 30s
+    // Initial Load: unlock if a valid session token exists, otherwise ask for the password
+    if (getToken()) unlockAdmin();
+    else showLogin('');
   </script>
 </body>
 </html>

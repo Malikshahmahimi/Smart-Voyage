@@ -1,4 +1,28 @@
-data/bookings.json
-node_modules/
-.env
+# Dependencies
+/node_modules
 
+# Next.js / OpenNext / Cloudflare build output
+/.next/
+/out/
+/.open-next/
+/.wrangler/
+next-env.d.ts
+*.tsbuildinfo
+cloudflare-env.d.ts
+
+# Secrets (never commit)
+.env
+.env*.local
+.dev.vars
+
+# Local data written by the old Node server
+legacy/data/bookings.json
+data/bookings.json
+
+# OS / editor / logs
+.DS_Store
+Thumbs.db
+npm-debug.log*
+
+# Local link so the old site can be run for comparison
+legacy/images

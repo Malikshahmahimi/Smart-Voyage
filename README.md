@@ -1,148 +1,91 @@
-# 🌍 Smart Voyage
+# Smart Voyage
 
-> **AI-powered travel planning made simple.**
->
-> Smart Voyage helps travelers discover destinations, build personalized itineraries, and plan unforgettable trips through an intuitive and modern web experience.
+Business Class, First Class and Economy flight deals — https://smartvoyage.in
 
-🌐 **Live Website:** https://smartvoyage.in
+Built with **Next.js** (App Router, TypeScript), hosted on **Cloudflare** through the OpenNext adapter — the same setup as the MobX website.
 
----
-
-## ✨ Overview
-
-Planning a trip often requires switching between multiple websites for destinations, itineraries, weather, and travel information. Smart Voyage brings everything together into one intelligent platform, making travel planning faster, easier, and more personalized.
-
-Whether you're planning a weekend getaway or a long vacation, Smart Voyage helps you organize your journey with ease.
-
----
-
-## 🚀 Features
-
-* ✈️ AI-assisted travel planning
-* 🗺️ Personalized destination recommendations
-* 📅 Smart itinerary generation
-* 📍 Interactive destination exploration
-* 📱 Fully responsive across devices
-* ⚡ Fast and modern user experience
-* 🎨 Clean, intuitive interface
-
----
-
-## 🛠️ Tech Stack
-
-**Frontend**
-
-* React.js
-* Tailwind CSS
-* JavaScript / TypeScript
-
-**Backend**
-
-* Node.js
-* Express.js
-
-**Deployment**
-
-* Vercel
-
-> *Update this section if your stack differs.*
-
----
-
-## 📸 Preview
-
-Add screenshots here after uploading them to your repository.
-
-```md
-![Home Page](docs/home.png)
-
-![Destination Explorer](docs/destination.png)
-
-![Trip Planner](docs/planner.png)
-```
-
----
-
-## 📦 Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/<your-username>/smart-voyage.git
-```
-
-Go to the project directory:
-
-```bash
-cd smart-voyage
-```
-
-Install dependencies:
+## Run it locally
 
 ```bash
 npm install
+npm run dev        # http://localhost:3000
 ```
 
-Start the development server:
+Bookings and admin logins use **Supabase** (project `smart-voyage`, Mumbai). Copy `.env.example` to
+`.env.local` (never committed) and fill in `SUPABASE_SECRET_KEY` from Supabase → Project Settings → API Keys.
+The project URL and publishable key are built into `lib/supabase.ts`, so they are optional.
+
+## Database
+
+Tables are created by the SQL files in `supabase/migrations/`. Run each one once, in order, in
+Supabase → SQL Editor. Row-level security is on everywhere with no public policies: the browser key cannot read
+bookings, leads or admins. Only the website's server can, using the secret key.
+
+| Table | What it holds |
+|---|---|
+| `bookings` | booking requests from the website (the admin CRM's leads) |
+| `booking_events` | history of every admin change: who, what, when |
+| `admin_users` | who may sign in to `/admin` (`owner` or `staff`, can be deactivated) |
+| `leads` | enquiries from forms and destination pages (used from Phase 3) |
+
+## Admin logins
+
+Each person signs in to `/admin` with their own email and password.
+
+1. Supabase → Authentication → Users → **Add user** (tick *Auto Confirm User*).
+2. SQL Editor:
+   ```sql
+   insert into public.admin_users (user_id, email, role)
+   select id, email, 'staff' from auth.users where email = 'their@email.com';
+   ```
+3. To remove someone: `update public.admin_users set active = false where email = '...';` (takes effect at once).
+
+Passwords are reset from Supabase → Authentication → Users.
+
+## Pages
+
+| Address | What it is | Old file |
+|---|---|---|
+| `/` | Business Class home page | `premium.html` |
+| `/economy` | Economy fares | `economy.html` |
+| `/admin` | Admin CRM (login required) | `admin.html` |
+
+Old addresses (`/premium.html`, `/economy.html`, `/admin.html`) redirect to the new ones.
+
+## Project layout
+
+```
+app/
+  (premium)/          Business Class page + its layout and styles
+  (economy)/economy/  Economy page
+  (admin)/admin/      Admin page
+  api/                search, bookings, admin login and leads
+components/
+  premium/  economy/  admin/   one file per page section
+  shared/                       sections used on more than one page (Hajj offer)
+lib/
+  premium/  economy/  admin/   page interactions, one file per feature
+  shared/                       interactions shared between pages
+  server/                       server-only code: admin login, bookings, flight search
+  supabase.ts                   Supabase clients (browser key / server secret key)
+supabase/migrations/            database tables (run in the Supabase SQL Editor)
+styles/       page stylesheets (unchanged from the old site)
+public/images images and the hero video
+data/         preset flights used by the search
+legacy/       the old static site, kept for side-by-side comparison until launch
+```
+
+Each page is static HTML rendered by React; its interactions (search, booking wizard, carousels, animations)
+start from a small client component (`PremiumScripts`, `EconomyScripts`, `AdminScripts`).
+
+## Comparing with the old site
+
+`node legacy/server.js` serves the old site (set `PORT` to run it next to the new one).
+`legacy/images` is a local link to `public/images` (create it with `mklink /J legacy\images public\images`).
+
+## Before deploying to Cloudflare
 
 ```bash
-npm run dev
+npx wrangler secret put SUPABASE_SECRET_KEY
+npm run deploy
 ```
-
-Open your browser:
-
-```
-http://localhost:3000
-```
-
----
-
-## 📁 Project Structure
-
-```text
-smart-voyage/
-├── public/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   ├── assets/
-│   ├── hooks/
-│   ├── services/
-│   └── utils/
-├── package.json
-└── README.md
-```
-
----
-
-## 🌐 Live Demo
-
-Visit the live application:
-
-**https://smartvoyage.in**
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome!
-
-1. Fork the repository.
-2. Create a new feature branch.
-3. Commit your changes.
-4. Push your branch.
-5. Open a Pull Request.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-## 👨‍💻 Author
-
-Developed with ❤️ by the **Smart Voyage Team**.
-
-If you like this project, consider giving it a ⭐ on GitHub!
