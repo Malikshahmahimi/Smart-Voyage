@@ -1,3 +1,5 @@
+import { SITE_URL as SITE } from '@/lib/site';
+
 // Instant alerts to the Smart Voyage team for every new booking / enquiry from the website.
 //  - Email via Resend (https://resend.com): set RESEND_API_KEY. Goes to ALERT_EMAIL
 //    (comma-separated; default smartvoyageofficial@gmail.com). Sender: ALERT_FROM, or Resend's
@@ -16,7 +18,6 @@ export type AlertLead = {
   created_at?: string;
 };
 
-const SITE = process.env.SITE_URL || 'https://smart-voyage-v2.smartvoyageofficial.workers.dev';
 const DEFAULT_TO = 'smartvoyageofficial@gmail.com';
 const SENDER = 'Smart Voyage Alerts <onboarding@resend.dev>';
 
