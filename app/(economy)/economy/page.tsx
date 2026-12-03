@@ -33,11 +33,11 @@ export default async function EconomyPage() {
       <Navbar />
       <MobileNav />
       <Hero />
-      <InstaReels codes={REELS.economy} tone="economy">
+      <InstaReels reels={REELS.economy} tone="economy">
         <div className="section-header">
           <div className="section-label">On Instagram</div>
           <h2 className="section-title">Travel with Smart Voyage</h2>
-          <p className="section-subtitle">Real trips and reels from our Instagram. Tap a video to play.</p>
+          <p className="section-subtitle">Real trips from our Instagram. Tap a video to play it here.</p>
         </div>
       </InstaReels>
       {offer && <HajjOffer offer={offer} />}

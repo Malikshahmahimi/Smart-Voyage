@@ -35,9 +35,9 @@ export default async function PremiumPage() {
       <Hero />
       <MobileBooking />
       <MobileNav />
-      <InstaReels codes={REELS.business} tone="business">
+      <InstaReels reels={REELS.business} tone="business">
         <h2 className="p-section-title">Fly Business Class with us</h2>
-        <p className="p-section-sub">Real trips and reels from our Instagram. Tap a video to play.</p>
+        <p className="p-section-sub">Real trips from our Instagram. Tap a video to play it here.</p>
       </InstaReels>
       <Airlines />
       {offer && <HajjOffer offer={offer} />}
