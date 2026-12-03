@@ -1,3 +1,4 @@
+import { IconArrowRight } from '@/components/shared/Icons';
 export default function Services() {
   return (
     <section className="services" id="services">
@@ -13,7 +14,7 @@ export default function Services() {
               From booking your flight to planning your entire trip, we handle everything so you can focus on making memories.
             </p>
             <div style={{ marginTop: "var(--space-xl)" }}>
-              <a href="#contact" className="btn-primary">Get a Quote ✈</a>
+              <a href="/economy/book" className="btn-primary">Book now <IconArrowRight /></a>
             </div>
           </div>
           <div className="services-list">

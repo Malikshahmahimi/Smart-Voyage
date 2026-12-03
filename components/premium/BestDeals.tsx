@@ -1,4 +1,8 @@
-export default function BestDeals() {
+import { formatINR } from '@/lib/destinations';
+import { dealPath, type Deal } from '@/lib/deals';
+
+// "Best Deals" cards on the Business page. Edited in the admin page (Business Deals tab); each card opens its deal page.
+export default function BestDeals({ deals }: { deals: Deal[] }) {
   return (
     <section className="p-deals" id="p-deals">
       <div className="container">
@@ -11,39 +15,19 @@ export default function BestDeals() {
         </div>
         <div className="p-deals-sub p-reveal">Save 25–60%* on Business Class Travel</div>
         <div className="p-deals-grid">
-          <div className="p-deal-card p-reveal">
-            <div className="p-deal-image">
-              <img src="/images/singapore.png" alt="Singapore" loading="lazy" />
+          {deals.map(d => (
+            <div className="p-deal-card p-reveal" key={d.id}>
+              <a href={dealPath('business', d.slug)} className="p-deal-image" style={{ display: 'block' }} aria-label={`${d.city} deal`}>
+                <img src={d.image_url} alt={d.city} loading="lazy" />
+              </a>
+              <div className="p-deal-info">
+                <div className="p-deal-city">{d.city}</div>
+                <div className="p-deal-save">{d.tagline || `${d.cabin} Class`}</div>
+                <div className="p-deal-price">{formatINR(d.price)}*</div>
+                <a href={dealPath('business', d.slug)} className="p-deal-btn">View Deals</a>
+              </div>
             </div>
-            <div className="p-deal-info">
-              <div className="p-deal-city">Singapore</div>
-              <div className="p-deal-save">Save 25–60%* on Business Class</div>
-              <div className="p-deal-price">₹42,999*</div>
-              <a href="https://wa.me/917738836277" target="_blank" className="p-deal-btn">View Deals</a>
-            </div>
-          </div>
-          <div className="p-deal-card p-reveal">
-            <div className="p-deal-image">
-              <img src="/images/london.png" alt="London" loading="lazy" />
-            </div>
-            <div className="p-deal-info">
-              <div className="p-deal-city">London</div>
-              <div className="p-deal-save">Save 25–60%* on Business Class</div>
-              <div className="p-deal-price">₹89,999*</div>
-              <a href="https://wa.me/917738836277" target="_blank" className="p-deal-btn">View Deals</a>
-            </div>
-          </div>
-          <div className="p-deal-card p-reveal">
-            <div className="p-deal-image">
-              <img src="/images/usa.png" alt="New York" loading="lazy" />
-            </div>
-            <div className="p-deal-info">
-              <div className="p-deal-city">New York</div>
-              <div className="p-deal-save">Save 25–60%* on First Class</div>
-              <div className="p-deal-price">₹1,49,999*</div>
-              <a href="https://wa.me/917738836277" target="_blank" className="p-deal-btn">View Deals</a>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

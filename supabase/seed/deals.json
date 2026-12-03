@@ -1,0 +1,280 @@
+[
+  {
+    "kind": "economy", "slug": "mumbai-dubai", "city": "Dubai", "tagline": "",
+    "from_code": "BOM", "from_city": "Mumbai", "to_code": "DXB", "to_city": "Dubai",
+    "trip": "One Way", "cabin": "Economy", "image_url": "/images/dubai.png", "badge": "Hot Deal",
+    "price": 9999, "regular_price": 14500,
+    "content": {
+      "title": "Mumbai to Dubai Flights",
+      "intro": "Dubai is just over three hours from Mumbai, with more than 20 direct flights a day. We compare fares across full-service and low-cost airlines and lock in the lowest price for your dates, with baggage, seats and meals explained up front so there are no surprises at the airport.",
+      "facts": [
+        { "label": "Flight time", "value": "About 3 h 05 m, non-stop" },
+        { "label": "Flights per day", "value": "20+ direct departures" },
+        { "label": "Arrives at", "value": "Dubai International (DXB), Terminal 1, 2 or 3" },
+        { "label": "Baggage", "value": "7 kg cabin + 20–30 kg check-in (depends on airline and fare)" },
+        { "label": "Visa", "value": "UAE tourist visa needed — we can arrange it" },
+        { "label": "Cheapest months", "value": "May – September (summer)" }
+      ],
+      "fares": [
+        { "name": "Saver", "detail": "7 kg cabin bag, 20 kg check-in, change fee applies", "price": 9999 },
+        { "name": "Flexi", "detail": "30 kg check-in, one free date change, meal included", "price": 12499 },
+        { "name": "Return", "detail": "Mumbai – Dubai – Mumbai, 20 kg each way", "price": 19499 }
+      ],
+      "airlines": ["Emirates", "Air India", "IndiGo", "Akasa Air", "Air India Express", "SpiceJet"],
+      "highlights": ["Burj Khalifa observation deck", "Desert safari with BBQ dinner", "Dubai Mall & fountain show", "Old Dubai souks & abra ride", "Palm Jumeirah & Atlantis", "Museum of the Future"],
+      "inclusions": ["Airfare with all taxes and airport fees", "Cabin baggage as per fare", "Check-in baggage as per fare", "E-ticket on WhatsApp and email", "24×7 help from our travel desk"],
+      "exclusions": ["UAE visa fee (we can apply for you)", "Seat selection and extra baggage (available on request)", "Meals on low-cost airlines", "Travel insurance"],
+      "notes": ["Prices are per person, one way, and change with demand — book early for festival and school-holiday dates.", "Passport must be valid for at least 6 months from the travel date.", "Indian passport holders with a valid US visa or green card, or a UK or EU residence permit, may qualify for a UAE visa on arrival."],
+      "faqs": [
+        { "q": "Which airline is cheapest from Mumbai to Dubai?", "a": "Low-cost airlines such as IndiGo, Akasa Air and Air India Express usually have the lowest base fares. Once you add baggage and a meal, Emirates and Air India are often close in price — we show you the full total before you book." },
+        { "q": "How early should I book?", "a": "For the best price, book 3–6 weeks ahead. For Diwali, Christmas, Eid and summer holidays, book 8–10 weeks ahead." },
+        { "q": "Can you also book my Dubai hotel and visa?", "a": "Yes. Tell us your dates on WhatsApp and we will quote the flight, visa and hotel together." }
+      ]
+    }
+  },
+  {
+    "kind": "economy", "slug": "mumbai-delhi", "city": "Delhi", "tagline": "",
+    "from_code": "BOM", "from_city": "Mumbai", "to_code": "DEL", "to_city": "Delhi",
+    "trip": "One Way", "cabin": "Economy", "image_url": "/images/delhi.png", "badge": "Popular",
+    "price": 4999, "regular_price": 6800,
+    "content": {
+      "title": "Mumbai to Delhi Flights",
+      "intro": "India's busiest air route, with a flight almost every 15 minutes. We track fares across all airlines so you get the lowest price for your preferred time of day — early morning, office hours or late night.",
+      "facts": [
+        { "label": "Flight time", "value": "About 2 h 10 m, non-stop" },
+        { "label": "Flights per day", "value": "60+ direct departures" },
+        { "label": "Arrives at", "value": "Indira Gandhi International (DEL), Terminal 1, 2 or 3" },
+        { "label": "Baggage", "value": "7 kg cabin + 15 kg check-in" },
+        { "label": "Cheapest days", "value": "Tuesday and Wednesday departures" }
+      ],
+      "fares": [
+        { "name": "Saver", "detail": "7 kg cabin, 15 kg check-in", "price": 4999 },
+        { "name": "Flexi", "detail": "Free date change, free seat, snack included", "price": 6299 },
+        { "name": "Return", "detail": "Mumbai – Delhi – Mumbai", "price": 9599 }
+      ],
+      "airlines": ["IndiGo", "Air India", "Akasa Air", "SpiceJet", "Air India Express"],
+      "highlights": ["India Gate & Kartavya Path", "Red Fort & Chandni Chowk", "Qutub Minar", "Humayun's Tomb", "Day trip to the Taj Mahal, Agra"],
+      "inclusions": ["Airfare with all taxes and airport fees", "7 kg cabin + 15 kg check-in baggage", "E-ticket on WhatsApp and email", "Help with changes and cancellations"],
+      "exclusions": ["Seat selection on Saver fares", "Meals on low-cost airlines", "Airport transfers"],
+      "notes": ["Prices are per person, one way, and change with demand.", "Carry a government photo ID (Aadhaar, passport or driving licence) for check-in.", "Winter fog can delay morning flights in Delhi from December to January."],
+      "faqs": [
+        { "q": "What is the cheapest time to fly Mumbai to Delhi?", "a": "Early-morning and late-night flights on Tuesdays and Wednesdays are usually the cheapest." },
+        { "q": "Which terminal will I use?", "a": "It depends on the airline — your e-ticket shows the terminal for both Mumbai and Delhi." }
+      ]
+    }
+  },
+  {
+    "kind": "economy", "slug": "mumbai-kochi", "city": "Kerala", "tagline": "",
+    "from_code": "BOM", "from_city": "Mumbai", "to_code": "COK", "to_city": "Kochi, Kerala",
+    "trip": "One Way", "cabin": "Economy", "image_url": "/images/kerala.png", "badge": "Best Value",
+    "price": 3999, "regular_price": 5600,
+    "content": {
+      "title": "Mumbai to Kochi (Kerala) Flights",
+      "intro": "Fly to Kochi, the gateway to Kerala's backwaters, hill stations and beaches. Under two hours from Mumbai, with plenty of daily flights and some of the best-value fares in the country.",
+      "facts": [
+        { "label": "Flight time", "value": "About 1 h 55 m, non-stop" },
+        { "label": "Flights per day", "value": "15+ direct departures" },
+        { "label": "Arrives at", "value": "Cochin International (COK)" },
+        { "label": "Baggage", "value": "7 kg cabin + 15 kg check-in" },
+        { "label": "Best time to visit", "value": "October – March" }
+      ],
+      "fares": [
+        { "name": "Saver", "detail": "7 kg cabin, 15 kg check-in", "price": 3999 },
+        { "name": "Flexi", "detail": "Free date change, free seat", "price": 5199 },
+        { "name": "Return", "detail": "Mumbai – Kochi – Mumbai", "price": 7799 }
+      ],
+      "airlines": ["IndiGo", "Air India", "Akasa Air", "Air India Express"],
+      "highlights": ["Alleppey houseboat cruise", "Munnar tea gardens", "Fort Kochi & Chinese fishing nets", "Thekkady spice plantations", "Varkala cliff beach"],
+      "inclusions": ["Airfare with all taxes and airport fees", "7 kg cabin + 15 kg check-in baggage", "E-ticket on WhatsApp and email"],
+      "exclusions": ["Seat selection on Saver fares", "Meals on low-cost airlines", "Airport transfers"],
+      "notes": ["Prices are per person, one way, and change with demand.", "Onam (August–September) and Christmas are peak times — book early.", "Ask us for a Kerala holiday package with houseboat and hotels."],
+      "faqs": [
+        { "q": "Is Kochi the best airport for Kerala?", "a": "For Munnar, Alleppey and Fort Kochi, yes. For Varkala and Kovalam, Thiruvananthapuram (TRV) is closer — ask us for that fare too." }
+      ]
+    }
+  },
+  {
+    "kind": "economy", "slug": "mumbai-srinagar", "city": "Srinagar", "tagline": "",
+    "from_code": "BOM", "from_city": "Mumbai", "to_code": "SXR", "to_city": "Srinagar",
+    "trip": "One Way", "cabin": "Economy", "image_url": "/images/srinagar.png", "badge": "Scenic",
+    "price": 5499, "regular_price": 7900,
+    "content": {
+      "title": "Mumbai to Srinagar Flights",
+      "intro": "Dal Lake, Gulmarg and Pahalgam are a short flight away. Choose a direct flight or a one-stop connection through Delhi — we find the fastest and cheapest options for your dates.",
+      "facts": [
+        { "label": "Flight time", "value": "About 2 h 45 m direct, or 5 h+ with one stop" },
+        { "label": "Arrives at", "value": "Sheikh ul-Alam International (SXR)" },
+        { "label": "Baggage", "value": "7 kg cabin + 15 kg check-in" },
+        { "label": "Best time to visit", "value": "April – October; December – February for snow" },
+        { "label": "Check-in", "value": "Reach the airport 2 hours early — extra security checks" }
+      ],
+      "fares": [
+        { "name": "Saver", "detail": "One stop via Delhi, 15 kg check-in", "price": 5499 },
+        { "name": "Direct", "detail": "Non-stop flight, 15 kg check-in", "price": 6999 },
+        { "name": "Return", "detail": "Mumbai – Srinagar – Mumbai", "price": 11499 }
+      ],
+      "airlines": ["IndiGo", "Air India", "SpiceJet", "Akasa Air"],
+      "highlights": ["Shikara ride on Dal Lake", "Gulmarg gondola", "Pahalgam & Betaab Valley", "Sonamarg glaciers", "Mughal Gardens"],
+      "inclusions": ["Airfare with all taxes and airport fees", "7 kg cabin + 15 kg check-in baggage", "E-ticket on WhatsApp and email"],
+      "exclusions": ["Seat selection on Saver fares", "Meals on low-cost airlines", "Airport transfers"],
+      "notes": ["Prices are per person, one way, and change with demand.", "Power banks and liquids must follow airline rules strictly at Srinagar airport.", "Winter snowfall can delay flights — keep a buffer day before onward travel."],
+      "faqs": [
+        { "q": "Are there direct flights from Mumbai to Srinagar?", "a": "Yes, on some days of the week. On other days the best options connect through Delhi." }
+      ]
+    }
+  },
+  {
+    "kind": "economy", "slug": "mumbai-jaipur", "city": "Jaipur", "tagline": "",
+    "from_code": "BOM", "from_city": "Mumbai", "to_code": "JAI", "to_city": "Jaipur",
+    "trip": "One Way", "cabin": "Economy", "image_url": "/images/jaipur.png", "badge": "Trending",
+    "price": 4499, "regular_price": 6200,
+    "content": {
+      "title": "Mumbai to Jaipur Flights",
+      "intro": "The Pink City is about an hour and a half from Mumbai. Perfect for a long weekend of forts, palaces and Rajasthani food.",
+      "facts": [
+        { "label": "Flight time", "value": "About 1 h 40 m, non-stop" },
+        { "label": "Flights per day", "value": "10+ direct departures" },
+        { "label": "Arrives at", "value": "Jaipur International (JAI)" },
+        { "label": "Baggage", "value": "7 kg cabin + 15 kg check-in" },
+        { "label": "Best time to visit", "value": "October – March" }
+      ],
+      "fares": [
+        { "name": "Saver", "detail": "7 kg cabin, 15 kg check-in", "price": 4499 },
+        { "name": "Flexi", "detail": "Free date change, free seat", "price": 5799 },
+        { "name": "Return", "detail": "Mumbai – Jaipur – Mumbai", "price": 8699 }
+      ],
+      "airlines": ["IndiGo", "Air India", "SpiceJet", "Air India Express"],
+      "highlights": ["Amber Fort", "Hawa Mahal", "City Palace & Jantar Mantar", "Nahargarh Fort sunset", "Johari & Bapu Bazaar shopping"],
+      "inclusions": ["Airfare with all taxes and airport fees", "7 kg cabin + 15 kg check-in baggage", "E-ticket on WhatsApp and email"],
+      "exclusions": ["Seat selection on Saver fares", "Meals on low-cost airlines", "Airport transfers"],
+      "notes": ["Prices are per person, one way, and change with demand.", "Wedding season (November – February) fills flights quickly — book early."],
+      "faqs": [
+        { "q": "Can I combine Jaipur with Udaipur or Jodhpur?", "a": "Yes. We can book an open-jaw ticket — fly into Jaipur and back from Udaipur — often for a similar price." }
+      ]
+    }
+  },
+  {
+    "kind": "economy", "slug": "mumbai-muscat", "city": "Muscat", "tagline": "",
+    "from_code": "BOM", "from_city": "Mumbai", "to_code": "MCT", "to_city": "Muscat",
+    "trip": "One Way", "cabin": "Economy", "image_url": "/images/muscat.png", "badge": "International",
+    "price": 9999, "regular_price": 13900,
+    "content": {
+      "title": "Mumbai to Muscat Flights",
+      "intro": "Oman's calm, beautiful capital is under three hours from Mumbai. Daily direct flights make it easy for holidays, family visits and work trips.",
+      "facts": [
+        { "label": "Flight time", "value": "About 2 h 50 m, non-stop" },
+        { "label": "Arrives at", "value": "Muscat International (MCT)" },
+        { "label": "Baggage", "value": "7 kg cabin + 20–30 kg check-in (depends on airline and fare)" },
+        { "label": "Visa", "value": "Oman e-visa needed — we can arrange it" },
+        { "label": "Best time to visit", "value": "October – April" }
+      ],
+      "fares": [
+        { "name": "Saver", "detail": "7 kg cabin, 20 kg check-in", "price": 9999 },
+        { "name": "Flexi", "detail": "30 kg check-in, one free date change", "price": 12999 },
+        { "name": "Return", "detail": "Mumbai – Muscat – Mumbai", "price": 19999 }
+      ],
+      "airlines": ["Oman Air", "SalamAir", "IndiGo", "Air India Express"],
+      "highlights": ["Sultan Qaboos Grand Mosque", "Mutrah Souq & Corniche", "Royal Opera House", "Wadi Shab day trip", "Dolphin watching cruise"],
+      "inclusions": ["Airfare with all taxes and airport fees", "Cabin and check-in baggage as per fare", "E-ticket on WhatsApp and email", "24×7 help from our travel desk"],
+      "exclusions": ["Oman visa fee (we can apply for you)", "Seat selection and extra baggage", "Travel insurance"],
+      "notes": ["Prices are per person, one way, and change with demand.", "Passport must be valid for at least 6 months from the travel date.", "Ask us for our Oman holiday package with hotels, transfers and tours."],
+      "faqs": [
+        { "q": "How long does an Oman e-visa take?", "a": "Usually 2–4 working days. Send us your passport copy and photo on WhatsApp and we will apply for you." }
+      ]
+    }
+  },
+  {
+    "kind": "business", "slug": "singapore-business-class", "city": "Singapore", "tagline": "Save 25–60%* on Business Class",
+    "from_code": "BOM", "from_city": "Mumbai", "to_code": "SIN", "to_city": "Singapore",
+    "trip": "One Way", "cabin": "Business", "image_url": "/images/singapore.png", "badge": "49% OFF",
+    "price": 42999, "regular_price": 85000,
+    "content": {
+      "title": "Business Class to Singapore",
+      "intro": "Fly to Singapore in a lie-flat seat for a fraction of the published fare. Through our airline partnerships and consolidator fares, we secure Business Class seats well below what you would pay booking directly — with lounge access, priority boarding and generous baggage.",
+      "facts": [
+        { "label": "Flight time", "value": "About 5 h 30 m, non-stop" },
+        { "label": "Arrives at", "value": "Singapore Changi (SIN)" },
+        { "label": "Seat", "value": "Lie-flat or angled-flat with direct aisle access (by airline)" },
+        { "label": "Baggage", "value": "2 × 7 kg cabin + 40 kg check-in" },
+        { "label": "Lounge", "value": "Business lounge in Mumbai (T2)" },
+        { "label": "Visa", "value": "Singapore e-visa needed — we can arrange it" }
+      ],
+      "fares": [
+        { "name": "Business Saver", "detail": "Limited seats, change fee applies", "price": 42999 },
+        { "name": "Business Flex", "detail": "Free date change, refundable with fee", "price": 54999 },
+        { "name": "Business Return", "detail": "Mumbai – Singapore – Mumbai", "price": 82999 }
+      ],
+      "airlines": ["Singapore Airlines", "Air India", "Thai Airways (1 stop)", "Malaysia Airlines (1 stop)"],
+      "highlights": ["Gardens by the Bay & Supertree Grove", "Marina Bay Sands SkyPark", "Sentosa & Universal Studios", "Jewel Changi waterfall", "Night Safari"],
+      "inclusions": ["Business Class airfare with all taxes", "Priority check-in, boarding and baggage", "Business lounge access", "Chef-curated meals and drinks on board", "Complimentary luxury sedan pickup to the airport in Mumbai", "Personal travel concierge on WhatsApp"],
+      "exclusions": ["Singapore visa fee (we can apply for you)", "Hotels and transfers in Singapore (available on request)", "Travel insurance"],
+      "notes": ["*Saving compared with the airline's published Business Class fare for the same dates. Prices are per person, one way, and depend on availability.", "Seats at the lowest price are limited — share your dates early so we can hold one for you."],
+      "faqs": [
+        { "q": "How can Business Class be this cheap?", "a": "We buy through consolidator and corporate fares that airlines don't sell directly to the public. You get the same seat, service and lounge access as any other Business Class passenger." },
+        { "q": "Will I earn frequent-flyer miles?", "a": "Usually yes — share your frequent-flyer number when booking and we will add it to the ticket. Some deep-discount fares earn fewer miles; we will tell you before you book." }
+      ]
+    }
+  },
+  {
+    "kind": "business", "slug": "london-business-class", "city": "London", "tagline": "Save 25–60%* on Business Class",
+    "from_code": "BOM", "from_city": "Mumbai", "to_code": "LHR", "to_city": "London",
+    "trip": "One Way", "cabin": "Business", "image_url": "/images/london.png", "badge": "54% OFF",
+    "price": 89999, "regular_price": 195000,
+    "content": {
+      "title": "Business Class to London",
+      "intro": "Arrive in London rested. A fully flat bed, fine dining and lounge access make the nine-hour flight feel short. We secure Business Class seats on direct and one-stop flights at well below the published fare.",
+      "facts": [
+        { "label": "Flight time", "value": "About 9 h 30 m, non-stop" },
+        { "label": "Arrives at", "value": "London Heathrow (LHR)" },
+        { "label": "Seat", "value": "Fully flat bed with direct aisle access" },
+        { "label": "Baggage", "value": "2 × 23 kg + 2 cabin bags (by airline)" },
+        { "label": "Lounge", "value": "Business lounge in Mumbai, arrivals lounge on some airlines" },
+        { "label": "Visa", "value": "UK Standard Visitor visa needed" }
+      ],
+      "fares": [
+        { "name": "Business Saver", "detail": "Limited seats, change fee applies", "price": 89999 },
+        { "name": "Business Flex", "detail": "Free date change, refundable with fee", "price": 109999 },
+        { "name": "Business Return", "detail": "Mumbai – London – Mumbai", "price": 169999 }
+      ],
+      "airlines": ["British Airways", "Air India", "Virgin Atlantic", "Emirates (via Dubai)", "Qatar Airways (via Doha)"],
+      "highlights": ["Buckingham Palace & Westminster", "Tower of London & Tower Bridge", "West End theatre", "Harrods & Oxford Street", "Day trip to the Cotswolds"],
+      "inclusions": ["Business Class airfare with all taxes", "Fully flat bed and premium bedding", "Priority check-in, boarding and baggage", "Business lounge access", "Complimentary luxury sedan pickup to the airport in Mumbai", "Personal travel concierge on WhatsApp"],
+      "exclusions": ["UK visa fee", "Hotels and transfers in London (available on request)", "Travel insurance"],
+      "notes": ["*Saving compared with the airline's published Business Class fare for the same dates. Prices are per person, one way, and depend on availability.", "UK visas can take 3+ weeks in summer — apply early."],
+      "faqs": [
+        { "q": "Direct or one stop — which is better?", "a": "Direct flights save about 3 hours. One-stop flights via Dubai or Doha are often cheaper and give you a lounge break on the way." }
+      ]
+    }
+  },
+  {
+    "kind": "business", "slug": "new-york-first-class", "city": "New York", "tagline": "Save 25–60%* on First Class",
+    "from_code": "BOM", "from_city": "Mumbai", "to_code": "JFK", "to_city": "New York",
+    "trip": "One Way", "cabin": "First", "image_url": "/images/usa.png", "badge": "56% OFF",
+    "price": 149999, "regular_price": 340000,
+    "content": {
+      "title": "First Class to New York",
+      "intro": "The ultimate way to cross the world. A private suite, dine-on-demand menus, premium champagne and first-class lounges — at a price far below the published fare. We find the best First and Business Class options on direct and one-stop routes to New York.",
+      "facts": [
+        { "label": "Flight time", "value": "About 16 h non-stop, or 18 h+ with one stop" },
+        { "label": "Arrives at", "value": "New York JFK or Newark (EWR)" },
+        { "label": "Seat", "value": "Private suite or fully flat bed (by airline)" },
+        { "label": "Baggage", "value": "2 × 32 kg + cabin bags" },
+        { "label": "Lounge", "value": "First Class lounge at departure and transit airports" },
+        { "label": "Visa", "value": "US B1/B2 visa needed" }
+      ],
+      "fares": [
+        { "name": "First Saver", "detail": "One stop, limited seats", "price": 149999 },
+        { "name": "Business Class", "detail": "Direct flight, fully flat bed", "price": 119999 },
+        { "name": "First Return", "detail": "Mumbai – New York – Mumbai", "price": 289999 }
+      ],
+      "airlines": ["Emirates (via Dubai)", "Etihad (via Abu Dhabi)", "Air India (direct)", "Qatar Airways (via Doha)", "Lufthansa (via Frankfurt)"],
+      "highlights": ["Central Park", "Times Square & Broadway", "Statue of Liberty", "Top of the Rock & Empire State", "Fifth Avenue shopping"],
+      "inclusions": ["First Class airfare with all taxes", "Private suite or flat bed with premium bedding", "Dine-on-demand menu and premium drinks", "First Class lounge access", "Chauffeur service on selected airlines", "Personal travel concierge on WhatsApp"],
+      "exclusions": ["US visa fee", "Hotels and transfers in New York (available on request)", "Travel insurance"],
+      "notes": ["*Saving compared with the airline's published fare for the same dates. Prices are per person, one way, and depend on availability.", "US visa appointments can take months — check your visa is valid before booking."],
+      "faqs": [
+        { "q": "Which airline has the best First Class to New York?", "a": "Emirates (via Dubai) and Etihad (via Abu Dhabi) are popular for their private suites, onboard bar or shower on selected aircraft. We will compare options for your dates." }
+      ]
+    }
+  }
+]

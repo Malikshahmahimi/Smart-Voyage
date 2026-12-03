@@ -1,9 +1,10 @@
+import { IconArrowRight } from '@/components/shared/Icons';
+
+/** Link to the Business Class site (was the Business | Economy pill). */
 export default function GlassToggle() {
   return (
-    <div className="glass-toggle" id="class-toggle" data-active="economy">
-      <a href="/" className="glass-toggle-btn">Business</a>
-      <a href="/economy" className="glass-toggle-btn active">Economy</a>
-      <div className="glass-toggle-slider" />
-    </div>
+    <a href="/" className="class-link class-link-economy" id="class-toggle" data-class-link="">
+      Experience Business Class <IconArrowRight />
+    </a>
   );
 }

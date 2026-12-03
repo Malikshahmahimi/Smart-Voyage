@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import '@/styles/admin.css';
+import '@/styles/admin-offers.css';
 
 export const metadata: Metadata = {
-  title: 'Smart Voyage 2.0 — Admin CRM & Command Center',
+  title: 'Smart Voyage — Admin Console',
   robots: { index: false, follow: false },
   icons: { icon: '/images/favicon.png' },
 };
@@ -15,8 +16,14 @@ export const viewport: Viewport = {
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Before the first paint: if this tab already has a valid admin session, skip the login screen (no flash) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{var t=sessionStorage.getItem('sv_admin_token');if(t&&Number(t.split('.')[0])>Date.now())document.documentElement.classList.add('has-session')}catch(e){}",
+          }}
+        />
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"

@@ -1,9 +1,10 @@
+import { IconClose } from '@/components/shared/Icons';
 export default function ManageBookingModal() {
   return (
     <>
       <div className="sv-modal-backdrop" id="manage-modal-backdrop" />
       <div className="sv-manage-modal" id="manage-booking-modal" role="dialog" aria-modal="true" aria-labelledby="manage-heading">
-        <button className="sv-modal-close" id="manage-modal-close" aria-label="Close modal">✕</button>
+        <button className="sv-modal-close" id="manage-modal-close" aria-label="Close modal"><IconClose /></button>
         <div className="sv-manage-search-view" id="manage-search-view">
           <div className="sv-manage-header">
             <div className="sv-manage-logo">

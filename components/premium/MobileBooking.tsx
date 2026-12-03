@@ -1,13 +1,14 @@
+import { IconCheck, IconClose, IconShield } from '@/components/shared/Icons';
 export default function MobileBooking() {
   return (
     <section className="p-mobile-booking" id="p-mobile-booking">
       <div className="container">
         <div className="p-mb-header">
           <h2 className="p-mb-title">
-            {"Book Your "}
-            <span>Premium Flight</span>
+            {"Get your "}
+            <span>Business Class fare</span>
           </h2>
-          <p className="p-mb-sub">Search exclusive business class fares or call us for phone-only savings.</p>
+          <p className="p-mb-sub">Choose your route and book in minutes.</p>
         </div>
         <div className="p-mb-card">
           <div className="p-mb-form-top-row">
@@ -45,7 +46,7 @@ export default function MobileBooking() {
           <div className="pax-backdrop" id="pmb-pax-backdrop" />
           {" "}
           <div className="pax-modal" id="pmb-pax-modal">
-            <button className="pax-close" id="pmb-pax-close">✕</button>
+            <button className="pax-close" id="pmb-pax-close" aria-label="Close"><IconClose /></button>
             <div className="pax-rows">
               <div className="pax-row">
                 <div className="pax-info">
@@ -87,7 +88,7 @@ export default function MobileBooking() {
               <div className="pax-class-option" data-class="First">First</div>
               <div className="pax-class-option active" data-class="Business">
                 Business
-                <span className="pax-check">✓</span>
+                <span className="pax-check"><IconCheck /></span>
               </div>
             </div>
             <div className="pax-divider" />
@@ -120,33 +121,12 @@ export default function MobileBooking() {
             </div>
           </div>
           <button className="p-mb-submit" id="pmb-search-btn">
-            {"Check Your Price "}
+            {"Book now "}
             <span>›</span>
           </button>
-          <div className="p-mb-divider">
-            <span className="p-mb-divider-line" />
-            {" "}
-            <span className="p-mb-divider-text">or</span>
-            {" "}
-            <span className="p-mb-divider-line" />
-          </div>
-          <div className="p-mb-pill-phone">
-            <div className="p-mb-pill-avatar">
-              <img src="/images/customer.png" alt="Agent" />
-            </div>
-            <div className="p-mb-pill-info">
-              <a href="tel:+917738836277" className="p-mb-pill-num">Call us +91 7738836277</a>
-              {" "}
-              <span className="p-mb-pill-label">Phone-exclusive savings</span>
-            </div>
-            <div className="p-mb-pill-divider" />
-            <a href="tel:+917738836277" className="p-mb-pill-icon" aria-label="Call">
-              {" "}
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z" />
-              </svg>
-              {" "}
-            </a>
+          <div className="p-form-promise">
+            <IconShield />
+            <span>No call within 30 minutes? <strong>Your flight is free.</strong></span>
           </div>
         </div>
       </div>

@@ -1,4 +1,9 @@
-export default function Deals() {
+import { formatINR } from '@/lib/destinations';
+import { dealPath, type Deal } from '@/lib/deals';
+import { IconPlane } from '@/components/shared/Icons';
+
+// "Today's Best Fares" cards on /economy. Edited in the admin page (Economy Deals tab); each card opens its fare page.
+export default function Deals({ deals }: { deals: Deal[] }) {
   return (
     <section className="deals" id="deals">
       <div className="container">
@@ -13,192 +18,39 @@ export default function Deals() {
           </p>
         </div>
         <div className="deals-grid">
-          <div className="deal-card reveal" style={{ transitionDelay: "0.1s" }}>
-            <div className="deal-card-image">
-              <img src="/images/dubai.png" alt="Dubai skyline at night" loading="lazy" />
-              <span className="deal-badge">Hot Deal</span>
-            </div>
-            <div className="deal-card-body">
-              <div className="deal-route">
-                <div className="deal-city">
-                  <div className="deal-iata">BOM</div>
-                  <div className="deal-city-name">Mumbai</div>
-                </div>
-                <div className="deal-flight-icon">
-                  <div className="deal-type">One Way</div>
-                  <div className="deal-flight-line">
-                    <span className="plane">✈</span>
+          {deals.map((d, i) => (
+            <a key={d.id} href={dealPath('economy', d.slug)} className="deal-card reveal" style={{ transitionDelay: `${Math.min(i + 1, 6) / 10}s`, display: 'block', color: 'inherit' }}>
+              <div className="deal-card-image">
+                <img src={d.image_url} alt={d.to_city || d.city} loading="lazy" />
+                {d.badge && <span className="deal-badge">{d.badge}</span>}
+              </div>
+              <div className="deal-card-body">
+                <div className="deal-route">
+                  <div className="deal-city">
+                    <div className="deal-iata">{d.from_code}</div>
+                    <div className="deal-city-name">{d.from_city}</div>
+                  </div>
+                  <div className="deal-flight-icon">
+                    <div className="deal-type">{d.trip}</div>
+                    <div className="deal-flight-line">
+                      <span className="plane"><IconPlane /></span>
+                    </div>
+                  </div>
+                  <div className="deal-city">
+                    <div className="deal-iata">{d.to_code}</div>
+                    <div className="deal-city-name">{d.city}</div>
                   </div>
                 </div>
-                <div className="deal-city">
-                  <div className="deal-iata">DXB</div>
-                  <div className="deal-city-name">Dubai</div>
-                </div>
-              </div>
-              <div className="deal-price-row">
-                <div>
-                  <div className="deal-price-label">Starting from</div>
-                  <div className="deal-price">₹9,999</div>
-                </div>
-                <a href="#contact" className="deal-book-btn">Book Now</a>
-              </div>
-            </div>
-          </div>
-          <div className="deal-card reveal" style={{ transitionDelay: "0.2s" }}>
-            <div className="deal-card-image">
-              <img src="/images/delhi.png" alt="India Gate, New Delhi" loading="lazy" />
-              <span className="deal-badge">Popular</span>
-            </div>
-            <div className="deal-card-body">
-              <div className="deal-route">
-                <div className="deal-city">
-                  <div className="deal-iata">BOM</div>
-                  <div className="deal-city-name">Mumbai</div>
-                </div>
-                <div className="deal-flight-icon">
-                  <div className="deal-type">One Way</div>
-                  <div className="deal-flight-line">
-                    <span className="plane">✈</span>
+                <div className="deal-price-row">
+                  <div>
+                    <div className="deal-price-label">Starting from</div>
+                    <div className="deal-price">{formatINR(d.price)}</div>
                   </div>
-                </div>
-                <div className="deal-city">
-                  <div className="deal-iata">DEL</div>
-                  <div className="deal-city-name">Delhi</div>
+                  <span className="deal-book-btn">View Deal</span>
                 </div>
               </div>
-              <div className="deal-price-row">
-                <div>
-                  <div className="deal-price-label">Starting from</div>
-                  <div className="deal-price">₹4,999</div>
-                </div>
-                <a href="#contact" className="deal-book-btn">Book Now</a>
-              </div>
-            </div>
-          </div>
-          <div className="deal-card reveal" style={{ transitionDelay: "0.3s" }}>
-            <div className="deal-card-image">
-              <img src="/images/kerala.png" alt="Kerala backwaters" loading="lazy" />
-              <span className="deal-badge">Best Value</span>
-            </div>
-            <div className="deal-card-body">
-              <div className="deal-route">
-                <div className="deal-city">
-                  <div className="deal-iata">BOM</div>
-                  <div className="deal-city-name">Mumbai</div>
-                </div>
-                <div className="deal-flight-icon">
-                  <div className="deal-type">One Way</div>
-                  <div className="deal-flight-line">
-                    <span className="plane">✈</span>
-                  </div>
-                </div>
-                <div className="deal-city">
-                  <div className="deal-iata">COK</div>
-                  <div className="deal-city-name">Kerala</div>
-                </div>
-              </div>
-              <div className="deal-price-row">
-                <div>
-                  <div className="deal-price-label">Starting from</div>
-                  <div className="deal-price">₹3,999</div>
-                </div>
-                <a href="#contact" className="deal-book-btn">Book Now</a>
-              </div>
-            </div>
-          </div>
-          <div className="deal-card reveal" style={{ transitionDelay: "0.4s" }}>
-            <div className="deal-card-image">
-              <img src="/images/srinagar.png" alt="Srinagar Dal Lake" loading="lazy" />
-              <span className="deal-badge">Scenic</span>
-            </div>
-            <div className="deal-card-body">
-              <div className="deal-route">
-                <div className="deal-city">
-                  <div className="deal-iata">BOM</div>
-                  <div className="deal-city-name">Mumbai</div>
-                </div>
-                <div className="deal-flight-icon">
-                  <div className="deal-type">One Way</div>
-                  <div className="deal-flight-line">
-                    <span className="plane">✈</span>
-                  </div>
-                </div>
-                <div className="deal-city">
-                  <div className="deal-iata">SXR</div>
-                  <div className="deal-city-name">Srinagar</div>
-                </div>
-              </div>
-              <div className="deal-price-row">
-                <div>
-                  <div className="deal-price-label">Starting from</div>
-                  <div className="deal-price">₹5,499</div>
-                </div>
-                <a href="#contact" className="deal-book-btn">Book Now</a>
-              </div>
-            </div>
-          </div>
-          <div className="deal-card reveal" style={{ transitionDelay: "0.5s" }}>
-            <div className="deal-card-image">
-              <img src="/images/jaipur.png" alt="Hawa Mahal, Jaipur" loading="lazy" />
-              <span className="deal-badge">Trending</span>
-            </div>
-            <div className="deal-card-body">
-              <div className="deal-route">
-                <div className="deal-city">
-                  <div className="deal-iata">BOM</div>
-                  <div className="deal-city-name">Mumbai</div>
-                </div>
-                <div className="deal-flight-icon">
-                  <div className="deal-type">One Way</div>
-                  <div className="deal-flight-line">
-                    <span className="plane">✈</span>
-                  </div>
-                </div>
-                <div className="deal-city">
-                  <div className="deal-iata">JAI</div>
-                  <div className="deal-city-name">Jaipur</div>
-                </div>
-              </div>
-              <div className="deal-price-row">
-                <div>
-                  <div className="deal-price-label">Starting from</div>
-                  <div className="deal-price">₹4,499</div>
-                </div>
-                <a href="#contact" className="deal-book-btn">Book Now</a>
-              </div>
-            </div>
-          </div>
-          <div className="deal-card reveal" style={{ transitionDelay: "0.6s" }}>
-            <div className="deal-card-image">
-              <img src="/images/muscat.png" alt="Grand Mosque, Muscat" loading="lazy" />
-              <span className="deal-badge">International</span>
-            </div>
-            <div className="deal-card-body">
-              <div className="deal-route">
-                <div className="deal-city">
-                  <div className="deal-iata">BOM</div>
-                  <div className="deal-city-name">Mumbai</div>
-                </div>
-                <div className="deal-flight-icon">
-                  <div className="deal-type">One Way</div>
-                  <div className="deal-flight-line">
-                    <span className="plane">✈</span>
-                  </div>
-                </div>
-                <div className="deal-city">
-                  <div className="deal-iata">MCT</div>
-                  <div className="deal-city-name">Muscat</div>
-                </div>
-              </div>
-              <div className="deal-price-row">
-                <div>
-                  <div className="deal-price-label">Starting from</div>
-                  <div className="deal-price">₹9,999</div>
-                </div>
-                <a href="#contact" className="deal-book-btn">Book Now</a>
-              </div>
-            </div>
-          </div>
+            </a>
+          ))}
         </div>
       </div>
     </section>

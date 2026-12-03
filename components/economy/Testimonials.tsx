@@ -1,3 +1,4 @@
+import { Stars } from '@/components/shared/Icons';
 export default function Testimonials() {
   return (
     <section className="testimonials" id="testimonials">
@@ -11,7 +12,7 @@ export default function Testimonials() {
             </h2>
           </div>
           <div className="google-rating reveal-right">
-            <div className="google-stars">⭐⭐⭐⭐⭐</div>
+            <div className="google-stars"><Stars /></div>
             <div className="google-text">
               <svg width="18" height="18" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" />
@@ -30,7 +31,7 @@ export default function Testimonials() {
                 <path d="M11 7.5V14H7.5C7.5 15.38 8.62 16.5 10 16.5v2c-2.76 0-5-2.24-5-5V7.5h6zm7 0V14h-3.5c0 1.38 1.12 2.5 2.5 2.5v2c-2.76 0-5-2.24-5-5V7.5h6z" />
               </svg>
             </div>
-            <div className="testimonial-stars">⭐⭐⭐⭐⭐</div>
+            <div className="testimonial-stars"><Stars /></div>
             <p className="testimonial-text">
               Wonderful and smooth experience, the team was quick and prompt. They helped me manage and helped customize my itinerary amongst other things.
             </p>
@@ -48,7 +49,7 @@ export default function Testimonials() {
                 <path d="M11 7.5V14H7.5C7.5 15.38 8.62 16.5 10 16.5v2c-2.76 0-5-2.24-5-5V7.5h6zm7 0V14h-3.5c0 1.38 1.12 2.5 2.5 2.5v2c-2.76 0-5-2.24-5-5V7.5h6z" />
               </svg>
             </div>
-            <div className="testimonial-stars">⭐⭐⭐⭐⭐</div>
+            <div className="testimonial-stars"><Stars /></div>
             <p className="testimonial-text">
               Great experience! Everything from bookings to support was smooth. Definitely recommend them if you want a hassle-free travel experience.
             </p>
@@ -66,7 +67,7 @@ export default function Testimonials() {
                 <path d="M11 7.5V14H7.5C7.5 15.38 8.62 16.5 10 16.5v2c-2.76 0-5-2.24-5-5V7.5h6zm7 0V14h-3.5c0 1.38 1.12 2.5 2.5 2.5v2c-2.76 0-5-2.24-5-5V7.5h6z" />
               </svg>
             </div>
-            <div className="testimonial-stars">⭐⭐⭐⭐⭐</div>
+            <div className="testimonial-stars"><Stars /></div>
             <p className="testimonial-text">
               Smart Voyage offers really affordable flight tickets and exclusive deals. The booking process is simple and they provide great customer support. Highly recommended for budget-friendly travel!
             </p>

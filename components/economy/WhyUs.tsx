@@ -1,3 +1,14 @@
+import { IconChat, IconClock, IconGlobe, IconHotel, IconMap, IconWallet } from '@/components/shared/Icons';
+
+const FEATURES = [
+  { icon: <IconWallet />, title: 'Low fares, checked for you', text: 'We compare fares across airlines and agent rates, and tell you the full price — baggage and seats included — before you pay.' },
+  { icon: <IconChat />, title: 'Call back in 30 minutes', text: 'Send your route and date. A real agent calls you back with bookable fares — no call within 30 minutes and your flight is free.' },
+  { icon: <IconClock />, title: 'Help before and after you fly', text: 'Date changes, cancellations, web check-in and extra baggage — message the same number and we sort it out.' },
+  { icon: <IconGlobe />, title: 'Domestic and international', text: 'From Mumbai to Delhi, Kerala and Srinagar, to Dubai, Muscat, Jeddah and beyond — on every major airline.' },
+  { icon: <IconHotel />, title: 'Hotels and visas too', text: 'Need a hotel, a UAE or Oman visa, or travel insurance? We can add them to the same booking.' },
+  { icon: <IconMap />, title: 'Holidays and Umrah', text: 'Full holiday packages and Umrah trips with flights, hotels and transfers, planned around your dates.' },
+];
+
 export default function WhyUs() {
   return (
     <section className="why-us" id="why-us">
@@ -5,57 +16,22 @@ export default function WhyUs() {
         <div className="section-header reveal">
           <div className="section-label">Why Smart Voyage</div>
           <h2 className="section-title">
-            Unmatched Prices.
+            Cheaper flights.
             <br />
-            <span className="gold-text">Unmatched Service.</span>
+            <span className="gold-text">Real people.</span>
           </h2>
           <p className="section-subtitle">
-            We don't just promise the lowest prices — we guarantee them. Here's why thousands of travellers choose us.
+            You talk to an agent, not a booking robot — and you see the real price before you pay.
           </p>
         </div>
         <div className="features-grid">
-          <div className="feature-card reveal" style={{ transitionDelay: "0.1s" }}>
-            <div className="feature-icon">💰</div>
-            <h3>Best Price Guarantee</h3>
-            <p>
-              We offer the lowest prices on flights and hotels — guaranteed. No platform can compete with our rates, ensuring you never miss the best deal.
-            </p>
-          </div>
-          <div className="feature-card reveal" style={{ transitionDelay: "0.2s" }}>
-            <div className="feature-icon">🕐</div>
-            <h3>24/7 Customer Support</h3>
-            <p>
-              Our dedicated support team is always ready to assist with any inquiries or issues, providing help around the clock for a stress-free experience.
-            </p>
-          </div>
-          <div className="feature-card reveal" style={{ transitionDelay: "0.3s" }}>
-            <div className="feature-icon">⚡</div>
-            <h3>Instant Confirmations</h3>
-            <p>
-              Get your booking confirmed instantly. Our streamlined process ensures you can secure flights and accommodations in just a few clicks.
-            </p>
-          </div>
-          <div className="feature-card reveal" style={{ transitionDelay: "0.4s" }}>
-            <div className="feature-icon">🌍</div>
-            <h3>All Routes Covered</h3>
-            <p>
-              From domestic to international destinations, we cover 50+ routes across the globe. Wherever you want to fly, we've got you covered.
-            </p>
-          </div>
-          <div className="feature-card reveal" style={{ transitionDelay: "0.5s" }}>
-            <div className="feature-icon">🏨</div>
-            <h3>Hotel Deals Too</h3>
-            <p>
-              Not just flights — we offer unbeatable hotel rates at top destinations. Bundle your trip for even bigger savings on your entire journey.
-            </p>
-          </div>
-          <div className="feature-card reveal" style={{ transitionDelay: "0.6s" }}>
-            <div className="feature-icon">🗺️</div>
-            <h3>Custom Trip Planning</h3>
-            <p>
-              Need a customized itinerary? Our travel experts can plan your entire trip, from flights and hotels to activities and transfers.
-            </p>
-          </div>
+          {FEATURES.map((f, i) => (
+            <div key={f.title} className="feature-card reveal" style={{ transitionDelay: `${(i + 1) / 10}s` }}>
+              <div className="feature-icon">{f.icon}</div>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

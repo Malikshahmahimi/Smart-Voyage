@@ -1,0 +1,79 @@
+/* Line icons (components/shared/Icons.tsx) where emoji used to be. Icons are 1em and use the text colour. */
+.sv-icon { display: inline-block; vertical-align: -0.125em; flex-shrink: 0; }
+.sv-stars { display: inline-flex; gap: 2px; color: #f4b400; }
+
+/* Business page */
+.p-benefit-icon { color: var(--accent, #c4956a); line-height: 1; }
+.p-exclusive-icon { color: var(--accent, #c4956a); display: inline-flex; font-size: 18px !important; }
+.p-mob-link-icon { display: inline-flex; justify-content: center; font-size: 17px !important; }
+.pax-check { display: inline-flex; vertical-align: middle; }
+.pax-close, .p-mobile-close { font-size: 14px !important; }
+.hajj-child-icon, .hajj-incl-icon { color: var(--accent, #c4956a); display: flex; justify-content: center; }
+.hajj-contact-avatar { color: var(--accent, #c4956a); }
+.hajj-airline-pill .sv-icon { margin-right: 4px; }
+
+/* Economy page */
+.feature-icon, .contact-detail-icon { color: var(--gold-primary, #c9a84c); font-size: 1.35rem !important; }
+.nav-logo-icon, .success-checkmark, .hero-mini-badge-icon { color: var(--bg-primary, #06070b); }
+.success-checkmark { font-size: 2.2rem; }
+.hero-mini-badge-icon .sv-icon { width: 12px; height: 12px; }
+.deal-flight-line .plane { display: inline-flex; font-size: 15px; }
+.btn-primary .sv-icon, .btn-secondary .sv-icon { margin-left: 4px; }
+.google-stars .sv-stars, .testimonial-stars .sv-stars { color: #f4b400; }
+#ee-msg-icon { color: var(--gold-primary, #c9a84c); }
+.stat-number.stat-text { font-size: clamp(1.5rem, 4.2vw, 2.4rem) !important; white-space: nowrap; }
+
+
+/* ---------- Link to the other site (replaces the Business | Economy pill) ---------- */
+.class-link {
+  position: absolute; z-index: 40; display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'Inter', sans-serif; font-size: 13.5px; font-weight: 600; letter-spacing: 0.3px; text-decoration: none; white-space: nowrap;
+  padding: 6px 2px; border-bottom: 1px solid transparent; transition: border-color 0.25s, color 0.25s, gap 0.25s;
+}
+.class-link:hover { gap: 10px; }
+.class-link .sv-icon { width: 15px; height: 15px; }
+/* Business page: centred at the top of the hero, scrolls away with it */
+.class-link-business { top: 30px; left: 50%; transform: translateX(-50%); color: rgba(255, 255, 255, 0.92); }
+.class-link-business:hover { color: #fff; border-bottom-color: rgba(255, 255, 255, 0.6); }
+/* Economy page: in the top bar, where the pill was */
+.class-link-economy { position: fixed; top: 22px; right: 32px; z-index: 1001; color: var(--gold-light, #e8d48b); }
+.class-link-economy:hover { color: #fff; border-bottom-color: var(--gold-primary, #c9a84c); }
+.mob-class-link { display: inline-flex !important; align-items: center; gap: 8px; color: var(--gold-light, #e8d48b) !important; }
+.p-mob-class-link { color: var(--accent, #c4956a) !important; font-weight: 600; }
+
+@media (max-width: 1100px) and (min-width: 769px) {
+  .class-link-economy { top: 84px; right: 24px; position: absolute; }
+}
+@media (max-width: 768px) {
+  .class-link { position: absolute !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; font-size: 13px; }
+  .class-link-business { top: calc(66px + env(safe-area-inset-top, 0px)) !important; }
+  .class-link-economy { top: calc(80px + env(safe-area-inset-top, 0px)) !important; z-index: 40 !important; }
+}
+
+/* ---------- Book now: phone bottom bar, menu button, promise under the search form ---------- */
+.sv-book-bar { display: none; }
+@media (max-width: 768px) {
+  .sv-book-bar {
+    display: flex !important; position: fixed; left: 0; right: 0; bottom: 0; z-index: 998; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(13, 15, 22, 0.82); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+.sv-book-bar-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center; height: 50px; border-radius: 999px; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 700;
+  letter-spacing: 0.2px; text-decoration: none; color: #fff; background: linear-gradient(180deg, #d0a77d, #a57a52); box-shadow: 0 6px 18px rgba(196, 149, 106, 0.35);
+}
+.mobile-sticky-bar .sv-book-bar-btn { color: #06070b; background: linear-gradient(180deg, #e8d48b, #c9a84c); box-shadow: 0 6px 18px rgba(201, 168, 76, 0.3); }
+.sv-book-bar-btn:active { transform: scale(0.98); }
+.p-mob-cta-book { display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 999px; background: var(--accent, #c4956a); color: #fff !important; font-weight: 700; text-decoration: none; width: 100%; }
+.p-form-promise { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 16px 22px 18px; padding: 10px 12px; border-radius: 12px; background: #eef8f2; color: #1f7a4d; font-size: 13px; font-weight: 500; text-align: left; }
+.p-form-promise .sv-icon { font-size: 17px; }
+
+/* ---------- Economy typography: Playfair for big headings, Inter for everything else ---------- */
+:root { --font-mono: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.stat-number, .stat-number.stat-text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important; font-weight: 700 !important; text-transform: none !important;
+  letter-spacing: -0.02em !important; font-size: clamp(1.5rem, 2.6vw, 2.1rem) !important; line-height: 1.15;
+}
+.stat-label { font-size: 0.82rem; letter-spacing: 0.01em; }
+.deal-iata, .deal-price, .ticker-item .price, .footer-deal-price { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.deal-iata { font-weight: 700; }

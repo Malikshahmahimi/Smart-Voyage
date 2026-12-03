@@ -23,7 +23,7 @@ export default function Navbar() {
           {" "}
           <a href="#contact">Contact</a>
           {" "}
-          <a href="#contact" className="nav-cta">Book Now</a>
+          <a href="/economy/book" className="nav-cta">Book Now</a>
         </div>
         <button className="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu">
           <span />

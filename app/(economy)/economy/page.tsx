@@ -4,6 +4,8 @@ import Navbar from '@/components/economy/Navbar';
 import MobileNav from '@/components/economy/MobileNav';
 import Hero from '@/components/economy/Hero';
 import HajjOffer from '@/components/shared/HajjOffer';
+import { getLiveOffer } from '@/lib/server/offers';
+import { getDeals } from '@/lib/server/deals';
 import StatsBar from '@/components/economy/StatsBar';
 import WhyUs from '@/components/economy/WhyUs';
 import Deals from '@/components/economy/Deals';
@@ -17,7 +19,11 @@ import EasterEgg from '@/components/economy/EasterEgg';
 import EconomyScripts from '@/components/economy/EconomyScripts';
 
 /** Economy fares page (was economy.html). */
-export default function EconomyPage() {
+// Rendered on each visit so the monthly offer edited in the admin page shows up (see lib/server/offers.ts)
+export const dynamic = 'force-dynamic';
+
+export default async function EconomyPage() {
+  const [offer, deals] = await Promise.all([getLiveOffer(), getDeals('economy')]);
   return (
     <>
       <GlassToggle />
@@ -25,10 +31,10 @@ export default function EconomyPage() {
       <Navbar />
       <MobileNav />
       <Hero />
-      <HajjOffer />
+      {offer && <HajjOffer offer={offer} />}
       <StatsBar />
       <WhyUs />
-      <Deals />
+      {deals.length > 0 && <Deals deals={deals} />}
       <Services />
       <Testimonials />
       <Contact />

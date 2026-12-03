@@ -1,0 +1,65 @@
+/* =============================================================================
+   Phone layout fixes for the Business (/) and Economy (/economy) pages and the detail pages.
+   Loaded last by both layouts so it wins over the older, overlapping mobile rules in
+   premium.css / economy.css. Desktop is not affected (everything is inside max-width queries).
+   ============================================================================= */
+@media (max-width: 768px) {
+  html, body { overflow-x: clip; }
+
+
+  /* ---- Decorative drifting planes: they floated over buttons and text ---- */
+  #premium-ambient-plane, #ambient-plane { display: none !important; }
+
+  /* ---- WhatsApp button sits above the Book now bar ---- */
+  .p-wa-float, .whatsapp-float { bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important; right: 16px !important; }
+
+  /* ---- Keep the last lines of the page above the bottom action bar ---- */
+  /* (space is added inside the footer, so it keeps the footer's colour) */
+  .p-footer, footer.footer, .dp-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+
+  /* ---- Business page: top bar fits the screen (menu button was off-screen) ---- */
+  .p-hero-topbar { padding-left: 16px !important; padding-right: 16px !important; gap: 10px; }
+  .p-topbar-logo { min-width: 0; flex-shrink: 1; }
+  .p-topbar-logo .nav-logo-text { font-size: 1.25rem !important; letter-spacing: 1px !important; white-space: nowrap; }
+  .p-topbar-logo .nav-logo-plane { width: 22px; height: 22px; }
+  .p-topbar-right { gap: 8px !important; flex-shrink: 0; min-width: 0; }
+  .p-topbar-phone { display: none !important; }
+  .p-topbar-manage-btn {
+    width: 40px !important; height: 40px !important; padding: 0 !important; border-radius: 50% !important;
+    justify-content: center !important; gap: 0 !important; flex-shrink: 0;
+  }
+  .p-topbar-manage-btn span { display: none !important; }
+  .p-topbar-menu { display: flex !important; flex-shrink: 0; }
+
+  /* Business hero: calmer heading size, room under the switch */
+  .p-hero h1 { font-size: clamp(2.3rem, 11.5vw, 3.1rem) !important; line-height: 1.06 !important; margin-top: 34px !important; }
+
+  /* Hidden menu drawer: its shadow showed down the right edge of the whole page */
+  .p-mobile-nav:not(.open) { box-shadow: none !important; visibility: hidden; }
+  .p-mobile-nav { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.35s !important; }
+  .p-mobile-nav.open { visibility: visible; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important; }
+
+  /* Destination cards: price and "View" button no longer collide */
+  .p-dest-bottom { gap: 10px; }
+  .p-dest-price { font-size: 19px !important; white-space: nowrap; min-width: 0; }
+  .p-dest-btn { padding: 8px 14px !important; font-size: 13px !important; flex-shrink: 0; }
+
+  /* ---- Economy page: solid glass header so headings don't show through the logo ---- */
+  .navbar, .navbar.scrolled {
+    background: rgba(6, 7, 11, 0.86) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+    backdrop-filter: blur(18px) saturate(160%) !important;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.12);
+  }
+  /* Economy hero starts below the header and the switch */
+  #hero .hero-content { padding-top: 64px !important; }
+
+  /* Side-sliding reveal animations pushed content off the edge on phones: slide up instead */
+  .reveal-left, .reveal-right { transform: translateY(28px) !important; }
+  .reveal-left.visible, .reveal-right.visible { transform: none !important; }
+}
+
+@media (max-width: 380px) {
+  .p-topbar-logo .nav-logo-text { font-size: 1.1rem !important; }
+  .p-dest-card { width: 240px !important; }
+}

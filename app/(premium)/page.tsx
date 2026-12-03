@@ -1,13 +1,14 @@
 import GlassToggle from '@/components/premium/GlassToggle';
 import Hero from '@/components/premium/Hero';
 import MobileBooking from '@/components/premium/MobileBooking';
-import FlightResults from '@/components/premium/FlightResults';
 import MobileNav from '@/components/premium/MobileNav';
 import Airlines from '@/components/premium/Airlines';
 import HajjOffer from '@/components/shared/HajjOffer';
+import { getLiveOffer } from '@/lib/server/offers';
+import { getDestinationSections } from '@/lib/server/destinations';
+import { getDeals } from '@/lib/server/deals';
 import BestDeals from '@/components/premium/BestDeals';
 import Destinations from '@/components/premium/Destinations';
-import Reviews from '@/components/premium/Reviews';
 import HowItWorks from '@/components/premium/HowItWorks';
 import Benefits from '@/components/premium/Benefits';
 import Faq from '@/components/premium/Faq';
@@ -16,25 +17,26 @@ import Contact from '@/components/premium/Contact';
 import Footer from '@/components/premium/Footer';
 import WhatsAppFloat from '@/components/premium/WhatsAppFloat';
 import MobileStickyBar from '@/components/premium/MobileStickyBar';
-import BookingModal from '@/components/premium/BookingModal';
 import ManageBookingModal from '@/components/premium/ManageBookingModal';
 import PageTransition from '@/components/premium/PageTransition';
 import PremiumScripts from '@/components/premium/PremiumScripts';
 
 /** Business Class home page (was premium.html). */
-export default function PremiumPage() {
+// Rendered on each visit so the monthly offer edited in the admin page shows up (see lib/server/offers.ts)
+export const dynamic = 'force-dynamic';
+
+export default async function PremiumPage() {
+  const [offer, destinationSections, deals] = await Promise.all([getLiveOffer(), getDestinationSections(), getDeals('business')]);
   return (
     <>
       <GlassToggle />
       <Hero />
       <MobileBooking />
-      <FlightResults />
       <MobileNav />
       <Airlines />
-      <HajjOffer />
-      <BestDeals />
-      <Destinations />
-      <Reviews />
+      {offer && <HajjOffer offer={offer} />}
+      {deals.length > 0 && <BestDeals deals={deals} />}
+      {destinationSections.length > 0 && <Destinations sections={destinationSections} />}
       <HowItWorks />
       <Benefits />
       <Faq />
@@ -43,7 +45,6 @@ export default function PremiumPage() {
       <Footer />
       <WhatsAppFloat />
       <MobileStickyBar />
-      <BookingModal />
       <ManageBookingModal />
       <PageTransition />
       <PremiumScripts />

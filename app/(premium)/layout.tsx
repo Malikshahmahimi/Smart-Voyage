@@ -2,11 +2,13 @@ import type { Metadata, Viewport } from 'next';
 import '@/styles/premium.css';
 import '@/styles/hajj-offer.css';
 import 'flatpickr/dist/flatpickr.min.css';
+import '@/styles/icons.css';
+import '@/styles/mobile-fixes.css';
 
 export const metadata: Metadata = {
-  title: 'Smart Voyage Premium — Business & First Class Flight Deals',
+  title: 'Experience Business Class — Business & First Class Flight Deals | Smart Voyage',
   description:
-    'Smart Voyage Premium — Exclusive Business & First Class flight deals. Luxury sedan pickup, up to 25% off market prices, personalized concierge service.',
+    'Business and First Class fares below the airline\'s own price on Emirates, Qatar Airways, Singapore Airlines and more. Call back with real fares in 30 minutes — or your flight is free.',
   icons: { icon: '/images/favicon.png' },
 };
 

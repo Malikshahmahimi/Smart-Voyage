@@ -40,7 +40,13 @@ export async function POST(req: Request) {
   // Our own token is used from here on; end the Supabase session that the check created.
   await auth.signOut().catch(() => {});
 
-  const admin = await findActiveAdmin(data.user.id);
+  let admin;
+  try {
+    admin = await findActiveAdmin(data.user.id);
+  } catch (err) {
+    console.error(err);
+    return Response.json({ success: false, error: 'Could not reach the database. Please try again in a moment.' }, { status: 503 });
+  }
   if (!admin) return fail();
 
   await clearLoginFailures(ip, email);

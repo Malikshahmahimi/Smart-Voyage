@@ -3,11 +3,13 @@ import '@/styles/economy.css';
 import '@/styles/hajj-offer.css';
 import 'flatpickr/dist/flatpickr.min.css';
 import '@/styles/economy-inline.css';
+import '@/styles/icons.css';
+import '@/styles/mobile-fixes.css';
 
 export const metadata: Metadata = {
-  title: 'Smart Voyage — Fly Further. Pay Far Less. | Unmatched Flight Prices',
+  title: 'Fly More, Pay Far Less — Cheap Flight Deals | Smart Voyage',
   description:
-    "Smart Voyage — India's most affordable flight booking service. Unmatched prices on domestic & international flights. Mumbai to Dubai from ₹9,999. Book now!",
+    'Cheap domestic and international flights — Dubai from ₹9,999, Delhi from ₹4,999. Call back with real fares in 30 minutes — or your flight is free.',
   keywords: 'cheap flights, affordable flights India, Mumbai flights, flight booking, Smart Voyage, budget travel',
   authors: [{ name: 'Smart Voyage' }],
   icons: { icon: '/images/favicon.png' },

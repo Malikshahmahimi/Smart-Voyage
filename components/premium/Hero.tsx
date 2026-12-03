@@ -1,3 +1,4 @@
+import { IconCar, IconChat, IconCheck, IconClose, IconShield } from '@/components/shared/Icons';
 export default function Hero() {
   return (
     <section className="p-hero" id="p-hero">
@@ -30,10 +31,6 @@ export default function Hero() {
             </svg>
             <span>Manage Booking</span>
           </button>
-          <a href="tel:+917738836277" className="p-topbar-phone">
-            <span className="p-topbar-phone-label">24/7 DEALS</span>
-            <span className="p-topbar-phone-num">IND +91 7738836277</span>
-          </a>
           <button className="p-topbar-menu" id="p-hamburger" aria-label="Menu">
             <span />
             <span />
@@ -78,7 +75,7 @@ export default function Hero() {
           <div className="pax-backdrop" id="pax-backdrop" />
           {" "}
           <div className="pax-modal" id="pax-modal">
-            <button className="pax-close" id="pax-close">✕</button>
+            <button className="pax-close" id="pax-close" aria-label="Close"><IconClose /></button>
             <div className="pax-rows">
               <div className="pax-row">
                 <div className="pax-info">
@@ -120,7 +117,7 @@ export default function Hero() {
               <div className="pax-class-option" data-class="First">First</div>
               <div className="pax-class-option active" data-class="Business">
                 Business
-                <span className="pax-check">✓</span>
+                <span className="pax-check"><IconCheck /></span>
               </div>
             </div>
             <div className="pax-divider" />
@@ -148,28 +145,12 @@ export default function Hero() {
             </div>
           </div>
           <button className="p-form-submit" id="search-flight-btn">
-            Check Your Price
+            Book now
             <span>›</span>
           </button>
-          <div className="p-form-divider">
-            <span className="p-form-divider-line" />
-            <span className="p-form-divider-text">or</span>
-            <span className="p-form-divider-line" />
-          </div>
-          <div className="pill-phone">
-            <div className="pill-avatar">
-              <img src="/images/customer.png" alt="Agent" />
-            </div>
-            <div className="pill-info">
-              <a href="tel:+917738836277" className="pill-num">Call us +91 7738836277</a>
-              <span className="pill-label">Phone-exclusive savings</span>
-            </div>
-            <div className="pill-divider" />
-            <a href="tel:+917738836277" className="pill-icon" aria-label="Call">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z" />
-              </svg>
-            </a>
+          <div className="p-form-promise">
+            <IconShield />
+            <span>No call within 30 minutes? <strong>Your flight is free.</strong></span>
           </div>
         </div>
         <div className="p-hero-right">
@@ -179,47 +160,26 @@ export default function Hero() {
             <span className="highlight">Business Class</span>
           </h1>
           <p className="p-hero-sub">
-            <strong>
-              {"Save "}
-              <span className="glow-text">25–60%</span>
-              {" on Business and First class fares."}
-            </strong>
+            <strong>Business &amp; First Class fares, below the airline&apos;s own price.</strong>
             <br />
-            {" Access exclusive, unpublished premium flight deals."}
+            {" Agent fares on Emirates, Qatar Airways, Singapore Airlines and more. Book online in minutes — an agent calls you within 30 minutes to confirm."}
           </p>
           <div className="p-hero-exclusives">
             <div className="p-exclusive-item">
-              <span className="p-exclusive-icon">🚘</span>
+              <span className="p-exclusive-icon"><IconCar /></span>
               <span>
                 {"Complimentary "}
-                <strong className="glow-text-gold">Luxury Sedan</strong>
+                <strong className="glow-text-gold">luxury sedan</strong>
                 {" airport pickup & drop"}
               </span>
             </div>
             <div className="p-exclusive-item">
-              <span className="p-exclusive-icon">✦</span>
+              <span className="p-exclusive-icon"><IconChat /></span>
               <span>
-                {"Exclusive deals on "}
-                <strong>Emirates, Singapore Airlines, Lufthansa</strong>
+                <strong className="glow-text-gold">No call within 30 minutes?</strong>
+                {" Your flight is free."}
               </span>
             </div>
-          </div>
-          <div className="p-hero-trustpilot">
-            <div className="p-tp-stars">
-              <span className="tp-star">★</span>
-              <span className="tp-star">★</span>
-              <span className="tp-star">★</span>
-              <span className="tp-star">★</span>
-              <span className="tp-star half">★</span>
-            </div>
-            <span className="p-tp-count">12,768+ reviews on</span>
-            <img src="https://cdn.trustpilot.net/brand-assets/4.3.0/logo-white.svg" alt="Trustpilot" style={{ height: "25px", width: "auto", verticalAlign: "middle" }} />
-          </div>
-          <div className="p-hero-badges">
-            <img src="/images/IATA.png" alt="IATA" />
-            <img src="/images/IATAN.png" alt="IATAN" />
-            <img src="/images/ARC.png" alt="ARC" />
-            <img src="/images/BBB.png" alt="BBB" />
           </div>
         </div>
       </div>

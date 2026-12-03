@@ -49,12 +49,14 @@ function verifyToken(token: string): string | null {
 export async function findActiveAdmin(userId: string): Promise<AdminUser | null> {
   const db = supabaseAdmin();
   if (!db) return null;
-  const { data } = await db
+  const { data, error } = await db
     .from('admin_users')
     .select('user_id, email, full_name, role')
     .eq('user_id', userId)
     .eq('active', true)
     .maybeSingle();
+  // A database problem is not the same as "not an admin": callers answer 503 so staff aren't logged out
+  if (error) throw new Error('Admin lookup failed: ' + error.message);
   return (data as AdminUser) || null;
 }
 
@@ -110,7 +112,13 @@ export async function requireAdmin(req: Request): Promise<{ admin: AdminUser } |
   if (!process.env.SUPABASE_SECRET_KEY) return { denied: dbMissing() };
   const header = req.headers.get('authorization') || '';
   const userId = verifyToken(header.startsWith('Bearer ') ? header.slice(7).trim() : '');
-  const admin = userId ? await findActiveAdmin(userId) : null;
+  let admin: AdminUser | null = null;
+  try {
+    admin = userId ? await findActiveAdmin(userId) : null;
+  } catch (err) {
+    console.error(err);
+    return { denied: Response.json({ success: false, error: 'Could not reach the database. Please try again in a moment.' }, { status: 503 }) };
+  }
   if (!admin) {
     return { denied: Response.json({ success: false, error: 'Unauthorized. Please log in.' }, { status: 401 }) };
   }
