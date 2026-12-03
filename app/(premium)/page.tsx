@@ -2,6 +2,8 @@ import GlassToggle from '@/components/premium/GlassToggle';
 import Hero from '@/components/premium/Hero';
 import MobileBooking from '@/components/premium/MobileBooking';
 import MobileNav from '@/components/premium/MobileNav';
+import InstaReels from '@/components/shared/InstaReels';
+import { REELS } from '@/lib/social';
 import Airlines from '@/components/premium/Airlines';
 import HajjOffer from '@/components/shared/HajjOffer';
 import { getLiveOffer } from '@/lib/server/offers';
@@ -33,6 +35,10 @@ export default async function PremiumPage() {
       <Hero />
       <MobileBooking />
       <MobileNav />
+      <InstaReels codes={REELS.business} tone="business">
+        <h2 className="p-section-title">Fly Business Class with us</h2>
+        <p className="p-section-sub">Real trips and reels from our Instagram. Tap a video to play.</p>
+      </InstaReels>
       <Airlines />
       {offer && <HajjOffer offer={offer} />}
       {deals.length > 0 && <BestDeals deals={deals} />}

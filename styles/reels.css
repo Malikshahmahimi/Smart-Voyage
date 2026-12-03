@@ -1,0 +1,215 @@
+/* ─────────────────────────────────────────────
+   Google rating + Instagram followers (both heroes, on the dark hero background)
+   ───────────────────────────────────────────── */
+.sv-proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+}
+.sv-proof-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 7px 14px 7px 10px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  line-height: 1;
+  color: #fff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.sv-proof-item:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
+.sv-proof-item b { font-weight: 700; font-size: 14.5px; }
+.sv-proof-item span { color: rgba(255, 255, 255, 0.82); }
+.sv-proof-item .sv-proof-stars { display: inline-flex; gap: 1px; color: #fbbc04; font-size: 13px; }
+.sv-proof-ig {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  color: #fff;
+  background: linear-gradient(45deg, #f09433, #dc2743 55%, #bc1888);
+}
+.sv-proof-ig svg { width: 14px; height: 14px; }
+/* Economy hero is left-aligned; Business hero text sits on the right */
+.p-hero-right .sv-proof { margin-bottom: 18px; }
+
+/* ─────────────────────────────────────────────
+   Instagram videos under the hero
+   ───────────────────────────────────────────── */
+.sv-reels {
+  padding: 72px 0 60px;
+  overflow: hidden;
+}
+.sv-reels--business { background: var(--bg-alt, #f8f7f5); }
+.sv-reels--economy { background: var(--bg-secondary, #0c0e14); }
+
+.sv-reels-head { text-align: center; margin-bottom: 30px; }
+.sv-reels-head .p-section-sub { margin: 0 auto; }
+.sv-reels--economy .sv-reels-head .section-header { margin-bottom: 0; }
+.sv-reels-head .section-header { text-align: center; }
+.sv-reels-head .section-label { justify-content: center; }
+.sv-reels-head .section-subtitle { margin-left: auto; margin-right: auto; }
+
+.sv-reels-viewport { position: relative; }
+.sv-reels-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 6px max(20px, env(safe-area-inset-right, 0px)) 22px max(20px, env(safe-area-inset-left, 0px));
+}
+.sv-reels-track::-webkit-scrollbar { display: none; }
+
+.sv-reel {
+  position: relative;
+  flex: 0 0 clamp(272px, 80vw, 310px);
+  scroll-snap-align: center;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 2px rgba(20, 22, 30, 0.06), 0 14px 34px -14px rgba(20, 22, 30, 0.22);
+  transform: translateZ(0);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+}
+/* Centre the row when all videos fit on screen (auto margins become 0 when it scrolls) */
+.sv-reel:first-child { margin-left: auto; }
+.sv-reel:last-child { margin-right: auto; }
+@media (hover: hover) {
+  .sv-reel:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(20, 22, 30, 0.06), 0 22px 44px -16px rgba(20, 22, 30, 0.3); }
+}
+.sv-reels--economy .sv-reel { border-color: rgba(201, 168, 76, 0.18); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7); }
+
+.sv-reel iframe {
+  display: block;
+  width: 100%;
+  height: 560px;
+  border: 0;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.45s ease, height 0.35s ease;
+}
+.sv-reel.is-loaded iframe { opacity: 1; }
+
+/* Placeholder shown until the Instagram player is ready */
+.sv-reel-skeleton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  background: #fff;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+.sv-reel.is-loaded .sv-reel-skeleton { opacity: 0; }
+.sv-reel-skel-top { display: flex; align-items: center; gap: 10px; }
+.sv-reel-skel-top i { width: 32px; height: 32px; border-radius: 50%; }
+.sv-reel-skel-top b { width: 44%; height: 10px; border-radius: 6px; }
+.sv-reel-skel-media { flex: 1; border-radius: 12px; display: grid; place-items: center; color: #c9c9cf; }
+.sv-reel-skel-line { height: 10px; width: 62%; border-radius: 6px; }
+.sv-reel-skel-top i, .sv-reel-skel-top b, .sv-reel-skel-media, .sv-reel-skel-line {
+  background: linear-gradient(100deg, #f0f0f3 30%, #f8f8fa 50%, #f0f0f3 70%) 0 0 / 300% 100%;
+  animation: sv-reel-shimmer 1.4s linear infinite;
+}
+@keyframes sv-reel-shimmer { to { background-position: -150% 0; } }
+
+/* Arrows */
+.sv-reels-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  margin-top: -34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #1a1a1a;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  transition: opacity 0.25s ease, transform 0.2s ease;
+}
+.sv-reels-arrow:hover { transform: scale(1.06); }
+.sv-reels-arrow:active { transform: scale(0.94); }
+.sv-reels-arrow:disabled { opacity: 0; pointer-events: none; }
+.sv-reels-arrow:focus-visible { outline: 2px solid var(--accent, #c4956a); outline-offset: 2px; }
+.sv-reels-prev { left: max(14px, env(safe-area-inset-left, 0px)); }
+.sv-reels-next { right: max(14px, env(safe-area-inset-right, 0px)); }
+
+/* Dots */
+.sv-reels-dots { display: flex; justify-content: center; gap: 8px; margin-top: 2px; }
+.sv-reels-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.2);
+  transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s ease;
+}
+.sv-reels-dots button.is-active { width: 24px; background: var(--accent, #c4956a); }
+.sv-reels--economy .sv-reels-dots button { background: rgba(255, 255, 255, 0.22); }
+.sv-reels--economy .sv-reels-dots button.is-active { background: var(--gold-primary, #c9a84c); }
+
+/* Follow button */
+.sv-reels-follow { display: flex; justify-content: center; margin-top: 26px; padding: 0 20px; }
+.sv-reels-follow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #1a1a1a;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.sv-reels-follow-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.35); }
+.sv-reels-follow-btn svg { color: #dc2743; }
+.sv-reels-follow-btn em { font-style: normal; font-weight: 500; opacity: 0.6; }
+.sv-reels--economy .sv-reels-follow-btn { color: var(--text-primary, #f0ebe1); background: rgba(255, 255, 255, 0.06); border-color: rgba(201, 168, 76, 0.3); }
+
+@media (max-width: 768px) {
+  .sv-reels { padding: 52px 0 44px; }
+  .sv-reels-head { margin-bottom: 22px; }
+  .sv-reels-track { gap: 14px; }
+  .sv-reels-arrow { display: none; }
+  .sv-proof-item { font-size: 12.5px; padding: 6px 12px 6px 9px; min-height: 34px; }
+  .sv-proof { gap: 8px; }
+  /* clear the centred "Economy fares" link above it */
+  .p-hero-right .sv-proof { margin-top: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-reel, .sv-reel iframe, .sv-reel-skeleton, .sv-reels-dots button { transition: none; }
+  .sv-reel-skel-top i, .sv-reel-skel-top b, .sv-reel-skel-media, .sv-reel-skel-line { animation: none; }
+}
+
+/* Economy hero: fade in with the heading and buttons */
+.hero-content .sv-proof { animation: fadeInUp 0.8s var(--ease-out, ease-out) 0.7s backwards; }
+@media (prefers-reduced-motion: reduce) { .hero-content .sv-proof { animation: none; } }

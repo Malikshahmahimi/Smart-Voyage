@@ -1,3 +1,4 @@
+import SocialProof from '@/components/shared/SocialProof';
 import { IconArrowRight, IconChat, IconPhone, IconUser } from '@/components/shared/Icons';
 export default function Hero() {
   return (
@@ -29,6 +30,7 @@ export default function Hero() {
           <p className="hero-description">
             Tell us your route and date — Dubai, Delhi, Kerala, Jeddah or anywhere else — and a real agent calls you back with the lowest fare we can find within 30 minutes.
           </p>
+          <SocialProof />
           <div className="hero-cta-group">
             <a href="/economy/book" className="btn-primary" id="hero-book-btn">Book now</a>
             <a href="#deals" className="btn-secondary" id="hero-deals-btn">See today&apos;s fares <IconArrowRight /></a>

@@ -1,3 +1,4 @@
+import SocialProof from '@/components/shared/SocialProof';
 import { IconCar, IconChat, IconCheck, IconClose, IconShield } from '@/components/shared/Icons';
 export default function Hero() {
   return (
@@ -154,6 +155,7 @@ export default function Hero() {
           </div>
         </div>
         <div className="p-hero-right">
+          <SocialProof />
           <h1>
             Experience
             <br />

@@ -3,6 +3,8 @@ import PageTransition from '@/components/economy/PageTransition';
 import Navbar from '@/components/economy/Navbar';
 import MobileNav from '@/components/economy/MobileNav';
 import Hero from '@/components/economy/Hero';
+import InstaReels from '@/components/shared/InstaReels';
+import { REELS } from '@/lib/social';
 import HajjOffer from '@/components/shared/HajjOffer';
 import { getLiveOffer } from '@/lib/server/offers';
 import { getDeals } from '@/lib/server/deals';
@@ -31,6 +33,13 @@ export default async function EconomyPage() {
       <Navbar />
       <MobileNav />
       <Hero />
+      <InstaReels codes={REELS.economy} tone="economy">
+        <div className="section-header">
+          <div className="section-label">On Instagram</div>
+          <h2 className="section-title">Travel with Smart Voyage</h2>
+          <p className="section-subtitle">Real trips and reels from our Instagram. Tap a video to play.</p>
+        </div>
+      </InstaReels>
       {offer && <HajjOffer offer={offer} />}
       <StatsBar />
       <WhyUs />
