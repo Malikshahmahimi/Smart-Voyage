@@ -317,30 +317,32 @@
 
 /* Big play button */
 .sv-reel-play {
+  /* centred on the video at every size (no offsets that can drift) */
   position: absolute;
   z-index: 3;
-  top: 50%;
-  left: 50%;
-  width: 64px;
-  height: 64px;
-  margin: -32px 0 0 -32px;
-  display: grid;
-  place-items: center;
+  inset: 0;
+  margin: auto;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 50%;
   pointer-events: none;
   transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.sv-reel-play svg { margin-left: 3px; }
+/* the triangle's visual centre sits slightly right of its box */
+.sv-reel-play svg { display: block; flex: none; transform: translateX(2px); }
 @media (hover: hover) { .sv-reel:hover .sv-reel-play { transform: scale(1.08); } }
-.sv-reel.is-playing .sv-reel-play,
-.sv-reel.is-preview .sv-reel-play { opacity: 0; transform: scale(0.7); }
+.sv-reel.is-playing .sv-reel-play { opacity: 0; transform: scale(0.7); }
 
 /* "Tap again to watch on Instagram" after the second tap */
 .sv-reel-hint {
   position: absolute;
   z-index: 3;
   left: 50%;
-  top: calc(50% + 46px);
+  top: calc(50% + 42px);
   display: inline-flex;
   align-items: center;
   gap: 6px;

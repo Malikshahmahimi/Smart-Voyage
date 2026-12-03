@@ -7,6 +7,8 @@ import 'flatpickr/dist/flatpickr.min.css';
 import '@/styles/economy-inline.css';
 import '@/styles/icons.css';
 import '@/styles/mobile-fixes.css';
+import '@/styles/reels.css';
+import '@/styles/mobile-compact.css';
 
 export const metadata: Metadata = {
   title: 'Fly More, Pay Far Less — Cheap Flight Deals | Smart Voyage',

@@ -1,10 +1,6 @@
-import { IconArrowRight } from '@/components/shared/Icons';
+import ClassToggle from '@/components/shared/ClassToggle';
 
-/** Link to the Business Class site (was the Business | Economy pill). */
+/** Business | Economy switch (bottom-left corner on computers; in the menu on phones). */
 export default function GlassToggle() {
-  return (
-    <a href="/" className="class-link class-link-economy" id="class-toggle" data-class-link="">
-      Experience Business Class <IconArrowRight />
-    </a>
-  );
+  return <ClassToggle current="economy" />;
 }

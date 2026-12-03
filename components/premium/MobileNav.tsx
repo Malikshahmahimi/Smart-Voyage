@@ -1,5 +1,5 @@
 import { IconArrowRight, IconCar, IconClipboard, IconClose, IconGlobe, IconHelp, IconMail, IconMoon, IconPlane, IconSearch, IconTag } from '@/components/shared/Icons';
-export default function MobileNav() {
+export default function MobileNav({ hasOffer = false }: { hasOffer?: boolean }) {
   return (
     <>
       <div className="p-mobile-nav-backdrop" id="p-mobile-nav-backdrop" />
@@ -43,10 +43,12 @@ export default function MobileNav() {
               <span className="p-mob-link-icon"><IconGlobe /></span>
               Destinations
             </a>
-            <a href="#hajj-offer" className="p-mob-link">
-              <span className="p-mob-link-icon"><IconMoon /></span>
-              Hajj & Umrah
-            </a>
+            {hasOffer && (
+              <a href="#hajj-offer" className="p-mob-link">
+                <span className="p-mob-link-icon"><IconMoon /></span>
+                Hajj & Umrah
+              </a>
+            )}
             <a href="#p-benefits" className="p-mob-link">
               <span className="p-mob-link-icon"><IconCar /></span>
               What you get

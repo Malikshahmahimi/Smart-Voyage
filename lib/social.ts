@@ -9,7 +9,7 @@ export const INSTAGRAM_HANDLE = 'smart.voyage_official';
 export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`;
 export const INSTAGRAM_FOLLOWERS = '830+';
 
-// Instagram videos shown under the hero. The video files and cover images are copies of the posts,
+// Instagram videos shown under the hero. The video files and Instagram cover images are copies of the posts,
 // stored in public/videos/<code>.mp4 and .jpg (played through /reels/<code>.mp4 so iPhones can stream them).
 // "likes" is the count when the videos were added; update it here if you like.
 export type Reel = { code: string; caption: string; likes: number };

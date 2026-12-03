@@ -1,0 +1,367 @@
+/* ═══════════════════════════════════════════════════════════════
+   Compact phone layout for the Business (/) and Economy (/economy) pages.
+   Loaded last on both pages. Everything except the first block applies
+   only at phone width (≤ 768px).
+   - Heroes: short text, small rating badges, no class link (it is in the menu)
+   - Card sections become small cards in sideways-scrolling rows
+   - A small "Book now" pill (bottom-left) replaces the full-width bar
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ---------- All sizes: no blue tap box, no focus ring after a tap or click ---------- */
+a, button, input, select, textarea, label, summary, [role='button'], [role='tab'], [tabindex] {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus:not(:focus-visible) { outline: none; }
+
+/* Short / long versions of the same text */
+.sv-short { display: none; }
+
+/* ---------- Business | Economy switch: small glass toggle, bottom-left (computers) ---------- */
+.class-switch {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 1002;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 999px;
+  font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 32px -14px rgba(40, 30, 20, 0.45), inset 0 1px 0 #fff;
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+}
+.class-switch-seg {
+  position: relative;
+  z-index: 1;
+  padding: 10px 18px;
+  border-radius: 999px;
+  text-align: center;
+  color: #5d5a55;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+a.class-switch-seg:hover { color: #1a1a1a; }
+.class-switch-seg.is-active { color: #fff; }
+.class-switch-glider {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #d2a676, #b4834f);
+  box-shadow: 0 4px 12px -4px rgba(150, 100, 50, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.class-switch--economy .class-switch-glider,
+.class-switch--business.is-switching .class-switch-glider { transform: translateX(100%); }
+.class-switch--economy.is-switching .class-switch-glider { transform: translateX(0); }
+.class-switch.is-switching .class-switch-seg.is-active { color: inherit; }
+.class-switch--economy {
+  background: rgba(14, 15, 22, 0.62);
+  border-color: rgba(201, 168, 76, 0.35);
+  box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(232, 212, 139, 0.18);
+}
+.class-switch--economy .class-switch-seg { color: #cfc6b0; }
+.class-switch--economy a.class-switch-seg:hover { color: #fff; }
+.class-switch--economy .class-switch-seg.is-active { color: #14110a; }
+.class-switch--economy .class-switch-glider { background: linear-gradient(180deg, #ecd892, #c9a84c); }
+/* the old text link is no longer used */
+.class-link { display: none !important; }
+
+/* ---------- Book now pill: hidden on computers ---------- */
+.sv-book-pill { display: none; }
+
+@media (max-width: 768px) {
+  .sv-long { display: none !important; }
+  .sv-short { display: inline !important; }
+  .class-switch { display: none; }
+
+  /* ─── Book now: small pill bottom-left, WhatsApp bottom-right ─── */
+  .sv-book-pill {
+    display: inline-flex;
+    position: fixed;
+    z-index: 998;
+    left: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    height: 48px;
+    padding: 0 20px 0 16px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(180deg, #d2a676, #b4834f);
+    box-shadow: 0 12px 26px -10px rgba(120, 80, 40, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.2s ease;
+  }
+  .sv-book-pill:active { transform: scale(0.96); }
+  .sv-book-pill .sv-icon, .sv-book-pill svg { width: 17px; height: 17px; }
+  .sv-book-pill--economy { color: #14110a; background: linear-gradient(180deg, #ecd892, #c9a84c); box-shadow: 0 12px 26px -10px rgba(201, 168, 76, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+  .p-wa-float, .whatsapp-float { bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important; right: 16px !important; }
+  /* room under the footer for the floating buttons */
+  .p-footer, footer.footer { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
+
+  /* Manage Booking window: keep the close button clear of the Print button */
+  #manage-ticket-view { padding-top: 38px; }
+
+  /* ─── Rating badges: one small row ─── */
+  .sv-proof { flex-wrap: nowrap; gap: 6px; margin-bottom: 14px; }
+  .sv-proof-item { min-height: 30px; padding: 5px 10px 5px 7px; gap: 5px; font-size: 11.5px; }
+  .sv-proof-item b { font-size: 12.5px; }
+  .sv-proof-item .sv-proof-stars { font-size: 11px; }
+  .sv-proof-item .sv-proof-stars svg:not(:first-child) { display: none; }
+  .sv-proof-ig { width: 18px; height: 18px; border-radius: 6px; }
+  .sv-proof-ig svg { width: 11px; height: 11px; }
+  .sv-proof-item > svg:first-child { width: 14px; height: 14px; }
+  .p-hero-right .sv-proof { margin-top: 0 !important; }
+
+  /* ─── Business hero ─── */
+  .p-hero { height: auto !important; min-height: 0 !important; padding-bottom: 22px !important; }
+  .p-hero > .container { height: auto !important; padding-top: 78px !important; padding-bottom: 0 !important; }
+  .p-hero h1 { font-size: 34px !important; line-height: 1.05 !important; margin-bottom: 10px !important; }
+  .p-hero-sub { font-size: 14px !important; line-height: 1.45 !important; margin-bottom: 14px !important; }
+  .p-hero-exclusives { flex-direction: row !important; flex-wrap: wrap; gap: 6px !important; }
+  .p-exclusive-item { padding: 7px 12px 7px 9px !important; border-radius: 999px !important; font-size: 12px !important; gap: 6px !important; width: auto !important; }
+  .p-exclusive-icon { width: 20px !important; height: 20px !important; min-width: 20px !important; }
+
+  /* Phone booking form under the hero */
+  .p-mb-header { margin-bottom: 12px !important; }
+  .p-mb-title { font-size: 20px !important; }
+  .p-mb-sub { font-size: 13px !important; }
+
+  /* ─── Economy hero ─── */
+  .hero { height: auto !important; min-height: 0 !important; padding-top: 84px !important; padding-bottom: 18px !important; }
+  .hero-content { padding-top: 0 !important; }
+  .hero-mini-trust { display: none !important; }
+  .hero-title { font-size: 38px !important; line-height: 1.05 !important; margin-bottom: 12px !important; }
+  .hero-description { font-size: 14px !important; line-height: 1.5 !important; margin-bottom: 16px !important; max-width: 32ch; }
+  .hero-cta-group { margin-bottom: 14px !important; gap: 8px !important; }
+  .hero-cta-group .btn-primary, .hero-cta-group .btn-secondary { height: 42px !important; padding: 0 18px !important; font-size: 13.5px !important; }
+  .price-match-badge { margin-bottom: 18px !important; }
+
+  /* ─── Section spacing and headings ─── */
+  .p-deals, .p-destinations, .p-how, .p-benefits, .p-faq, .p-contact { padding-top: 36px !important; padding-bottom: 36px !important; }
+  .p-airlines { padding-top: 28px !important; padding-bottom: 24px !important; }
+  .p-proof { padding-top: 24px !important; padding-bottom: 24px !important; }
+  .p-section-title { font-size: 24px !important; margin-bottom: 6px !important; }
+  .p-section-sub { font-size: 13.5px !important; margin-bottom: 16px !important; }
+  .p-deals-label span[style] { font-size: 20px !important; }
+  .p-deals-sub { margin-bottom: 14px !important; font-size: 13px !important; }
+
+  .why-us, .deals, .services, .testimonials, .contact { padding-top: 40px !important; padding-bottom: 40px !important; }
+  .stats-bar { padding-top: 22px !important; padding-bottom: 22px !important; }
+  .section-header, .why-us .section-header, .deals .section-header { margin-bottom: 18px !important; }
+  .section-label { margin-bottom: 8px !important; }
+  .section-title { font-size: 26px !important; margin-bottom: 8px !important; }
+  .section-subtitle {
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ─── Sideways rows of small cards ─── */
+  .p-deals-grid, .p-how-grid, .p-benefits-grid { --rail-pad: 18px; }
+  .features-grid, .deals-grid, .services-list, .testimonials-grid { --rail-pad: 16px; }
+  .p-deals-grid, .p-how-grid, .p-benefits-grid,
+  .features-grid, .deals-grid, .services-list, .testimonials-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    grid-template-columns: none !important;
+    gap: 12px !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--rail-pad);
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0 calc(-1 * var(--rail-pad)) !important;
+    padding: 4px var(--rail-pad) 14px !important;
+  }
+  .p-deals-grid::-webkit-scrollbar, .p-how-grid::-webkit-scrollbar, .p-benefits-grid::-webkit-scrollbar,
+  .features-grid::-webkit-scrollbar, .deals-grid::-webkit-scrollbar, .services-list::-webkit-scrollbar, .testimonials-grid::-webkit-scrollbar { display: none; }
+  .p-deals-grid > *, .p-how-grid > *, .p-benefits-grid > *,
+  .features-grid > *, .deals-grid > *, .services-list > *, .testimonials-grid > * {
+    flex: 0 0 var(--card-w, 72%) !important;
+    max-width: 290px !important;
+    min-width: 0;
+    margin: 0 !important;
+    scroll-snap-align: start;
+    /* cards off to the side never get a "scrolled into view" signal, so show them at once */
+    opacity: 1 !important;
+    transform: none !important;
+    transition-delay: 0s !important;
+  }
+
+  /* Business: deal cards */
+  .p-deals-grid { --card-w: 70%; }
+  .p-deal-image { height: 128px !important; }
+  .p-deal-info { padding: 12px 14px 14px !important; }
+  .p-deal-city { font-size: 17px !important; }
+  .p-deal-save { font-size: 12px !important; margin: 2px 0 6px !important; }
+  .p-deal-price { font-size: 18px !important; margin-bottom: 10px !important; }
+  .p-deal-btn { padding: 9px 14px !important; font-size: 13px !important; }
+
+  /* Business: how it works / benefits */
+  .p-how-grid { --card-w: 66%; }
+  .p-how-item { padding: 16px !important; height: auto !important; }
+  .p-how-num { width: 30px !important; height: 30px !important; font-size: 14px !important; margin-bottom: 10px !important; }
+  .p-how-item h3, .p-benefit-card h3 { font-size: 15px !important; margin-bottom: 6px !important; }
+  .p-how-item p, .p-benefit-card p {
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .p-benefits-grid { --card-w: 60%; }
+  .p-benefit-card { padding: 16px 14px !important; height: auto !important; text-align: left !important; }
+  .p-benefit-icon { margin: 0 0 10px !important; }
+
+  /* Business: questions, clients, contact, footer */
+  .p-faq-q { font-size: 14px !important; padding-top: 14px !important; padding-bottom: 14px !important; }
+  .p-faq-a { font-size: 13px !important; }
+  .p-contact-title { font-size: 24px !important; }
+  .p-contact-desc { font-size: 13.5px !important; margin-bottom: 16px !important; }
+  .p-contact-cards { gap: 10px !important; }
+  .p-contact-card {
+    display: grid !important;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 2px;
+    align-items: start;
+    padding: 14px !important;
+    text-align: left !important;
+  }
+  .p-contact-card > * { grid-column: 2; margin: 0 !important; }
+  .p-contact-card .p-contact-card-icon { grid-column: 1; grid-row: 1 / span 4; width: 40px !important; height: 40px !important; }
+  .p-contact-card-divider { display: none !important; }
+  .p-contact-card-title { font-size: 15px !important; }
+  .p-contact-card-text {
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .p-contact-card-link { margin-top: 6px !important; font-size: 13px !important; }
+  .p-footer { padding-top: 36px !important; }
+  .p-footer-grid { grid-template-columns: 1fr 1fr !important; gap: 22px 16px !important; }
+  .p-footer-brand { grid-column: 1 / -1; }
+  .p-footer-col h4 { font-size: 13px !important; margin-bottom: 8px !important; }
+  .p-footer-col a, .p-footer-col li { font-size: 13px !important; }
+
+  /* Economy: facts under the hero, 2 × 2 */
+  .stats-grid { gap: 14px 12px !important; }
+  .stat-number { font-size: 22px !important; }
+  .stat-label { font-size: 11.5px !important; }
+
+  /* Economy: why us */
+  .features-grid { --card-w: 74%; }
+  .feature-card { padding: 18px !important; height: auto !important; }
+  .feature-icon { width: 38px !important; height: 38px !important; margin-bottom: 12px !important; }
+  .feature-card h3 { font-size: 16px !important; margin-bottom: 6px !important; }
+  .feature-card p {
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Economy: fares */
+  .deals-grid { --card-w: 76%; }
+  .deal-card-image { height: 120px !important; }
+  .deal-card-body { padding: 14px !important; }
+  .deal-iata { font-size: 20px !important; }
+  .deal-city-name { font-size: 11px !important; }
+  .deal-route { margin-bottom: 12px !important; }
+  .deal-price { font-size: 20px !important; }
+  .deal-book-btn { padding: 8px 14px !important; font-size: 12.5px !important; }
+
+  /* Economy: services */
+  .services-layout { gap: 16px !important; }
+  .services-left > div[style] { margin-top: 12px !important; }
+  .services-list { --card-w: 74%; }
+  .service-item { padding: 16px !important; height: auto !important; gap: 12px !important; }
+  .service-number { font-size: 22px !important; }
+  .service-content h3 { font-size: 15px !important; margin-bottom: 4px !important; }
+  .service-content p {
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Economy: reviews */
+  .testimonials-header { margin-bottom: 16px !important; gap: 10px !important; }
+  .testimonials-grid { --card-w: 82%; }
+  .testimonial-card { padding: 20px 18px !important; height: auto !important; }
+  .testimonial-quote { width: 26px !important; height: 26px !important; margin-bottom: 8px !important; }
+  .testimonial-text {
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+    margin-bottom: 14px !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Economy: contact and footer */
+  .contact-layout { gap: 20px !important; }
+  .contact-details { gap: 10px !important; margin-top: 14px !important; }
+  .contact-detail-item { padding: 10px 12px !important; }
+  .contact-form-wrapper { padding: 20px 16px !important; }
+  .form-header { margin-bottom: 14px !important; }
+  footer.footer { padding-top: 40px !important; }
+  .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 24px 16px !important; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-brand p { font-size: 13px !important; margin-bottom: 12px !important; }
+  .footer-column h4 { font-size: 13px !important; margin-bottom: 10px !important; }
+  .footer-column a, .footer-column li { font-size: 13px !important; }
+  .footer-deals { display: none !important; }
+  .footer-bottom { margin-top: 24px !important; padding-top: 16px !important; font-size: 12px !important; }
+}
+
+/* ---------- Instagram videos on phones: smaller cards and overlays ---------- */
+@media (max-width: 768px) {
+  .sv-reels { padding: 36px 0 26px !important; }
+  .sv-reels-head { margin-bottom: 16px !important; }
+  .sv-reels-titles .p-section-sub, .sv-reels-titles .section-subtitle { display: none; }
+  .sv-reels-track { gap: 10px; padding-bottom: 14px; }
+  .sv-reel { flex-basis: 56vw; max-width: 230px; border-radius: 18px; }
+  .sv-reel-top { top: 9px; left: 9px; right: 48px; }
+  .sv-reel-user { font-size: 10.5px; padding: 3px 9px 3px 3px; gap: 5px; }
+  .sv-reel-avatar { width: 18px; height: 18px; }
+  .sv-reel-sound { top: 9px; right: 9px; width: 30px; height: 30px; }
+  .sv-reel-rail { right: 7px; bottom: 58px; gap: 7px; }
+  .sv-reel-action { width: 34px; min-height: 34px; padding: 5px 0; border-radius: 17px; }
+  .sv-reel-action svg { width: 16px; height: 16px; }
+  .sv-reel-action b { font-size: 10px; }
+  .sv-reel-bottom { left: 10px; right: 48px; bottom: 10px; }
+  .sv-reel-bottom p { font-size: 11.5px; margin-bottom: 8px; }
+  .sv-reel-play { width: 52px; height: 52px; }
+  .sv-reel-play svg { width: 19px; height: 19px; }
+  .sv-reel-hint { top: calc(50% + 36px); font-size: 10.5px; padding: 6px 10px; }
+}

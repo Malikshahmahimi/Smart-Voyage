@@ -32,7 +32,7 @@ const phoneOk = (p: string) => p.replace(/\D/g, '').length >= 10;
 const SAVE_KEY = 'sv_checkout';
 
 type Form = {
-  from: string; to: string; depart: string; ret: string; trip: string; cabin: string; fare: string;
+  from: string; to: string; depart: string; arrival: string; ret: string; trip: string; cabin: string; fare: string;
   adults: number; children: number; infants: number;
   email: string; name: string; phone: string; address: string; city: string; pin: string;
   travellers: string[]; note: string; website: string;
@@ -53,7 +53,7 @@ function Counter({ label, hint, value, min, onChange }: { label: string; hint: s
 
 export default function Checkout({ item }: { item: CheckoutItem }) {
   const [f, setF] = useState<Form>(() => ({
-    from: item.from || '', to: item.to || '', depart: item.depart || '', ret: item.ret || '',
+    from: item.from || '', to: item.to || '', depart: item.depart || '', arrival: '', ret: item.ret || '',
     trip: item.trip || 'Round Trip', cabin: item.cabin || (item.kind === 'economy' ? 'Economy' : 'Business'),
     fare: item.fare || item.fares?.[0]?.name || '',
     adults: item.adults || 1, children: item.children || 0, infants: item.infants || 0,
@@ -86,7 +86,7 @@ export default function Checkout({ item }: { item: CheckoutItem }) {
   const payload = useMemo(() => ({
     kind: item.kind, itemTitle: item.type === 'flight' ? `${f.cabin} flight ${routeText}` : item.title,
     fare: f.fare, priceShown: unit ? `${inr(unit)} per person${estimate ? ` (est. total ${inr(estimate)})` : ''}` : '',
-    from: f.from, to: f.to, depart: f.depart, return: f.ret, trip: f.trip, cabin: f.cabin,
+    from: f.from, to: f.to, depart: f.depart, arrival: f.arrival, return: f.ret, trip: f.trip, cabin: f.cabin,
     adults: f.adults, children: f.children, infants: f.infants,
     email: f.email, name: f.name, phone: f.phone, address: f.address, city: f.city, pin: f.pin,
     travellers: f.travellers, note: f.note, website: f.website,
@@ -169,6 +169,7 @@ export default function Checkout({ item }: { item: CheckoutItem }) {
           <dl className="co-sum-list">
             {item.type !== 'flight' && routeText && <><dt>Route</dt><dd>{routeText}</dd></>}
             {f.depart && <><dt>{item.type === 'package' ? 'Travel date' : 'Departure'}</dt><dd>{f.depart}</dd></>}
+            {f.arrival && <><dt>Arrival</dt><dd>{f.arrival}</dd></>}
             {f.ret && <><dt>Return</dt><dd>{f.ret}</dd></>}
             {f.fare && <><dt>Fare</dt><dd>{f.fare}</dd></>}
             <dt>Travellers</dt><dd>{total} {total === 1 ? 'person' : 'people'}</dd>
@@ -246,7 +247,8 @@ export default function Checkout({ item }: { item: CheckoutItem }) {
                 )}
                 <div className="co-grid">
                   <label className="co-field"><span>{item.type === 'package' ? 'Travel date' : 'Departure'}</span><input type="date" value={f.depart} onChange={e => set('depart', e.target.value)} /></label>
-                  {(item.type !== 'package' && f.trip !== 'One Way') && <label className="co-field"><span>Return <em>(optional)</em></span><input type="date" value={f.ret} onChange={e => set('ret', e.target.value)} /></label>}
+                  <label className="co-field"><span>Arrival <em>(optional)</em></span><input type="date" value={f.arrival} min={f.depart || undefined} onChange={e => set('arrival', e.target.value)} /></label>
+                  {(item.type !== 'package' && f.trip !== 'One Way') && <label className="co-field"><span>Return <em>(optional)</em></span><input type="date" value={f.ret} min={f.arrival || f.depart || undefined} onChange={e => set('ret', e.target.value)} /></label>}
                 </div>
                 <div className="co-counters">
                   <Counter label="Adults" hint="12+ years" value={f.adults} min={1} onChange={v => set('adults', v)} />

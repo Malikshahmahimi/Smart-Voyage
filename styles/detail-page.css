@@ -202,6 +202,7 @@
 .dp-footer a:hover { color: var(--dp-accent); }
 
 .dp-mobile-bar { display: none; }
+.dp-days-toggle { display: none; }
 
 /* ---------- Tablet & mobile ---------- */
 @media (max-width: 980px) {
@@ -218,10 +219,6 @@
   .dp-hero-content { padding: 40px 0 36px; }
   .dp-hero-actions .dp-btn { flex: 1 1 100%; }
   .dp-route { gap: 12px; }
-  .dp-layout { padding: 24px 0 110px; gap: 24px; }
-  .dp-section { padding: 24px 20px; border-radius: 16px; }
-  .dp-h2 { font-size: 1.45rem; }
-  .dp-intro { font-size: 16px; }
   .dp-days::before { left: 21px; }
   .dp-day { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
   .dp-day-num { width: 44px; height: 44px; box-shadow: 0 0 0 4px var(--dp-surface); }
@@ -231,12 +228,48 @@
   .dp-day-head h3 { font-size: 16px; }
   .dp-incl-grid { grid-template-columns: 1fr; }
   .dp-related-grid { grid-template-columns: 1fr; }
-  .dp-mobile-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--dp-surface); border-top: 1px solid var(--dp-bdr); box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08); }
-  .dp-mobile-from { font-size: 11px; color: var(--dp-text3); text-transform: uppercase; letter-spacing: 1px; }
-  .dp-mobile-price { font-family: 'Playfair Display', Georgia, serif; font-size: 1.4rem; font-weight: 600; }
-  .dp-mobile-price span { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--dp-text3); font-weight: 400; }
-  .dp-mobile-bar .dp-btn { padding: 12px 20px; }
-  .dp ~ .p-wa-float, .dp ~ .whatsapp-float { bottom: 90px !important; }
+  /* Book now: a small floating capsule bottom-left (same place as on the home pages) */
+  .dp-mobile-bar {
+    display: flex; position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 50;
+    align-items: center; gap: 12px; padding: 5px 5px 5px 16px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.84); border: 1px solid var(--dp-bdr);
+    box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
+  }
+  .dp-dark .dp-mobile-bar { background: rgba(14, 15, 22, 0.8); box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(232, 212, 139, 0.15); }
+  .dp-mobile-from { font-size: 9.5px; color: var(--dp-text3); text-transform: uppercase; letter-spacing: 1px; line-height: 1.1; }
+  .dp-mobile-price { font-family: 'Playfair Display', Georgia, serif; font-size: 1.05rem; font-weight: 600; line-height: 1.15; }
+  .dp-mobile-price span { font-family: 'Inter', sans-serif; font-size: 10.5px; color: var(--dp-text3); font-weight: 400; }
+  .dp-mobile-bar .dp-btn { padding: 10px 16px; font-size: 13.5px; border-radius: 999px; }
+  .dp ~ .p-wa-float, .dp ~ .whatsapp-float { bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important; }
+
+  /* Compact sections below the hero (the hero itself stays as it is) */
+  .dp-layout { padding: 20px 0 92px; gap: 18px; }
+  .dp-section { padding: 18px 16px; border-radius: 14px; }
+  .dp-h2 { font-size: 1.25rem; }
+  .dp-intro { font-size: 15px; }
+  /* "More deals" / "You may also like": one sideways row of small cards */
+  .dp-related-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px 10px; scroll-padding-inline: 16px; }
+  .dp-related-grid::-webkit-scrollbar { display: none; }
+  .dp-related-grid > * { flex: 0 0 72%; max-width: 280px; scroll-snap-align: start; }
+  /* Itinerary: first two points of each day, full plan behind one button */
+  .dp-day-body li { font-size: 13.5px; line-height: 1.5; }
+  .dp-days:not(.is-open) .dp-day-body li:nth-child(n+3),
+  .dp-days:not(.is-open) .dp-day-note { display: none; }
+  .dp-days-toggle {
+    display: block; width: 100%; margin-top: 4px; padding: 12px; border-radius: 999px;
+    font: 600 14px/1 'Inter', sans-serif; cursor: pointer;
+    color: var(--dp-text); background: var(--dp-surface-2); border: 1px solid var(--dp-bdr);
+  }
+  /* Fare facts: two small columns */
+  .dp-facts { grid-template-columns: 1fr 1fr; }
+  .dp-fact { padding: 12px; }
+  .dp-fact dt { font-size: 9.5px; margin-bottom: 4px; }
+  .dp-fact dd { font-size: 13px; line-height: 1.4; }
+  /* Fares: one sideways row */
+  .dp-fares { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; margin: 0 -16px 12px; padding: 10px 16px 8px; scroll-padding-inline: 16px; }
+  .dp-fares::-webkit-scrollbar { display: none; }
+  .dp-fares > * { flex: 0 0 68%; max-width: 250px; scroll-snap-align: start; padding: 16px; }
 }
 
 .dp-card-promise { font-size: 13px; font-weight: 700; color: var(--dp-yes); background: var(--dp-yes-bg); border-radius: 12px; padding: 10px 12px; text-align: center; }

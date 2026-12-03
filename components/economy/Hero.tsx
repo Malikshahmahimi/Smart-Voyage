@@ -28,7 +28,8 @@ export default function Hero() {
             <span className="gold-line">Pay Far Less.</span>
           </h1>
           <p className="hero-description">
-            Tell us your route and date — Dubai, Delhi, Kerala, Jeddah or anywhere else — and a real agent calls you back with the lowest fare we can find within 30 minutes.
+            <span className="sv-long">Tell us your route and date — Dubai, Delhi, Kerala, Jeddah or anywhere else — and a real agent calls you back with the lowest fare we can find within 30 minutes.</span>
+            <span className="sv-short">Book online. A real agent calls back with the lowest fare in 30 minutes.</span>
           </p>
           <SocialProof />
           <div className="hero-cta-group">
@@ -40,7 +41,7 @@ export default function Hero() {
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               <path d="M9 12l2 2 4-4" />
             </svg>
-            <span>No call within 30 minutes? Your flight is free.</span>
+            <span>No call within 30 minutes? <span className="sv-long">Your flight is free.</span><span className="sv-short">Flight free.</span></span>
           </div>
           <div className="hero-ticker">
             <div className="ticker-wrapper">

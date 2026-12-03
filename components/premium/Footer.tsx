@@ -60,7 +60,7 @@ export default function Footer() {
                 <a href="#p-deals">Best Deals</a>
               </li>
               <li>
-                <a href="#p-offer">About Us</a>
+                <a href="#p-benefits">About Us</a>
               </li>
               <li>
                 <a href="#p-how">How It Works</a>
@@ -77,7 +77,7 @@ export default function Footer() {
                 <a href="/book">Book a flight</a>
               </li>
               <li>
-                <a href="#">Mumbai, India</a>
+                <span>Mumbai, India</span>
               </li>
             </ul>
           </div>

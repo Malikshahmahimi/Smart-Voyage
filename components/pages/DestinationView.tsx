@@ -1,3 +1,4 @@
+import ItineraryToggle from './ItineraryToggle';
 import { formatINR, largeImage, type Destination } from '@/lib/destinations';
 import { bg, Facts, IncludedLists, pad, PageFooter, SubNav, TopBar } from './pageParts';
 
@@ -82,6 +83,7 @@ export default function DestinationView({ d, related }: { d: D; related: D[] }) 
                   </li>
                 ))}
               </ol>
+              <ItineraryToggle />
             </section>
           )}
 

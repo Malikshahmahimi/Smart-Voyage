@@ -10,7 +10,7 @@ type Props = { reels: Reel[]; tone: Tone; children?: React.ReactNode };
 
 /**
  * Our Instagram videos under the hero, played on the page itself (no Instagram frame).
- * Tap 1 plays with sound, tap 2 pauses, tap 3 opens the post on Instagram.
+ * Each card shows the post's Instagram cover; tap 1 plays with sound, tap 2 pauses, tap 3 opens the post on Instagram.
  * Only one video plays at a time; a video stops when it leaves the screen.
  */
 export default function InstaReels({ reels, tone, children }: Props) {
@@ -112,7 +112,7 @@ export default function InstaReels({ reels, tone, children }: Props) {
   );
 }
 
-type Mode = 'idle' | 'preview' | 'playing' | 'paused';
+type Mode = 'idle' | 'playing' | 'paused';
 
 function ReelCard({ reel, index, near, isPlaying, onPlay, onStop }: { reel: Reel; index: number; near: boolean; isPlaying: boolean; onPlay: () => void; onStop: () => void }) {
   const card = useRef<HTMLDivElement>(null);
@@ -141,7 +141,7 @@ function ReelCard({ reel, index, near, isPlaying, onPlay, onStop }: { reel: Reel
     if (!el) return;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting && video.current && !video.current.paused) {
-        stop(mode === 'preview' ? 'idle' : 'paused');
+        stop('paused');
         onStop();
       }
     }, { threshold: 0.2 });
@@ -195,7 +195,7 @@ function ReelCard({ reel, index, near, isPlaying, onPlay, onStop }: { reel: Reel
       window.clearTimeout(idle.current);
       return;
     }
-    // idle, preview or paused: play with sound
+    // idle or paused: play with sound
     window.clearTimeout(idle.current);
     setTaps(1);
     setMode('playing');
@@ -203,13 +203,6 @@ function ReelCard({ reel, index, near, isPlaying, onPlay, onStop }: { reel: Reel
     onPlay();
     play(true);
   };
-
-  const onEnter = () => {
-    if (mode !== 'idle' || !near || !window.matchMedia('(hover: hover)').matches) return;
-    setMode('preview');
-    play(false);
-  };
-  const onLeave = () => { if (mode === 'preview') stop('idle'); };
 
   const toggleSound = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -223,13 +216,13 @@ function ReelCard({ reel, index, near, isPlaying, onPlay, onStop }: { reel: Reel
   const label = mode === 'playing' ? 'Pause video' : showHint ? 'Open this video on Instagram' : 'Play video';
 
   return (
-    <div ref={card} className={`sv-reel is-${mode}${ready ? ' is-ready' : ''}`} onMouseEnter={onEnter} onMouseLeave={onLeave}>
+    <div ref={card} className={`sv-reel is-${mode}${ready ? ' is-ready' : ''}`}>
       <img className="sv-reel-poster" src={reelPoster(reel.code)} alt="" loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
       <video
         ref={video}
         src={near ? reelVideo(reel.code) : undefined}
         poster={reelPoster(reel.code)}
-        preload={near ? 'metadata' : 'none'}
+        preload="none"
         playsInline
         loop
         disablePictureInPicture

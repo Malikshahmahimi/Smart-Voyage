@@ -6,6 +6,8 @@ import '@/styles/hajj-offer.css';
 import 'flatpickr/dist/flatpickr.min.css';
 import '@/styles/icons.css';
 import '@/styles/mobile-fixes.css';
+import '@/styles/reels.css';
+import '@/styles/mobile-compact.css';
 
 export const metadata: Metadata = {
   title: 'Experience Business Class — Business & First Class Flight Deals | Smart Voyage',

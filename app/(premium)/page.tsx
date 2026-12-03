@@ -34,7 +34,7 @@ export default async function PremiumPage() {
       <GlassToggle />
       <Hero />
       <MobileBooking />
-      <MobileNav />
+      <MobileNav hasOffer={!!offer} />
       <InstaReels reels={REELS.business} tone="business">
         <h2 className="p-section-title">Fly Business Class with us</h2>
         <p className="p-section-sub">Real trips from our Instagram. Tap a video to play it here.</p>

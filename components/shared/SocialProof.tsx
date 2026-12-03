@@ -31,12 +31,12 @@ export default function SocialProof({ className = '' }: { className?: string }) 
         <GoogleG />
         <b>{GOOGLE_RATING}</b>
         <Stars className="sv-proof-stars" />
-        <span>{GOOGLE_REVIEWS} Google reviews</span>
+        <span>{GOOGLE_REVIEWS}<span className="sv-long"> Google</span> reviews</span>
       </a>
       <a className="sv-proof-item" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={`${INSTAGRAM_FOLLOWERS} followers on Instagram`}>
         <span className="sv-proof-ig"><InstagramGlyph size={15} /></span>
         <b>{INSTAGRAM_FOLLOWERS}</b>
-        <span>Instagram followers</span>
+        <span><span className="sv-long">Instagram </span>followers</span>
       </a>
     </div>
   );

@@ -61,6 +61,7 @@ export async function POST(req: Request) {
     ['Route', from || to ? `${from || '?'} → ${to || '?'}` : ''],
     ['Trip', t(b.trip, 30)],
     ['Depart', t(b.depart, 30)],
+    ['Arrival', t(b.arrival, 30)],
     ['Return', t(b.return, 30)],
     ['Cabin', t(b.cabin, 30)],
     ['Travellers', `${adults} adult(s)${children ? `, ${children} child(ren)` : ''}${infants ? `, ${infants} infant(s)` : ''}`],

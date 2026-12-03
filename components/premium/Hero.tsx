@@ -163,24 +163,28 @@ export default function Hero() {
           </h1>
           <p className="p-hero-sub">
             <strong>Business &amp; First Class fares, below the airline&apos;s own price.</strong>
-            <br />
-            {" Agent fares on Emirates, Qatar Airways, Singapore Airlines and more. Book online in minutes — an agent calls you within 30 minutes to confirm."}
+            <span className="sv-long">
+              <br />
+              {" Agent fares on Emirates, Qatar Airways, Singapore Airlines and more. Book online in minutes — an agent calls you within 30 minutes to confirm."}
+            </span>
           </p>
           <div className="p-hero-exclusives">
             <div className="p-exclusive-item">
               <span className="p-exclusive-icon"><IconCar /></span>
-              <span>
+              <span className="sv-long">
                 {"Complimentary "}
                 <strong className="glow-text-gold">luxury sedan</strong>
                 {" airport pickup & drop"}
               </span>
+              <span className="sv-short">Free sedan pickup</span>
             </div>
             <div className="p-exclusive-item">
               <span className="p-exclusive-icon"><IconChat /></span>
-              <span>
+              <span className="sv-long">
                 <strong className="glow-text-gold">No call within 30 minutes?</strong>
                 {" Your flight is free."}
               </span>
+              <span className="sv-short">30-min call back</span>
             </div>
           </div>
         </div>

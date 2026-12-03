@@ -1,8 +1,10 @@
-// Phone: bottom bar with one clear action (contact details live only in the Contact section)
+import { IconPlane } from '@/components/shared/Icons';
+
+// Phone: small "Book now" pill fixed at the bottom-left on every page (WhatsApp sits bottom-right)
 export default function MobileStickyBar() {
   return (
-    <div className="mobile-sticky-bar sv-book-bar" id="mobile-sticky-bar">
-      <a href="/economy/book" className="sv-book-bar-btn">Book now</a>
-    </div>
+    <a href="/economy/book" className="sv-book-pill sv-book-pill--economy" id="mobile-sticky-bar">
+      <IconPlane /> Book now
+    </a>
   );
 }

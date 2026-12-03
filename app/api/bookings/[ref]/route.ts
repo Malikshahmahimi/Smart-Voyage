@@ -26,7 +26,43 @@ export async function GET(req: Request, { params }: { params: Promise<{ ref: str
     console.error('Booking lookup error:', error);
     return Response.json({ success: false, error: 'Could not look up the booking. Please try again.' }, { status: 500 });
   }
-  if (!data) return notFound();
+  if (!data) {
+    // Online checkout requests (references like SV-6DFF7C51 = first 8 characters of the request id)
+    const m = /^SV-([0-9A-F]{8})$/.exec(ref);
+    if (!m) return notFound();
+    const lo = m[1].toLowerCase();
+    const { data: leads, error: leadErr } = await db
+      .from('leads')
+      .select('id,source,name,phone,destination,message,status,created_at')
+      .gte('id', `${lo}-0000-0000-0000-000000000000`)
+      .lte('id', `${lo}-ffff-ffff-ffff-ffffffffffff`)
+      .like('source', 'checkout-%')
+      .limit(5);
+    if (leadErr) {
+      console.error('Request lookup error:', leadErr);
+      return Response.json({ success: false, error: 'Could not look up the booking. Please try again.' }, { status: 500 });
+    }
+    const lead = (leads || []).find(l => phoneKey(l.phone) === phone);
+    if (!lead) return notFound();
+    const lines = String(lead.message || '').split(/\r?\n/).filter(Boolean);
+    const pick = (k: string) => lines.find(l => l.startsWith(k + ': '))?.slice(k.length + 2) || '';
+    return Response.json({
+      success: true,
+      request: {
+        ref,
+        submitted: !String(lead.source).endsWith('-draft'),
+        status: lead.status || 'new',
+        name: lead.name || '',
+        trip: lead.destination || pick('Route'),
+        cabin: lead.source.startsWith('checkout-economy') ? 'Economy' : pick('Cabin') || 'Business',
+        depart: pick('Depart'),
+        arrival: pick('Arrival'),
+        ret: pick('Return'),
+        travellers: pick('Travellers'),
+        created_at: lead.created_at,
+      },
+    }, { headers: { 'Cache-Control': 'no-store' } });
+  }
 
   const row = data as BookingRow;
   const phones = [row.lead_phone, ...(row.passengers || []).map(p => phoneKey(p?.phone))].filter(p => p && p.length >= 7);
