@@ -7,6 +7,7 @@ import 'flatpickr/dist/flatpickr.min.css';
 import '@/styles/icons.css';
 import '@/styles/mobile-fixes.css';
 import '@/styles/reels.css';
+import '@/styles/deal-cards.css';
 import '@/styles/mobile-compact.css';
 
 export const metadata: Metadata = {

@@ -206,7 +206,8 @@
 
 /* ---------- Tablet & mobile ---------- */
 @media (max-width: 980px) {
-  .dp-layout { grid-template-columns: 1fr; }
+  .dp-layout { grid-template-columns: minmax(0, 1fr); }
+  .dp-main, .dp-aside { min-width: 0; }
   .dp-aside { position: static; order: -1; }
   .dp-related-grid { grid-template-columns: 1fr 1fr; }
 }

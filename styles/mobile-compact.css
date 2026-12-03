@@ -151,7 +151,7 @@ a.class-switch-seg:hover { color: #1a1a1a; }
   .price-match-badge { margin-bottom: 18px !important; }
 
   /* ─── Section spacing and headings ─── */
-  .p-deals, .p-destinations, .p-how, .p-benefits, .p-faq, .p-contact { padding-top: 36px !important; padding-bottom: 36px !important; }
+  .p-deals, .p-destinations, .p-how, .p-benefits, .p-faq, .p-contact { padding-top: 30px !important; padding-bottom: 30px !important; }
   .p-airlines { padding-top: 28px !important; padding-bottom: 24px !important; }
   .p-proof { padding-top: 24px !important; padding-bottom: 24px !important; }
   .p-section-title { font-size: 24px !important; margin-bottom: 6px !important; }
@@ -159,7 +159,7 @@ a.class-switch-seg:hover { color: #1a1a1a; }
   .p-deals-label span[style] { font-size: 20px !important; }
   .p-deals-sub { margin-bottom: 14px !important; font-size: 13px !important; }
 
-  .why-us, .deals, .services, .testimonials, .contact { padding-top: 40px !important; padding-bottom: 40px !important; }
+  .why-us, .deals, .services, .testimonials, .contact { padding-top: 32px !important; padding-bottom: 32px !important; }
   .stats-bar { padding-top: 22px !important; padding-bottom: 22px !important; }
   .section-header, .why-us .section-header, .deals .section-header { margin-bottom: 18px !important; }
   .section-label { margin-bottom: 8px !important; }
@@ -192,6 +192,8 @@ a.class-switch-seg:hover { color: #1a1a1a; }
     scrollbar-width: none;
     margin: 0 calc(-1 * var(--rail-pad)) !important;
     padding: 4px var(--rail-pad) 14px !important;
+    width: auto !important;
+    max-width: none !important;
   }
   .p-deals-grid::-webkit-scrollbar, .p-how-grid::-webkit-scrollbar, .p-benefits-grid::-webkit-scrollbar,
   .features-grid::-webkit-scrollbar, .deals-grid::-webkit-scrollbar, .services-list::-webkit-scrollbar, .testimonials-grid::-webkit-scrollbar { display: none; }
@@ -209,13 +211,19 @@ a.class-switch-seg:hover { color: #1a1a1a; }
   }
 
   /* Business: deal cards */
-  .p-deals-grid { --card-w: 70%; }
-  .p-deal-image { height: 128px !important; }
-  .p-deal-info { padding: 12px 14px 14px !important; }
-  .p-deal-city { font-size: 17px !important; }
-  .p-deal-save { font-size: 12px !important; margin: 2px 0 6px !important; }
-  .p-deal-price { font-size: 18px !important; margin-bottom: 10px !important; }
-  .p-deal-btn { padding: 9px 14px !important; font-size: 13px !important; }
+  .p-deals-grid { --card-w: 78%; }
+  .p-deal-card { height: auto !important; }
+  .p-deal-image { height: 140px !important; }
+  .p-deal-badge { top: 10px; left: 10px; font-size: 10.5px; padding: 4px 9px; }
+  .p-deal-cabin { left: 12px; bottom: 10px; font-size: 11px; }
+  .p-deal-info { padding: 14px 14px 14px !important; gap: 12px; }
+  .p-deal-end b { font-size: 21px; }
+  .p-deal-end small { font-size: 11.5px; margin-top: 4px; }
+  .p-deal-line .sv-icon { width: 15px; height: 15px; }
+  .p-deal-foot { padding-top: 12px; gap: 10px; }
+  .p-deal-card .p-deal-price { font-size: 20px !important; margin: 1px 0 0 !important; }
+  .p-deal-regular { font-size: 11.5px; }
+  .p-deal-card .p-deal-btn { padding: 9px 14px !important; font-size: 12.5px !important; }
 
   /* Business: how it works / benefits */
   .p-how-grid { --card-w: 66%; }
