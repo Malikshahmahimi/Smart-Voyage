@@ -1,3 +1,4 @@
+import { cardImage } from '@/lib/img';
 import type { CheckoutItem } from '@/components/checkout/Checkout';
 import { dealPath } from '@/lib/deals';
 import { getDeal } from '@/lib/server/deals';
@@ -36,7 +37,7 @@ export async function buildCheckoutItem(kind: 'business' | 'economy', sp: Params
         type: 'deal',
         title: d.content.title || `${d.from_city} to ${d.to_city}`,
         subtitle: `${d.cabin} Class · ${d.trip}`,
-        image: d.image_url,
+        image: cardImage(d.image_url),
         price: d.price,
         priceNote: d.trip.toLowerCase(),
         fares: d.content.fares,
@@ -58,7 +59,7 @@ export async function buildCheckoutItem(kind: 'business' | 'economy', sp: Params
         type: 'package',
         title: d.content.title || d.city,
         subtitle: [d.content.duration, d.content.places].filter(Boolean).join(' · '),
-        image: d.image_url,
+        image: cardImage(d.image_url),
         price: d.price,
         priceNote: 'twin sharing',
         to: d.city,

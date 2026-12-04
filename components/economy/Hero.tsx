@@ -4,7 +4,7 @@ export default function Hero() {
   return (
     <section className="hero" id="hero">
       <div className="hero-bg">
-        <img src="/images/hero-bg.png" alt="Aerial view of golden sunset clouds" loading="eager" />
+        <img src="/images/opt/hero-bg-full.webp" alt="Aerial view of golden sunset clouds" loading="eager" fetchPriority="high" />
       </div>
       <canvas id="particles-canvas" />
       <div className="container">

@@ -1,3 +1,4 @@
+import { cardImage } from '@/lib/img';
 import { formatINR, largeImage } from '@/lib/destinations';
 import { dealPath, type Deal } from '@/lib/deals';
 import { bg, Facts, IncludedLists, PageFooter, PlaneIcon, SubNav, TopBar } from './pageParts';
@@ -169,7 +170,7 @@ export default function DealView({ d, related }: { d: D; related: D[] }) {
             <div className="dp-related-grid">
               {related.map(r => (
                 <a key={r.slug} href={dealPath(r.kind, r.slug)} className="dp-related-card">
-                  <div className="dp-related-img" style={{ backgroundImage: bg(r.image_url) }}>
+                  <div className="dp-related-img" style={{ backgroundImage: bg(cardImage(r.image_url)) }}>
                     {r.badge && <span className="dp-related-badge">{r.badge}</span>}
                   </div>
                   <div className="dp-related-info">

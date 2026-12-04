@@ -1,3 +1,4 @@
+import { cardImage } from '@/lib/img';
 import ItineraryToggle from './ItineraryToggle';
 import { formatINR, largeImage, type Destination } from '@/lib/destinations';
 import { bg, Facts, IncludedLists, pad, PageFooter, SubNav, TopBar } from './pageParts';
@@ -140,7 +141,7 @@ export default function DestinationView({ d, related }: { d: D; related: D[] }) 
             <div className="dp-related-grid">
               {related.map(r => (
                 <a key={r.slug} href={`/destinations/${r.slug}`} className="dp-related-card">
-                  <div className="dp-related-img" style={{ backgroundImage: bg(r.image_url) }}>
+                  <div className="dp-related-img" style={{ backgroundImage: bg(cardImage(r.image_url)) }}>
                     {r.badge && <span className="dp-related-badge">{r.badge}</span>}
                   </div>
                   <div className="dp-related-info">

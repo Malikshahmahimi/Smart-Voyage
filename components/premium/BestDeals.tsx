@@ -1,3 +1,4 @@
+import { cardImage } from '@/lib/img';
 import { formatINR } from '@/lib/destinations';
 import { dealPath, type Deal } from '@/lib/deals';
 import { IconPlane } from '@/components/shared/Icons';
@@ -22,7 +23,7 @@ export default function BestDeals({ deals }: { deals: Deal[] }) {
             return (
               <article className="p-deal-card p-reveal" key={d.id}>
                 <a href={href} className="p-deal-image" aria-label={`${d.cabin} Class, ${d.from_city} to ${to}`}>
-                  <img src={d.image_url} alt={to} loading="lazy" />
+                  <img src={cardImage(d.image_url)} alt={to} loading="lazy" decoding="async" />
                   <span className="p-deal-shade" aria-hidden="true" />
                   {d.badge && <span className="p-deal-badge">{d.badge}</span>}
                   <span className="p-deal-cabin">{d.cabin} Class · {d.trip}</span>

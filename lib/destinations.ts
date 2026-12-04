@@ -1,3 +1,4 @@
+import { heroImage } from '@/lib/img';
 // Destination cards and detail pages. Stored in Supabase (public.destinations / public.destination_regions),
 // edited in the admin page, shown in the "Popular destinations" section and at /destinations/<slug>.
 
@@ -41,9 +42,7 @@ export const formatINR = (n: number) => '₹' + Math.round(Number(n) || 0).toLoc
 
 /** A bigger version of an Unsplash/Pexels image for the detail page hero; other URLs are used as they are. */
 export function largeImage(url: string): string {
-  if (/images\.unsplash\.com/.test(url)) return url.replace(/([?&])w=\d+/, '$1w=1800');
-  if (/images\.pexels\.com/.test(url)) return url.replace(/([?&])w=\d+/, '$1w=1800');
-  return url;
+  return heroImage(url);
 }
 
 /** "Paris, France" -> "paris" style web address part. */

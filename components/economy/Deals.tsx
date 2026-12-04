@@ -1,3 +1,4 @@
+import { cardImage } from '@/lib/img';
 import { formatINR } from '@/lib/destinations';
 import { dealPath, type Deal } from '@/lib/deals';
 import { IconPlane } from '@/components/shared/Icons';
@@ -21,7 +22,7 @@ export default function Deals({ deals }: { deals: Deal[] }) {
           {deals.map((d, i) => (
             <a key={d.id} href={dealPath('economy', d.slug)} className="deal-card reveal" style={{ transitionDelay: `${Math.min(i + 1, 6) / 10}s`, display: 'block', color: 'inherit' }}>
               <div className="deal-card-image">
-                <img src={d.image_url} alt={d.to_city || d.city} loading="lazy" />
+                <img src={cardImage(d.image_url)} alt={d.to_city || d.city} loading="lazy" decoding="async" />
                 {d.badge && <span className="deal-badge">{d.badge}</span>}
               </div>
               <div className="deal-card-body">

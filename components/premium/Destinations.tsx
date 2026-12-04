@@ -1,3 +1,4 @@
+import { cardImage } from '@/lib/img';
 import { formatINR, type Destination, type Region } from '@/lib/destinations';
 
 // "Popular destinations" on the Business page. Regions and cards come from the admin page
@@ -25,7 +26,7 @@ export default function Destinations({ sections }: { sections: { region: Region;
                 {destinations.map(d => (
                   <div key={d.slug} className="p-dest-card">
                     <div className="p-dest-img-wrap">
-                      <img src={d.image_url} alt={d.city} loading="lazy" />
+                      <img src={cardImage(d.image_url)} alt={d.city} loading="lazy" decoding="async" />
                       {d.badge ? <span className="p-dest-badge">{d.badge}</span> : null}
                     </div>
                     <div className="p-dest-info">

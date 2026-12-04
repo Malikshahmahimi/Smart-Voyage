@@ -373,3 +373,57 @@ a.class-switch-seg:hover { color: #1a1a1a; }
   .sv-reel-play svg { width: 19px; height: 19px; }
   .sv-reel-hint { top: calc(50% + 36px); font-size: 10.5px; padding: 6px 10px; }
 }
+
+/* ---------- Smoothness ---------- */
+/* Phones: no endless decorative shimmer / glow loops on cards and buttons (they repaint while you scroll) */
+@media (max-width: 768px) {
+  .p-deal-card::before, .p-deal-card::after,
+  .hajj-package-card::before, .hajj-package-card::after, .hajj-group-card::before, .hajj-group-card::after { animation: none !important; }
+  .p-deal-card::before { display: none; }
+}
+/* Long pages: let the browser skip drawing sections that are far off screen */
+.p-faq, .p-proof, .p-contact, .p-footer, .testimonials, .contact, footer.footer, .dp-related, .dp-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+/* Visitors who ask their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Phone search card: keep its fade-in, but leave no transform behind afterwards.
+   A leftover transform traps the travellers box (position: fixed) inside the card. */
+@media (max-width: 768px) {
+  .p-mb-card { opacity: 1; transform: none; animation-fill-mode: backwards; }
+}
+
+/* Hide the floating Book now / WhatsApp buttons while a sheet, menu or pop-up is open */
+@media (max-width: 768px) {
+  body:has(.pax-modal.open, .p-mobile-nav.open, .mobile-nav.active, .mobile-nav.open, .sv-manage-modal.active) :is(.sv-book-pill, .p-wa-float, .whatsapp-float) {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+}
+
+/* Tablets and small laptops (769–1100px): the Economy menu bar must fit on one line */
+.nav-cta { white-space: nowrap; }
+@media (min-width: 769px) and (max-width: 960px) {
+  .navbar .nav-links { display: none; }
+  .navbar .hamburger { display: flex; }
+  .navbar .hamburger.active { opacity: 0; pointer-events: none; }
+}
+@media (min-width: 961px) and (max-width: 1100px) {
+  .navbar .nav-links { gap: clamp(14px, 2vw, 24px); }
+  .navbar .nav-links a { font-size: 0.82rem; }
+  .navbar .nav-cta { padding: 9px 16px; font-size: 0.78rem; }
+}
+/* Destination region tabs: swipeable, without a visible scrollbar */
+.p-dest-tabs { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.p-dest-tabs::-webkit-scrollbar { display: none; }

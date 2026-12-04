@@ -115,7 +115,8 @@
 .dp-day-body { background: var(--dp-surface-2); border: 1px solid var(--dp-bdr); border-radius: var(--dp-r); padding: 20px 22px; }
 .dp-day-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
 .dp-day-head h3 { font-size: 18px; font-weight: 700; margin: 0; }
-.dp-day-stay { font-size: 12px; font-weight: 600; color: var(--dp-accent-dk); white-space: nowrap; }
+.dp-day-stay { font-size: 12px; font-weight: 600; color: var(--dp-accent-dk); white-space: nowrap; max-width: 100%; }
+@media (max-width: 640px) { .dp-day-stay { white-space: normal; overflow-wrap: anywhere; } }
 .dp-day-body ul, .dp-notes { margin: 0; padding-left: 20px; list-style: disc; }
 .dp-day-body li { font-size: 15px; line-height: 1.65; color: var(--dp-text2); margin-bottom: 4px; }
 .dp-day-body li::marker, .dp-notes li::marker { color: var(--dp-accent); }

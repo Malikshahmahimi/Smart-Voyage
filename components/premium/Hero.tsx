@@ -4,10 +4,9 @@ export default function Hero() {
   return (
     <section className="p-hero" id="p-hero">
       <div className="p-hero-bg">
-        <video autoPlay muted loop playsInline preload="auto" id="hero-video" disableRemotePlayback disablePictureInPicture>
-          <source src="/images/video.mp4" type="video/mp4" />
-        </video>
-        <img src="/images/premium-hero-bg.png" alt="Premium luxury travel" loading="eager" className="p-hero-fallback" />
+        {/* The video loads after the page on computers only (see lib/premium/heroVideo.js); phones show its first frame */}
+        <video muted loop playsInline preload="none" id="hero-video" poster="/images/opt/hero-video-1280.webp" data-src="/reels/hero-video.mp4" disableRemotePlayback disablePictureInPicture aria-hidden="true" />
+        <img src="/images/opt/hero-video-1280.webp" alt="" loading="eager" fetchPriority="high" className="p-hero-fallback" />
       </div>
       <div className="p-hero-overlay" />
       <div className="p-hero-topbar">

@@ -1,4 +1,5 @@
 import { getCloudflareContext } from '@opennextjs/cloudflare';
+import VIDEO_SIZES from '@/lib/server/videoSizes.json';
 
 // Serves the Instagram videos (stored in public/videos) with support for partial ("Range") requests.
 // iPhones and Safari only play a video when the server can send it in pieces; Cloudflare's static
@@ -72,8 +73,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ file: st
     'Cache-Control': 'public, max-age=86400',
   });
 
-  // File size: from the response if given, otherwise by reading the file (largest video is ~10 MB)
-  let size = Number(res.headers.get('content-length')) || 0;
+  // File size: recorded at build time (scripts/video-sizes.mjs), else from the response, else by reading the file
+  let size = (VIDEO_SIZES as Record<string, number>)[file] || Number(res.headers.get('content-length')) || 0;
   let whole: ArrayBuffer | null = null;
   if (!size) {
     whole = await res.arrayBuffer();
