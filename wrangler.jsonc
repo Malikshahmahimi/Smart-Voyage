@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   // Live site: smartvoyage.in (the old site is the "smart-voyage" Worker, kept for rollback).
   "name": "smart-voyage-v2",
-  "main": ".open-next/worker.js",
+  "main": "cf-worker.js", // front door: serves cached pages/videos, then hands off to .open-next/worker.js
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },

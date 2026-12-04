@@ -89,13 +89,16 @@ export default function QuoteRequests() {
   useEffect(() => {
     load();
     const off = onPanelOpen('leads-crm', load);
-    // Check every 20 seconds while the admin page is open (any tab)
-    const t = setInterval(load, 20000);
+    // Check every 30 seconds while the admin page is on screen (paused while the browser tab is hidden;
+    // checks right away when you come back)
+    const t = setInterval(() => { if (document.visibilityState === 'visible') load(); }, 30000);
+    const onVisible = () => { if (document.visibilityState === 'visible') load(); };
+    document.addEventListener('visibilitychange', onVisible);
     setDesktop(typeof Notification === 'undefined' ? 'unsupported' : Notification.permission);
     const getAlerts = () => api('/api/admin/alerts').then(setAlerts).catch(() => {});
     if (sessionStorage.getItem(TOKEN_KEY)) getAlerts();
     window.addEventListener('sv-admin-ready', getAlerts);
-    return () => { off(); clearInterval(t); window.removeEventListener('sv-admin-ready', getAlerts); };
+    return () => { off(); clearInterval(t); document.removeEventListener('visibilitychange', onVisible); window.removeEventListener('sv-admin-ready', getAlerts); };
   }, [load]);
 
   // Show unhandled count in the browser tab title
