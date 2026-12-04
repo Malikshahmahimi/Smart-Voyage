@@ -16,44 +16,49 @@ a, button, input, select, textarea, label, summary, [role='button'], [role='tab'
 /* Short / long versions of the same text */
 .sv-short { display: none; }
 
-/* ---------- Business | Economy switch: small glass toggle, bottom-left (computers) ---------- */
+/* ---------- Business | Economy switch, in the top bar (computers and tablets) ---------- */
 .class-switch {
-  position: fixed;
-  left: 24px;
-  bottom: 24px;
-  z-index: 1002;
+  position: relative;
   display: inline-grid;
   grid-template-columns: 1fr 1fr;
-  padding: 4px;
+  align-items: center;
+  flex: none;
+  padding: 3px;
   border-radius: 999px;
   font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 14px 32px -14px rgba(40, 30, 20, 0.45), inset 0 1px 0 #fff;
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  backdrop-filter: blur(16px) saturate(180%);
+  letter-spacing: 0.2px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
 }
-.class-switch-seg {
+.class-switch-seg,
+.nav-links .class-switch-seg {
   position: relative;
   z-index: 1;
-  padding: 10px 18px;
+  padding: 8px 14px;
   border-radius: 999px;
   text-align: center;
-  color: #5d5a55;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
   text-decoration: none;
+  white-space: nowrap;
   transition: color 0.3s ease;
 }
-a.class-switch-seg:hover { color: #1a1a1a; }
+.nav-links .class-switch-seg::after { display: none !important; }
+a.class-switch-seg:hover { color: #fff; }
 .class-switch-seg.is-active { color: #fff; }
 .class-switch-glider {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 4px;
-  width: calc(50% - 4px);
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
   border-radius: 999px;
   background: linear-gradient(180deg, #d2a676, #b4834f);
   box-shadow: 0 4px 12px -4px rgba(150, 100, 50, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35);
@@ -63,15 +68,14 @@ a.class-switch-seg:hover { color: #1a1a1a; }
 .class-switch--business.is-switching .class-switch-glider { transform: translateX(100%); }
 .class-switch--economy.is-switching .class-switch-glider { transform: translateX(0); }
 .class-switch.is-switching .class-switch-seg.is-active { color: inherit; }
-.class-switch--economy {
-  background: rgba(14, 15, 22, 0.62);
-  border-color: rgba(201, 168, 76, 0.35);
-  box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(232, 212, 139, 0.18);
-}
-.class-switch--economy .class-switch-seg { color: #cfc6b0; }
-.class-switch--economy a.class-switch-seg:hover { color: #fff; }
-.class-switch--economy .class-switch-seg.is-active { color: #14110a; }
+/* Economy: dark bar, gold */
+.class-switch--economy { background: rgba(255, 255, 255, 0.04); border-color: rgba(201, 168, 76, 0.3); }
+.nav-links .class-switch--economy .class-switch-seg { color: #b9b19f; }
+.nav-links .class-switch--economy a.class-switch-seg:hover { color: #fff; }
+.nav-links .class-switch--economy .class-switch-seg.is-active { color: #14110a; }
 .class-switch--economy .class-switch-glider { background: linear-gradient(180deg, #ecd892, #c9a84c); }
+/* Business top bar: sit neatly beside Manage Booking */
+.p-topbar-right { display: flex; align-items: center; gap: 10px; }
 /* the old text link is no longer used */
 .class-link { display: none !important; }
 
@@ -414,15 +418,20 @@ a.class-switch-seg:hover { color: #1a1a1a; }
 
 /* Tablets and small laptops (769–1100px): the Economy menu bar must fit on one line */
 .nav-cta { white-space: nowrap; }
-@media (min-width: 769px) and (max-width: 960px) {
+@media (min-width: 769px) and (max-width: 1100px) {
   .navbar .nav-links { display: none; }
   .navbar .hamburger { display: flex; }
   .navbar .hamburger.active { opacity: 0; pointer-events: none; }
 }
-@media (min-width: 961px) and (max-width: 1100px) {
-  .navbar .nav-links { gap: clamp(14px, 2vw, 24px); }
+@media (min-width: 1101px) {
+  .navbar .nav-links { gap: 20px; }
+}
+@media (min-width: 1101px) and (max-width: 1280px) {
+  .navbar .nav-links { gap: 18px; }
   .navbar .nav-links a { font-size: 0.82rem; }
-  .navbar .nav-cta { padding: 9px 16px; font-size: 0.78rem; }
+  .navbar .nav-links a[href="#hero"] { display: none; } /* the logo already goes to the top */
+  .navbar .nav-cta { padding: 9px 15px; font-size: 0.76rem; }
+  .navbar .class-switch-seg { padding: 7px 11px; font-size: 12px; }
 }
 /* Destination region tabs: swipeable, without a visible scrollbar */
 .p-dest-tabs { scrollbar-width: none; -webkit-overflow-scrolling: touch; }

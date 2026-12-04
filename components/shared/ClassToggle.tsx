@@ -1,6 +1,6 @@
 /**
- * Business | Economy switch, a small glass toggle in the bottom-left corner on computers.
- * On phones it is hidden: the menu (right-hand panel) has the link to the other page.
+ * Business | Economy switch in the top bar (Business: next to Manage Booking; Economy: before Book Now).
+ * On phones it is hidden: the menu (☰) has the link to the other page.
  */
 export default function ClassToggle({ current }: { current: 'business' | 'economy' }) {
   const seg = (kind: 'business' | 'economy', href: string, label: string) =>

@@ -1,4 +1,3 @@
-import GlassToggle from '@/components/premium/GlassToggle';
 import Hero from '@/components/premium/Hero';
 import MobileBooking from '@/components/premium/MobileBooking';
 import MobileNav from '@/components/premium/MobileNav';
@@ -31,7 +30,6 @@ export default async function PremiumPage() {
   const [offer, destinationSections, deals] = await Promise.all([getLiveOffer(), getDestinationSections(), getDeals('business')]);
   return (
     <>
-      <GlassToggle />
       <Hero />
       <MobileBooking />
       <MobileNav hasOffer={!!offer} />

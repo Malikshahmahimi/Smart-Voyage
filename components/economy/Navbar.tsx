@@ -1,3 +1,5 @@
+import ClassToggle from '@/components/shared/ClassToggle';
+
 export default function Navbar() {
   return (
     <nav className="navbar" id="navbar">
@@ -22,6 +24,8 @@ export default function Navbar() {
           <a href="#testimonials">Reviews</a>
           {" "}
           <a href="#contact">Contact</a>
+          {" "}
+          <ClassToggle current="economy" />
           {" "}
           <a href="/economy/book" className="nav-cta">Book Now</a>
         </div>

@@ -1,4 +1,5 @@
 import SocialProof from '@/components/shared/SocialProof';
+import ClassToggle from '@/components/shared/ClassToggle';
 import { IconCar, IconChat, IconCheck, IconClose, IconShield } from '@/components/shared/Icons';
 export default function Hero() {
   return (
@@ -21,6 +22,7 @@ export default function Hero() {
           </svg>
         </a>
         <div className="p-topbar-right">
+          <ClassToggle current="business" />
           <button className="p-topbar-manage-btn" id="open-manage-booking-btn" aria-label="Manage Booking">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />

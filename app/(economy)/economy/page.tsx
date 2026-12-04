@@ -1,4 +1,3 @@
-import GlassToggle from '@/components/economy/GlassToggle';
 import PageTransition from '@/components/economy/PageTransition';
 import Navbar from '@/components/economy/Navbar';
 import MobileNav from '@/components/economy/MobileNav';
@@ -28,7 +27,6 @@ export default async function EconomyPage() {
   const [offer, deals] = await Promise.all([getLiveOffer(), getDeals('economy')]);
   return (
     <>
-      <GlassToggle />
       <PageTransition />
       <Navbar />
       <MobileNav />
