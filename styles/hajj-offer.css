@@ -1041,10 +1041,11 @@
   outline-offset: 3px;
 }
 
+/* Top corner: posters usually have the phone number at the bottom */
 .offer-poster-zoom {
   position: absolute;
+  top: 12px;
   right: 12px;
-  bottom: 12px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1055,6 +1056,17 @@
   font-family: 'Inter', sans-serif;
   font-size: 12px;
   font-weight: 600;
+}
+
+/* Phone: only the icon, so it stays clear of the poster's heading */
+@media (max-width: 860px) {
+  .offer-poster-zoom {
+    top: 8px;
+    right: 8px;
+    gap: 0;
+    padding: 9px;
+    font-size: 0;
+  }
 }
 
 .offer-poster-empty {
