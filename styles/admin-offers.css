@@ -187,3 +187,17 @@
 .offer-status.quote-timer { background: rgba(44, 99, 201, 0.08); color: var(--info); border-color: rgba(44, 99, 201, 0.2); }
 .offer-status.quote-urgent { background: rgba(201, 60, 60, 0.1); color: var(--danger); border-color: rgba(201, 60, 60, 0.25); animation: pulse-red 1.6s infinite; }
 @keyframes pulse-red { 50% { box-shadow: 0 0 0 4px rgba(201, 60, 60, 0.12); } }
+
+/* ---------- Offer: form or poster (OffersManager, PosterField) ---------- */
+.offer-mode-hint { margin: 0; }
+.poster-field { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+.poster-field > .form-group { width: 100%; }
+.poster-drop {
+  width: 100%; min-height: 170px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; padding: 18px;
+  border: 1.5px dashed var(--stroke-2); border-radius: 18px; background: var(--field); color: var(--text); font-family: inherit; cursor: pointer; transition: border-color 0.25s, background 0.25s;
+}
+.poster-drop:hover, .poster-drop:focus-visible, .poster-drop.over { border-color: var(--gold); background: rgba(169, 130, 63, 0.07); }
+.poster-drop:disabled { opacity: 0.6; cursor: progress; }
+.poster-drop img { max-width: 100%; max-height: 240px; border-radius: 12px; box-shadow: 0 10px 24px rgba(20, 32, 56, 0.16); pointer-events: none; }
+.poster-drop-text { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text-sec); pointer-events: none; }
+.poster-drop-text strong { font-size: 15px; color: var(--text); }

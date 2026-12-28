@@ -5,6 +5,7 @@ export const dynamic = 'force-dynamic';
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const BUCKET = 'site-images';
+const FOLDERS = ['destinations', 'offers'];
 
 /** Recognises JPEG / PNG / WebP from the first bytes, so a renamed file cannot pass as an image. */
 function imageType(b: Uint8Array): { ext: string; mime: string } | null {
@@ -16,7 +17,7 @@ function imageType(b: Uint8Array): { ext: string; mime: string } | null {
   return null;
 }
 
-/** Uploads a photo (form field "file") to Supabase Storage and returns its public address. */
+/** Uploads a photo (form field "file", optional "folder") to Supabase Storage and returns its public address. */
 export async function POST(req: Request) {
   const auth = await requireAdmin(req);
   if ('denied' in auth) return auth.denied;
@@ -25,10 +26,12 @@ export async function POST(req: Request) {
   if (length > MAX_BYTES + 100_000) return Response.json({ success: false, error: 'The photo is larger than 5 MB.' }, { status: 413 });
 
   let file: File | null = null;
+  let folder = FOLDERS[0];
   try {
     const form = await req.formData();
     const f = form.get('file');
     file = f instanceof File ? f : null;
+    folder = FOLDERS.find(x => x === form.get('folder')) || folder;
   } catch { /* handled below */ }
   if (!file) return Response.json({ success: false, error: 'Choose a photo to upload.' }, { status: 400 });
   if (file.size > MAX_BYTES) return Response.json({ success: false, error: 'The photo is larger than 5 MB.' }, { status: 413 });
@@ -37,7 +40,7 @@ export async function POST(req: Request) {
   const type = imageType(bytes);
   if (!type) return Response.json({ success: false, error: 'Only JPG, PNG or WebP photos can be uploaded.' }, { status: 400 });
 
-  const path = `destinations/${new Date().toISOString().slice(0, 10)}-${crypto.randomUUID()}.${type.ext}`;
+  const path = `${folder}/${new Date().toISOString().slice(0, 10)}-${crypto.randomUUID()}.${type.ext}`;
   const storage = supabaseAdmin()!.storage.from(BUCKET);
   const { error } = await storage.upload(path, bytes, { contentType: type.mime, cacheControl: '31536000', upsert: false });
   if (error) {

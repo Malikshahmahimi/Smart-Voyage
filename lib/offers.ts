@@ -15,7 +15,21 @@ export type OfferPackage = {
   prices: { label: string; price: string }[];
   hotels: OfferHotel[];
 };
+/** 'form' = the section built from the fields below; 'poster' = an uploaded picture (OfferPoster.tsx). */
+export const OFFER_MODES = ['form', 'poster'] as const;
+export type OfferMode = (typeof OFFER_MODES)[number];
+export type OfferPosterContent = {
+  image: string;
+  width: number;
+  height: number;
+  title: string;
+  subtitle: string;
+  text: string;
+  highlights: string[];
+};
 export type OfferContent = {
+  mode: OfferMode;
+  poster: OfferPosterContent;
   label: string;
   since: string;
   title: string;
@@ -51,6 +65,14 @@ export type Offer = {
   updated_by: string | null;
 };
 
+/** The phone number to show, or '' when none was entered. */
+export const offerPhone = (offer: OfferContent) => (/\d/.test(offer.contactPhone) ? offer.contactPhone.trim() : '');
+
+/** Why this offer cannot be saved, or null when it is fine. */
+export function offerProblem(offer: OfferContent): string | null {
+  return offer.mode === 'poster' && !offer.poster.image ? 'Upload a poster (or paste a link that starts with https://) first.' : null;
+}
+
 /** tel: link for the contact phone: 10-digit numbers are treated as Indian (+91). */
 export function telHref(phone: string): string {
   const digits = String(phone || '').replace(/\D/g, '');
@@ -70,6 +92,8 @@ const madina = (name: string, tag: string): OfferHotel => ({ city: 'Madina Hotel
 
 /** The offer that was on the site before the admin editor existed (September Hajj/Umrah). */
 export const DEFAULT_OFFER: OfferContent = {
+  mode: 'form',
+  poster: { image: '', width: 0, height: 0, title: '', subtitle: '', text: '', highlights: [] },
   label: 'Featured Offer',
   since: 'Since 2004 · Last 22 Years Experience',
   title: 'September',
@@ -140,10 +164,33 @@ const strList = (v: unknown, max: number, len: number) =>
 const oneOf = <T extends string>(v: unknown, allowed: readonly T[], fallback: T): T =>
   (allowed as readonly string[]).includes(v as string) ? (v as T) : fallback;
 
+/** Allowed poster addresses: our own /images/... or any https link (uploads are on Supabase Storage),
+ *  plus a Supabase running on this computer during development. */
+function posterUrl(v: unknown): string {
+  const s = str(v, 1000).trim();
+  return /^(\/images\/|https:\/\/|http:\/\/(localhost|127\.0\.0\.1):)[^\s"'<>]+$/.test(s) ? s : '';
+}
+const pixels = (v: unknown) => Math.max(0, Math.min(20000, Math.round(Number(v) || 0)));
+
+function cleanPoster(input: unknown): OfferPosterContent {
+  const p = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>;
+  return {
+    image: posterUrl(p.image),
+    width: pixels(p.width),
+    height: pixels(p.height),
+    title: str(p.title, 80),
+    subtitle: str(p.subtitle, 120),
+    text: str(p.text, 600),
+    highlights: strList(p.highlights, 8, 80),
+  };
+}
+
 /** Keeps only known fields, with length limits, so stored offers always have the expected shape. */
 export function cleanOfferContent(input: unknown): OfferContent {
   const c = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>;
   return {
+    mode: oneOf(c.mode, OFFER_MODES, 'form'), // offers saved before posters existed have no mode
+    poster: cleanPoster(c.poster),
     label: str(c.label, 60),
     since: str(c.since, 120),
     title: str(c.title, 60),

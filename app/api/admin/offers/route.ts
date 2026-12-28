@@ -1,6 +1,6 @@
 import { requireAdmin } from '@/lib/server/adminAuth';
 import { readJsonBody } from '@/lib/server/store';
-import { cleanOfferContent, DEFAULT_OFFER } from '@/lib/offers';
+import { cleanOfferContent, DEFAULT_OFFER, offerProblem } from '@/lib/offers';
 import { supabaseAdmin } from '@/lib/supabase';
 
 export const dynamic = 'force-dynamic';
@@ -29,6 +29,10 @@ export async function POST(req: Request) {
   const name = String(body.name || '').trim().slice(0, 120);
   if (!name) return Response.json({ success: false, error: 'Give the offer a name.' }, { status: 400 });
 
+  const content = cleanOfferContent(body.content || DEFAULT_OFFER);
+  const problem = offerProblem(content);
+  if (problem) return Response.json({ success: false, error: problem }, { status: 400 });
+
   const { data, error } = await supabaseAdmin()!
     .from('offers')
     .insert({
@@ -36,7 +40,7 @@ export async function POST(req: Request) {
       active: false,
       starts_on: dateOrNull(body.starts_on),
       ends_on: dateOrNull(body.ends_on),
-      content: cleanOfferContent(body.content || DEFAULT_OFFER),
+      content,
       updated_by: auth.admin.email,
     })
     .select()

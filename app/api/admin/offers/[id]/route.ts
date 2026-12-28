@@ -1,6 +1,6 @@
 import { requireAdmin } from '@/lib/server/adminAuth';
 import { readJsonBody } from '@/lib/server/store';
-import { cleanOfferContent } from '@/lib/offers';
+import { cleanOfferContent, offerProblem } from '@/lib/offers';
 import { supabaseAdmin } from '@/lib/supabase';
 
 export const dynamic = 'force-dynamic';
@@ -35,7 +35,12 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   if (update.starts_on && update.ends_on && String(update.starts_on) > String(update.ends_on)) {
     return Response.json({ success: false, error: 'The end date is before the start date.' }, { status: 400 });
   }
-  if (body.content !== undefined) update.content = cleanOfferContent(body.content);
+  if (body.content !== undefined) {
+    const content = cleanOfferContent(body.content);
+    const problem = offerProblem(content);
+    if (problem) return Response.json({ success: false, error: problem }, { status: 400 });
+    update.content = content;
+  }
 
   const { data, error } = await supabaseAdmin()!.from('offers').update(update).eq('id', id).select().maybeSingle();
   if (error) {

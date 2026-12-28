@@ -1001,3 +1001,206 @@
     gap: 6px;
   }
 }
+
+/* ── Poster offer (components/shared/OfferPoster.tsx) ─────────── */
+.offer-poster {
+  display: grid;
+  grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.offer-poster-frame {
+  padding: 12px;
+  background: var(--card, #fff);
+  border: 1px solid rgba(196, 149, 106, 0.35);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(60, 40, 20, 0.14);
+}
+
+.offer-poster-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.offer-poster-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 760px;
+  object-fit: contain;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.offer-poster-link:focus-visible {
+  outline: 3px solid var(--accent, #c4956a);
+  outline-offset: 3px;
+}
+
+.offer-poster-zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: rgba(20, 20, 20, 0.78);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.offer-poster-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  border: 2px dashed var(--bdr, #e5e2dc);
+  border-radius: 14px;
+  color: #777;
+  font: 500 15px 'Inter', sans-serif;
+}
+
+.offer-poster-text {
+  margin: 0 0 20px;
+  color: var(--text2, #555);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.offer-poster-points {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.offer-poster-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text, #1a1a1a);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.offer-poster-points svg {
+  flex-shrink: 0;
+  box-sizing: content-box;
+  padding: 5px;
+  border-radius: 50%;
+  background: rgba(196, 149, 106, 0.16);
+  color: #96683f;
+}
+
+.offer-poster-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.offer-poster-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid #1a1a1a;
+  border-radius: 30px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.offer-poster-call {
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.offer-poster-wa {
+  background: transparent;
+  color: #1a1a1a;
+}
+
+.offer-poster-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Landscape posters: picture across the top, text centred below */
+.offer-poster-wide {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+.offer-poster-wide .offer-poster-info {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.offer-poster-wide .offer-poster-points {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 24px;
+}
+
+.offer-poster-wide .offer-poster-actions {
+  justify-content: center;
+}
+
+@media (hover: hover) {
+  .offer-poster-link:hover img {
+    transform: scale(1.02);
+  }
+}
+
+@media (max-width: 860px) {
+  .offer-poster {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .offer-poster-frame {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 8px;
+    border-radius: 20px;
+  }
+
+  .offer-poster-wide .offer-poster-frame {
+    max-width: none;
+  }
+
+  .offer-poster-info {
+    text-align: center;
+  }
+
+  .offer-poster-points {
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+  }
+
+  .offer-poster-btn {
+    width: 100%;
+  }
+}

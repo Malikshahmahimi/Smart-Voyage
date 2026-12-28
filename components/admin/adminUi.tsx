@@ -129,6 +129,15 @@ export function Rows<T>({ items, onChange, blank, render, addLabel, max = 20 }: 
 // ---------------------------------------------------------------------------
 // Photo picker: upload a file or paste a link
 // ---------------------------------------------------------------------------
+/** Uploads a picture and returns its public address. */
+export async function uploadImage(file: File, folder: 'destinations' | 'offers' = 'destinations'): Promise<string> {
+  const form = new FormData();
+  form.append('file', file);
+  form.append('folder', folder);
+  const { url } = await api('/api/admin/uploads', { method: 'POST', body: form });
+  return url;
+}
+
 export function ImageField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -136,10 +145,7 @@ export function ImageField({ value, onChange }: { value: string; onChange: (v: s
     if (file.size > 5 * 1024 * 1024) return toast('The photo is larger than 5 MB. Please use a smaller one.', 'error');
     setBusy(true);
     try {
-      const form = new FormData();
-      form.append('file', file);
-      const { url } = await api('/api/admin/uploads', { method: 'POST', body: form });
-      onChange(url);
+      onChange(await uploadImage(file));
       toast('Photo uploaded. Save the destination to keep it.');
     } catch (err) {
       toast((err as Error).message, 'error');

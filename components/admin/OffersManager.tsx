@@ -1,9 +1,10 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { api, Field, onPanelOpen, Rows, toast, TOKEN_KEY } from './adminUi';
+import { api, Field, GlassPills, LinesField, onPanelOpen, Rows, toast, TOKEN_KEY } from './adminUi';
 import { EditorWithPreview } from './LivePreview';
-import { DEFAULT_OFFER, HOTEL_TAG_STYLES, PACKAGE_STYLES, type Offer, type OfferContent, type OfferPackage } from '@/lib/offers';
+import PosterField from './PosterField';
+import { cleanOfferContent, DEFAULT_OFFER, offerProblem, HOTEL_TAG_STYLES, PACKAGE_STYLES, type Offer, type OfferContent, type OfferMode, type OfferPackage, type OfferPosterContent } from '@/lib/offers';
 
 // Admin "Monthly Offers" tab: list, create (copy), edit, switch on/off and delete offers.
 // Talks to /api/admin/offers with the admin token the login screen stored (lib/admin/index.js).
@@ -36,12 +37,18 @@ type Draft = { id: string | null; name: string; active: boolean; starts_on: stri
 function OfferEditor({ draft, onCancel, onSaved }: { draft: Draft; onCancel: () => void; onSaved: () => void }) {
   const [d, setD] = useState<Draft>(draft);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const c = d.content;
   const setC = <K extends keyof OfferContent>(key: K) => (v: OfferContent[K]) => setD(prev => ({ ...prev, content: { ...prev.content, [key]: v } }));
+
+  const setPoster = (patch: Partial<OfferPosterContent>) =>
+    setD(prev => ({ ...prev, content: { ...prev.content, poster: { ...prev.content.poster, ...patch } } }));
 
   async function save() {
     if (!d.name.trim()) return toast('Give the offer a name (for example "October Umrah offer").', 'error');
     if (d.starts_on && d.ends_on && d.starts_on > d.ends_on) return toast('The end date is before the start date.', 'error');
+    const problem = offerProblem(cleanOfferContent(d.content));
+    if (problem) return toast(problem, 'error');
     setSaving(true);
     try {
       const tidy = (list: string[]) => list.map(s => s.trim()).filter(Boolean);
@@ -90,6 +97,46 @@ function OfferEditor({ draft, onCancel, onSaved }: { draft: Draft; onCancel: () 
         </p>
       </div>
 
+      <div className="card">
+        <div className="card-title">How do you want to make this offer?</div>
+        <GlassPills<OfferMode>
+          items={[{ key: 'form', label: 'Option 1 · Fill in the form' }, { key: 'poster', label: 'Option 2 · Upload a poster' }]}
+          value={c.mode}
+          onChange={setC('mode')}
+        />
+        <p className="offer-hint offer-mode-hint">
+          {c.mode === 'poster'
+            ? 'Upload a ready-made poster. The website adds the frame, heading and contact buttons around it.'
+            : 'Fill in the dates, packages and prices. The website builds the offer section from them.'}
+          {' '}You can switch at any time; what you entered in the other option is kept.
+        </p>
+      </div>
+
+      {c.mode === 'poster' ? (
+        <>
+          <div className="card">
+            <div className="card-title">Poster</div>
+            <PosterField value={c.poster} onChange={setPoster} onBusy={setUploading} />
+            <p className="offer-hint offer-mode-hint">Tall, square and wide posters all work. Use one at least 1000 pixels wide so the text stays sharp.</p>
+          </div>
+          <div className="card">
+            <div className="card-title">Text beside the poster (all optional)</div>
+            <div className="offer-grid">
+              <Field label="Small label" value={c.label} onChange={setC('label')} placeholder="Featured Offer" />
+              <Field label="Offer title" value={c.poster.title} onChange={v => setPoster({ title: v })} placeholder="e.g. Umrah in January" />
+              <Field label="Subtitle" value={c.poster.subtitle} onChange={v => setPoster({ subtitle: v })} placeholder="e.g. 15 days from Mumbai" />
+              <div className="form-group offer-wide">
+                <label className="form-label">Short description</label>
+                <textarea className="form-input" rows={3} maxLength={600} value={c.poster.text} onChange={e => setPoster({ text: e.target.value })} />
+              </div>
+              <LinesField label="Highlights" hint="one per line, up to 8" value={c.poster.highlights} onChange={v => setPoster({ highlights: v })} />
+              <Field label="Contact person" value={c.contactName} onChange={setC('contactName')} />
+              <Field label="Phone (10 digits = India)" value={c.contactPhone} onChange={setC('contactPhone')} />
+            </div>
+          </div>
+        </>
+      ) : (
+      <>
       <div className="card">
         <div className="card-title">Heading</div>
         <div className="offer-grid">
@@ -257,8 +304,11 @@ function OfferEditor({ draft, onCancel, onSaved }: { draft: Draft; onCancel: () 
         </div>
       </div>
 
+      </>
+      )}
+
       <div className="btn-row offer-save-bar">
-        <button type="button" className="btn btn-gold" disabled={saving} onClick={save}>{saving ? 'Saving…' : 'Save offer'}</button>
+        <button type="button" className="btn btn-gold" disabled={saving || uploading} onClick={save}>{saving ? 'Saving…' : uploading ? 'Uploading…' : 'Save offer'}</button>
         <button type="button" className="btn btn-outline" disabled={saving} onClick={onCancel}>Cancel</button>
       </div>
     </div>
@@ -296,7 +346,7 @@ export default function OffersManager() {
     active: o && !copy ? o.active : false,
     starts_on: o && !copy ? o.starts_on || '' : '',
     ends_on: o && !copy ? o.ends_on || '' : '',
-    content: structuredClone(o ? o.content : DEFAULT_OFFER),
+    content: cleanOfferContent(o ? o.content : DEFAULT_OFFER), // fills in fields that older offers do not have
   });
 
   async function toggle(o: Offer) {
@@ -353,7 +403,7 @@ export default function OffersManager() {
                     {o.name} <span className={`offer-status ${s.cls}`}>{s.text}</span>
                   </div>
                   <div className="offer-item-meta">
-                    {o.content.title} · {o.content.subtitle}
+                    {o.content.mode === 'poster' ? `Poster${o.content.poster.title ? ` · ${o.content.poster.title}` : ''}` : `${o.content.title} · ${o.content.subtitle}`}
                     {(o.starts_on || o.ends_on) && <> · {o.starts_on ? fmtDate(o.starts_on) : '…'} – {o.ends_on ? fmtDate(o.ends_on) : '…'}</>}
                     {' · '}saved {new Date(o.updated_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}
                     {o.updated_by ? ` by ${o.updated_by}` : ''}

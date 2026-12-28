@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { DEFAULT_OFFER, telHref, type OfferContent } from '@/lib/offers';
+import OfferPoster from './OfferPoster';
 import { IconPlane, IconUser, offerIcon } from './Icons';
 
 // Featured monthly offer, shared by the Business and Economy pages.
@@ -23,6 +24,8 @@ export default function HajjOffer({ offer = DEFAULT_OFFER }: { offer?: OfferCont
         <span id="hajj-toggle-text">OFFER LIVE</span>
       </button>
       <div className="hajj-container">
+        {offer.mode === 'poster' ? <OfferPoster offer={offer} /> : (
+        <>
         <div className="hajj-offer-header hajj-reveal">
           <div className="hajj-featured-label">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="#c4a344">
@@ -160,6 +163,8 @@ export default function HajjOffer({ offer = DEFAULT_OFFER }: { offer?: OfferCont
             </Fragment>
           ))}
         </div>
+        </>
+        )}
       </div>
     </section>
   );
