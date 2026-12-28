@@ -5,7 +5,7 @@ import Hero from '@/components/economy/Hero';
 import InstaReels from '@/components/shared/InstaReels';
 import { REELS } from '@/lib/social';
 import HajjOffer from '@/components/shared/HajjOffer';
-import { getLiveOffer } from '@/lib/server/offers';
+import { getLiveOffers } from '@/lib/server/offers';
 import { getDeals } from '@/lib/server/deals';
 import StatsBar from '@/components/economy/StatsBar';
 import WhyUs from '@/components/economy/WhyUs';
@@ -25,7 +25,7 @@ import EconomyScripts from '@/components/economy/EconomyScripts';
 export const dynamic = 'force-dynamic';
 
 export default async function EconomyPage() {
-  const [offer, deals] = await Promise.all([getLiveOffer(), getDeals('economy')]);
+  const [offers, deals] = await Promise.all([getLiveOffers(), getDeals('economy')]);
   return (
     <>
       <PageTransition />
@@ -39,7 +39,7 @@ export default async function EconomyPage() {
           <p className="section-subtitle">Real trips from our Instagram. Tap a video to play it here.</p>
         </div>
       </InstaReels>
-      {offer && <HajjOffer offer={offer} />}
+      <HajjOffer offers={offers} />
       <StatsBar />
       <WhyUs />
       {deals.length > 0 && <Deals deals={deals} />}

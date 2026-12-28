@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api, Field, GlassPills, LinesField, onPanelOpen, Rows, toast, TOKEN_KEY } from './adminUi';
 import { EditorWithPreview } from './LivePreview';
 import PosterField from './PosterField';
-import { cleanOfferContent, DEFAULT_OFFER, offerProblem, HOTEL_TAG_STYLES, PACKAGE_STYLES, type Offer, type OfferContent, type OfferMode, type OfferPackage, type OfferPosterContent } from '@/lib/offers';
+import { cleanOfferContent, DEFAULT_OFFER, offerProblem, HOTEL_TAG_STYLES, MAX_LIVE_OFFERS, PACKAGE_STYLES, type Offer, type OfferContent, type OfferMode, type OfferPackage, type OfferPosterContent } from '@/lib/offers';
 
 // Admin "Monthly Offers" tab: list, create (copy), edit, switch on/off and delete offers.
 // Talks to /api/admin/offers with the admin token the login screen stored (lib/admin/index.js).
@@ -19,13 +19,16 @@ const fmtDate = (d: string | null) =>
 function statusOf(offers: Offer[]) {
   const today = todayInIndia();
   const inDates = (o: Offer) => (!o.starts_on || o.starts_on <= today) && (!o.ends_on || o.ends_on >= today);
-  const liveId = offers.filter(o => o.active && inDates(o)).sort((a, b) => b.updated_at.localeCompare(a.updated_at))[0]?.id;
-  return (o: Offer): { text: string; cls: string } => {
-    if (o.id === liveId) return { text: 'LIVE ON WEBSITE', cls: 'live' };
-    if (!o.active) return { text: 'Off', cls: 'off' };
-    if (o.starts_on && o.starts_on > today) return { text: 'Scheduled', cls: 'scheduled' };
-    if (o.ends_on && o.ends_on < today) return { text: 'Ended', cls: 'off' };
-    return { text: 'On (another offer is newer)', cls: 'scheduled' };
+  // Same order as the website: most recently saved first
+  const live = offers.filter(o => o.active && inDates(o)).sort((a, b) => b.updated_at.localeCompare(a.updated_at)).map(o => o.id);
+  const total = Math.min(live.length, MAX_LIVE_OFFERS);
+  return (o: Offer): { text: string; cls: string; place: number } => {
+    const place = live.indexOf(o.id) + 1; // 0 = not live
+    if (place > MAX_LIVE_OFFERS) return { text: `On (only the newest ${MAX_LIVE_OFFERS} show)`, cls: 'scheduled', place };
+    if (place) return { text: total > 1 ? `Live · ${place} of ${total}` : 'Live on website', cls: 'live', place };
+    if (!o.active) return { text: 'Off', cls: 'off', place };
+    if (o.starts_on && o.starts_on > today) return { text: 'Scheduled', cls: 'scheduled', place };
+    return { text: 'Ended', cls: 'off', place };
   };
 }
 
@@ -92,7 +95,7 @@ function OfferEditor({ draft, onCancel, onSaved }: { draft: Draft; onCancel: () 
           <span>Show this offer on the website</span>
         </label>
         <p className="offer-hint">
-          If more than one offer is switched on, the website shows the one saved most recently whose dates include today.
+          You can have several offers on at once. Visitors swipe through them, starting with the one you saved last.
           Leave the dates empty to show it until you switch it off.
         </p>
       </div>
@@ -359,6 +362,17 @@ export default function OffersManager() {
     }
   }
 
+  /** Saving an offer again makes it the newest, and the newest one comes first on the website. */
+  async function showFirst(o: Offer) {
+    try {
+      await api(`/api/admin/offers/${o.id}`, { method: 'PATCH', body: JSON.stringify({ active: true }) });
+      toast(`“${o.name}” now shows first. The website updates within a minute.`);
+      load();
+    } catch (err) {
+      toast((err as Error).message, 'error');
+    }
+  }
+
   async function remove(o: Offer) {
     if (!window.confirm(`Delete "${o.name}"? This cannot be undone.`)) return;
     try {
@@ -375,7 +389,9 @@ export default function OffersManager() {
   }
 
   const status = offers ? statusOf(offers) : null;
-  const live = offers && status ? offers.find(o => status(o).cls === 'live') : null;
+  const live = offers && status ? offers.find(o => status(o).place === 1) : null;
+  // Live offers on top, in website order; the rest stay newest first
+  const sorted = offers && status ? [...offers].sort((a, b) => (status(a).place || 999) - (status(b).place || 999)) : [];
 
   return (
     <div className="card">
@@ -386,15 +402,15 @@ export default function OffersManager() {
         </button>
       </div>
       <p className="offer-hint">
-        The featured offer on the Business and Economy pages. To start next month&apos;s offer, press <strong>Copy</strong> on this
-        month&apos;s, change the dates and prices, switch it on and save.
+        The offers on the Business and Economy pages. Switch on as many as you like (up to {MAX_LIVE_OFFERS}): visitors swipe through
+        them in the order below. To start next month&apos;s offer, press <strong>Copy</strong>, change the dates and prices, switch it on and save.
       </p>
       {error && <div className="offer-error">{error} <button type="button" className="btn btn-outline btn-sm" onClick={load}>Try again</button></div>}
       {!offers && !error && <div className="offer-empty">Loading offers…</div>}
       {offers && !offers.length && <div className="offer-empty">No offers yet. Press “+ New offer” to create one.</div>}
       {offers && status && offers.length > 0 && (
         <div className="offer-list">
-          {offers.map(o => {
+          {sorted.map(o => {
             const s = status(o);
             return (
               <div className="offer-item" key={o.id}>
@@ -410,10 +426,11 @@ export default function OffersManager() {
                   </div>
                 </div>
                 <div className="offer-item-actions">
+                  {s.place > 1 && <button type="button" className="btn btn-outline btn-sm offer-first" onClick={() => showFirst(o)}>Show first</button>}
                   <button type="button" className="btn btn-outline btn-sm" onClick={() => setEditing(draftFrom(o))}>Edit</button>
                   <button type="button" className="btn btn-outline btn-sm" onClick={() => setEditing(draftFrom(o, true))}>Copy</button>
                   <button type="button" className="btn btn-outline btn-sm" onClick={() => toggle(o)}>{o.active ? 'Switch off' : 'Switch on'}</button>
-                  <button type="button" className="btn btn-danger btn-sm" onClick={() => remove(o)}>✕</button>
+                  <button type="button" className="btn btn-danger btn-sm" onClick={() => remove(o)} aria-label={`Delete ${o.name}`}>✕</button>
                 </div>
               </div>
             );

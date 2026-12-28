@@ -1204,3 +1204,148 @@
     width: 100%;
   }
 }
+
+/* ── Several live offers in a horizontal scroll (components/shared/OfferRail.tsx) ── */
+.offer-rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.offer-rail-count {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--text-sec, #6b6b6b);
+  font-variant-numeric: tabular-nums;
+}
+
+.offer-rail-count b {
+  color: var(--accent, #c4956a);
+}
+
+.offer-rail-arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.offer-rail-arrows button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(196, 149, 106, 0.45);
+  border-radius: 50%;
+  background: var(--card, #fff);
+  color: var(--accent, #c4956a);
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+}
+
+.offer-rail-arrows button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .offer-rail-arrows button:not(:disabled):hover {
+    background: var(--accent, #c4956a);
+    color: #fff;
+  }
+}
+
+.offer-rail {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  /* As wide as the section, so the posters' shadows are not cut off */
+  margin: 0 -40px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.offer-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.offer-rail-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 4px 40px 34px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Offers further along the row are already drawn, so they don't fade in while being swiped */
+.offer-rail .hajj-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.offer-rail-dots {
+  display: flex;
+  justify-content: center;
+}
+
+.offer-rail-dots button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.offer-rail-dots button::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 8px;
+  background: var(--accent, #c4956a);
+  opacity: 0.35;
+  transition: width 0.3s ease, opacity 0.3s ease;
+}
+
+.offer-rail-dots button.on::before {
+  width: 24px;
+  opacity: 1;
+}
+
+.offer-rail:focus-visible,
+.offer-rail-arrows button:focus-visible,
+.offer-rail-dots button:focus-visible {
+  outline: 2px solid var(--accent, #c4956a);
+  outline-offset: 2px;
+  border-radius: 14px;
+}
+
+.offer-rail-arrows button:focus-visible {
+  border-radius: 50%;
+}
+
+@media (max-width: 768px) {
+  .offer-rail {
+    margin: 0 -16px;
+  }
+
+  .offer-rail-slide {
+    padding: 4px 16px 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offer-rail,
+  .offer-rail-dots button::before {
+    transition: none;
+  }
+}

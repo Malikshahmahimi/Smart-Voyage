@@ -46,7 +46,7 @@ export default function MobileNav({ hasOffer = false }: { hasOffer?: boolean }) 
             {hasOffer && (
               <a href="#hajj-offer" className="p-mob-link">
                 <span className="p-mob-link-icon"><IconMoon /></span>
-                Hajj & Umrah
+                Current offers
               </a>
             )}
             <a href="#p-benefits" className="p-mob-link">

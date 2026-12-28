@@ -65,13 +65,15 @@ export default function Dashboard() {
             <span>Booking pipeline</span>
             <span className="badge live-badge" id="crm-active-count"><i />Live</span>
           </div>
-          <div className="lead-filter-bar">
+          <div className="lead-filter-bar" id="pipeline-filters">
             <span className="pill-glider" aria-hidden="true" />
-            <button className="lead-pill active" data-status="all">All <span id="count-status-all">0</span></button>
+            <button className="lead-pill active" data-status="active">Active <span id="count-status-active">0</span></button>
             <button className="lead-pill" data-status="new">New <span id="count-status-new">0</span></button>
             <button className="lead-pill" data-status="quoted">Quoted <span id="count-status-quoted">0</span></button>
             <button className="lead-pill" data-status="ticketed">Ticketed <span id="count-status-ticketed">0</span></button>
             <button className="lead-pill" data-status="sedan_dispatched">Sedan sent <span id="count-status-sedan">0</span></button>
+            <button className="lead-pill" data-status="completed">Old bookings <span id="count-status-completed">0</span></button>
+            <button className="lead-pill" data-status="all">All <span id="count-status-all">0</span></button>
           </div>
           <div className="table-responsive">
             <table className="leads-table">

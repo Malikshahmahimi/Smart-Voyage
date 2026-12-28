@@ -6,7 +6,7 @@ import DealView from './DealView';
 import HajjOffer from '@/components/shared/HajjOffer';
 import { cleanDestinationContent, type Destination } from '@/lib/destinations';
 import { cleanDealContent, type Deal } from '@/lib/deals';
-import { cleanOfferContent, type OfferContent } from '@/lib/offers';
+import { cleanOfferContent } from '@/lib/offers';
 
 // Live preview shown inside the admin editor (in an iframe). The editor sends the unsaved draft with
 // postMessage; only messages from this same website are accepted. Nothing is loaded from or saved to the database.
@@ -57,7 +57,7 @@ export default function PreviewReceiver({ kind }: { kind: PreviewKind }) {
   if (kind === 'deal') return <DealView d={asDeal(item)} related={related.map(asDeal)} />;
   return (
     <div className="pv-offer">
-      <HajjOffer offer={cleanOfferContent(item) as OfferContent} />
+      <HajjOffer offers={[cleanOfferContent(item)]} />
     </div>
   );
 }

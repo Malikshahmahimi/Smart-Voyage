@@ -201,3 +201,12 @@
 .poster-drop img { max-width: 100%; max-height: 240px; border-radius: 12px; box-shadow: 0 10px 24px rgba(20, 32, 56, 0.16); pointer-events: none; }
 .poster-drop-text { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text-sec); pointer-events: none; }
 .poster-drop-text strong { font-size: 15px; color: var(--text); }
+
+/* Booking requests: Active / Old bookings / All, and search */
+.quote-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.quote-tools .lead-filter-bar { margin-bottom: 0; }
+.quote-tools .form-input { flex: 0 1 280px; min-width: 0; }
+.quote-more { display: block; margin: 16px auto 0; }
+@media (max-width: 640px) { .quote-tools .form-input { flex: 1 1 100%; } }
+/* Phone: "Show first" gets its own row above the other buttons */
+@media (max-width: 760px) { .offer-item-actions .offer-first { grid-column: 1 / -1; } }

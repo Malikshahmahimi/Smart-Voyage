@@ -5,7 +5,7 @@ import InstaReels from '@/components/shared/InstaReels';
 import { REELS } from '@/lib/social';
 import Airlines from '@/components/premium/Airlines';
 import HajjOffer from '@/components/shared/HajjOffer';
-import { getLiveOffer } from '@/lib/server/offers';
+import { getLiveOffers } from '@/lib/server/offers';
 import { getDestinationSections } from '@/lib/server/destinations';
 import { getDeals } from '@/lib/server/deals';
 import BestDeals from '@/components/premium/BestDeals';
@@ -28,18 +28,18 @@ import PremiumScripts from '@/components/premium/PremiumScripts';
 export const dynamic = 'force-dynamic';
 
 export default async function PremiumPage() {
-  const [offer, destinationSections, deals] = await Promise.all([getLiveOffer(), getDestinationSections(), getDeals('business')]);
+  const [offers, destinationSections, deals] = await Promise.all([getLiveOffers(), getDestinationSections(), getDeals('business')]);
   return (
     <>
       <Hero />
       <MobileBooking />
-      <MobileNav hasOffer={!!offer} />
+      <MobileNav hasOffer={offers.length > 0} />
       <InstaReels reels={REELS.business} tone="business">
         <h2 className="p-section-title">Fly Business Class with us</h2>
         <p className="p-section-sub">Real trips from our Instagram. Tap a video to play it here.</p>
       </InstaReels>
       <Airlines />
-      {offer && <HajjOffer offer={offer} />}
+      <HajjOffer offers={offers} />
       {deals.length > 0 && <BestDeals deals={deals} />}
       {destinationSections.length > 0 && <Destinations sections={destinationSections} />}
       <PopularCities kind="business" />

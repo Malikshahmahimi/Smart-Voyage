@@ -53,6 +53,9 @@ export type OfferContent = {
   branches: string[];
 };
 
+/** The website shows at most this many live offers, newest first. */
+export const MAX_LIVE_OFFERS = 8;
+
 /** A row of public.offers as the admin API returns it. */
 export type Offer = {
   id: string;

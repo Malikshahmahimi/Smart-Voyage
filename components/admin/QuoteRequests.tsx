@@ -1,10 +1,11 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { api, onPanelOpen, toast, TOKEN_KEY } from './adminUi';
+import { api, GlassPills, onPanelOpen, toast, TOKEN_KEY } from './adminUi';
 
 // "Booking requests" in Leads & Bookings: every checkout and enquiry from the website. Checkouts the visitor
 // started but did not submit (after typing a phone number) show as "Unfinished checkout" — call them first.
+// Requests marked Booked or Lost are finished: they move from "Active" to "Old bookings".
 
 type Quote = {
   id: string; source: string; name: string | null; phone: string | null; email: string | null;
@@ -16,6 +17,14 @@ const SOURCE: Record<string, string> = {
   'checkout-business': 'Business booking', 'checkout-economy': 'Economy booking',
   'checkout-business-draft': 'Business booking', 'checkout-economy-draft': 'Economy booking',
   'quote-business': 'Business search', 'quote-economy': 'Economy', 'contact-economy': 'Economy form', 'contact-business': 'Business form',
+};
+type View = 'active' | 'old' | 'all';
+const PAGE = 20; // requests shown before "Show more"
+const isOld = (q: { status: string }) => q.status === 'booked' || q.status === 'lost';
+const EMPTY: Record<View, string> = {
+  active: 'Nothing waiting. New requests appear here the moment someone starts a booking.',
+  old: 'No old bookings yet. Requests move here when you mark them Booked or Lost.',
+  all: 'No booking requests yet. They appear here the moment someone starts a booking.',
 };
 const isDraft = (q: { source: string }) => q.source.endsWith('-draft');
 
@@ -57,6 +66,9 @@ export default function QuoteRequests() {
   const [quotes, setQuotes] = useState<Quote[] | null>(null);
   const [error, setError] = useState('');
   const [alerts, setAlerts] = useState<AlertStatus | null>(null);
+  const [view, setView] = useState<View>('active');
+  const [search, setSearch] = useState('');
+  const [limit, setLimit] = useState(PAGE);
   const [testing, setTesting] = useState(false);
   const [desktop, setDesktop] = useState<NotificationPermission | 'unsupported'>('default');
   const seen = useRef<Set<string> | null>(null);
@@ -131,7 +143,8 @@ export default function QuoteRequests() {
     setQuotes(list => list && list.map(x => (x.id === q.id ? { ...x, status } : x)));
     try {
       await api(`/api/admin/quotes/${q.id}`, { method: 'PATCH', body: JSON.stringify({ status }) });
-      toast(`Marked as “${STATUSES.find(s => s[0] === status)?.[1]}”.`);
+      const moved = isOld({ status }) === isOld(q) ? '' : isOld({ status }) ? ' Moved to Old bookings.' : ' Moved back to Active.';
+      toast(`Marked as “${STATUSES.find(s => s[0] === status)?.[1]}”.${moved}`);
     } catch (err) {
       toast((err as Error).message, 'error');
       load();
@@ -140,6 +153,14 @@ export default function QuoteRequests() {
 
   const fresh = quotes?.filter(q => q.status === 'new' && !isDraft(q)).length || 0;
   const drafts = quotes?.filter(q => q.status === 'new' && isDraft(q)).length || 0;
+
+  const inView = (v: View) => (quotes || []).filter(q => v === 'all' || isOld(q) === (v === 'old'));
+  const words = search.toLowerCase().split(/\s+/).filter(Boolean);
+  const found = inView(view).filter(q => {
+    const text = [q.name, q.phone, q.email, q.destination, q.message].join(' ').toLowerCase();
+    return words.every(w => text.includes(w));
+  });
+  const tab = (key: View, label: string) => ({ key, label: <>{label} <span>{inView(key).length}</span></> });
 
   return (
     <div className="card">
@@ -163,9 +184,20 @@ export default function QuoteRequests() {
       <p className="offer-hint">Every booking and enquiry from the website. <strong>Call within 30 minutes</strong> — the site promises a free flight otherwise. “Unfinished checkout” means they typed their number but didn&apos;t press the final button.</p>
       {error && <div className="offer-error">{error} <button type="button" className="btn btn-outline btn-sm" onClick={load}>Try again</button></div>}
       {!quotes && !error && <div className="offer-empty">Loading booking requests…</div>}
-      {quotes && quotes.length === 0 && <div className="offer-empty">No booking requests yet. They appear here the moment someone starts a booking.</div>}
+      {quotes && (
+        <div className="quote-tools">
+          <GlassPills<View>
+            items={[tab('active', 'Active'), tab('old', 'Old bookings'), tab('all', 'All')]}
+            value={view}
+            onChange={v => { setView(v); setLimit(PAGE); }}
+            className="lead-filter-bar"
+          />
+          <input type="search" className="form-input" value={search} onChange={e => { setSearch(e.target.value); setLimit(PAGE); }} placeholder="Search name, phone or city" aria-label="Search booking requests" />
+        </div>
+      )}
+      {quotes && found.length === 0 && <div className="offer-empty">{words.length ? `Nothing found for “${search.trim()}” here.` : EMPTY[view]}</div>}
       <div className="offer-list">
-        {quotes?.map(q => {
+        {found.slice(0, limit).map(q => {
           const wa = waNumber(q.phone);
           const msg = `Hi ${q.name || ''}, this is Smart Voyage about your booking${q.destination ? ` for ${q.destination}` : ''}. `;
           return (
@@ -197,6 +229,9 @@ export default function QuoteRequests() {
           );
         })}
       </div>
+      {found.length > limit && (
+        <button type="button" className="btn btn-outline btn-sm quote-more" onClick={() => setLimit(n => n + PAGE)}>Show more ({found.length - limit} left)</button>
+      )}
     </div>
   );
 }

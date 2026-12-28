@@ -6,7 +6,7 @@ export const NAV: { id: string; label: string; short: string; title: string; sub
     icon: <path d="M3 13h4l2 5 4-12 2 7h6" />,
   },
   {
-    id: 'monthly-offers', label: 'Monthly Offers', short: 'Offers', title: 'Monthly Offers', sub: 'The featured offer on the Business and Economy pages.',
+    id: 'monthly-offers', label: 'Monthly Offers', short: 'Offers', title: 'Monthly Offers', sub: 'The offers on the Business and Economy pages.',
     icon: <><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></>,
   },
   {
