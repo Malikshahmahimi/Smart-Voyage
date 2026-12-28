@@ -11,7 +11,7 @@ export default function Contact() {
               <span className="gold-text">Journey</span>
             </h2>
             <p className="section-subtitle">
-              Fill in your trip and an agent will call you back with real fares within 30 minutes — no call in 30 minutes and your flight is free. Or reach us directly:
+              Fill in your trip and our team will call you back with real fares within 30 minutes — no call in 30 minutes and your flight is free. Or reach us directly:
             </p>
             <div className="contact-details">
               <div className="contact-detail-item">
@@ -147,7 +147,7 @@ export default function Contact() {
                 <div className="success-checkmark"><IconCheck /></div>
                 <h3>Request received</h3>
                 <p>
-                  An agent will WhatsApp you real fares within 30 minutes<span id="form-ref" />. Want to talk now? Message us directly:
+                  Our team will WhatsApp you real fares within 30 minutes<span id="form-ref" />. Want to talk now? Message us directly:
                 </p>
                 <a href="https://wa.me/917738836277?text=Hi%20Smart%20Voyage%2C%20I'd%20like%20to%20book%20a%20flight." id="form-wa-link" className="btn-whatsapp" target="_blank" rel="noopener noreferrer">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style={{ flexShrink: "0" }}>

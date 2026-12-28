@@ -2,7 +2,7 @@
 const FACTS = [
   ['30 min', 'Call back — or your flight is free'],
   ['All airlines', 'Domestic & international'],
-  ['1 agent', 'From quote to boarding'],
+  ['1 expert', 'From quote to boarding'],
   ['24/7', 'WhatsApp & phone support'],
 ];
 

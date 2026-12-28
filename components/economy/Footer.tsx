@@ -13,7 +13,7 @@ export default function Footer() {
               </div>
             </a>
             <p>
-              Your reliable partner for flights, holidays and Umrah — real agents, real fares, and a call back within 30 minutes.
+              Your reliable partner for flights, holidays and Umrah — real people, real fares, and a call back within 30 minutes.
             </p>
             <div className="footer-social">
               <a href="https://wa.me/917738836277" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
