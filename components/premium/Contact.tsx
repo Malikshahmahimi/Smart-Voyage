@@ -17,7 +17,7 @@ export default function Contact() {
             </div>
             <h3 className="p-contact-card-title">Chat</h3>
             <p className="p-contact-card-text">
-              If you have any urgent questions, please write to our chat, our agents will help you as soon as possible.
+              If you have any urgent questions, please write to our chat, our team will help you as soon as possible.
             </p>
             <div className="p-contact-card-divider" />
             <a href="https://wa.me/917738836277" target="_blank" className="p-contact-card-link">Start a chat ›</a>

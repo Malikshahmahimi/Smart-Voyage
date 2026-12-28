@@ -166,7 +166,7 @@ export default function Hero() {
             <strong>Business &amp; First Class fares, below the airline&apos;s own price.</strong>
             <span className="sv-long">
               <br />
-              {" Agent fares on Emirates, Qatar Airways, Singapore Airlines and more. Book online in minutes — an agent calls you within 30 minutes to confirm."}
+              {" Great fares on Emirates, Qatar Airways, Singapore Airlines and more. Book online in minutes — our team calls you within 30 minutes to confirm."}
             </span>
           </p>
           <div className="p-hero-exclusives">

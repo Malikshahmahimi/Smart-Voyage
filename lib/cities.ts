@@ -98,7 +98,7 @@ const img = (n: string) => `/images/opt/${n}-full.webp`;
 const BUSINESS_CITIES: CityPage[] = [
   {
     slug: 'abu-dhabi', code: 'AUH', image: img('premium-hero-bg'),
-    intro: 'Etihad Airways is based in Abu Dhabi and flies there non-stop from Mumbai, Delhi and Bengaluru with a Business Class cabin on each route. It is a short flight from India, so the timing and the aircraft matter as much as the fare. We compare both for you and an agent confirms the live price on a call.',
+    intro: 'Etihad Airways is based in Abu Dhabi and flies there non-stop from Mumbai, Delhi and Bengaluru with a Business Class cabin on each route. It is a short flight from India, so the timing and the aircraft matter as much as the fare. We compare both for you and our team confirms the live price on a call.',
     routes: ['BOM', 'DEL', 'BLR', 'DOH', 'MCT', 'LHR', 'JFK', 'SIN'],
     choose: 'Etihad is the natural choice, as the main airline with Business Class on non-stop flights between India and Abu Dhabi. Ask us which aircraft is on your date: wide-body aircraft have a fully flat bed, while smaller ones have a wide recliner. If your dates are flexible, also compare flying to Dubai with Emirates or Air India and going on to Abu Dhabi by road.',
     airport: [
@@ -114,7 +114,7 @@ const BUSINESS_CITIES: CityPage[] = [
   },
   {
     slug: 'mumbai', code: 'BOM', image: img('premium-hero-bg'),
-    intro: 'Mumbai is our home city and one of the best places in India to buy Business Class: Gulf, Asian and European airlines all compete on non-stop flights from here. Smart Voyage is based in Jogeshwari West, a short drive from the airport. Tell us your route and dates, and an agent calls you back with live fares.',
+    intro: 'Mumbai is our home city and one of the best places in India to buy Business Class: Gulf, Asian and European airlines all compete on non-stop flights from here. Smart Voyage is based in Jogeshwari West, a short drive from the airport. Tell us your route and dates, and our team calls you back with live fares.',
     routes: ['LHR', 'DXB', 'SIN', 'DOH', 'AUH', 'MCT', 'BKK', 'FRA', 'JFK', 'DEL', 'BLR'],
     choose: 'For London you can choose between three airlines non-stop, so fares move often and it pays to compare. For the rest of Europe and the US, one stop in Doha, Abu Dhabi, Dubai or Muscat is often cheaper than flying non-stop, and breaks the journey in two. Air India is the non-stop option to New York.',
     airport: [
@@ -173,7 +173,7 @@ const BUSINESS_CITIES: CityPage[] = [
     faqs: [
       { q: 'Which airlines fly Business Class from Bangalore to London?', a: 'Air India, British Airways and Virgin Atlantic fly non-stop to Heathrow. Qatar Airways, Etihad and Emirates offer one-stop options.' },
       { q: 'Is there a non-stop Business Class flight from Bengaluru to Doha?', a: 'Yes, with Qatar Airways. IndiGo also flies the route, mainly in economy.' },
-      { q: 'Can you invoice my company for a Business Class ticket?', a: 'Tell the agent on your call that it is a company booking, and give your billing details before the ticket is issued so that the invoice is made out correctly.' },
+      { q: 'Can you invoice my company for a Business Class ticket?', a: 'Tell us on your call that it is a company booking, and give your billing details before the ticket is issued so that the invoice is made out correctly.' },
     ],
   },
   {

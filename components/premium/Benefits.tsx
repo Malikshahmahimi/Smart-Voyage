@@ -15,17 +15,17 @@ export default function Benefits() {
           <div className="p-benefit-card p-reveal">
             <span className="p-benefit-icon"><IconTag /></span>
             <h3>Fares below the airline website</h3>
-            <p>We check agent and partner fares across airlines and show you the price before you pay.</p>
+            <p>We compare fares across airlines and show you the price before you pay.</p>
           </div>
           <div className="p-benefit-card p-reveal">
             <span className="p-benefit-icon"><IconUser /></span>
             <h3>One person handles your trip</h3>
-            <p>The same agent helps with seats, meals, date changes and lounges from booking to boarding.</p>
+            <p>The same travel expert helps with seats, meals, date changes and lounges from booking to boarding.</p>
           </div>
           <div className="p-benefit-card p-reveal">
             <span className="p-benefit-icon"><IconChat /></span>
             <h3>Call back in 30 minutes — or your flight is free</h3>
-            <p>Send your route and dates — a real agent calls you back with bookable fares.</p>
+            <p>Send your route and dates — our travel team calls you back with bookable fares.</p>
           </div>
         </div>
       </div>

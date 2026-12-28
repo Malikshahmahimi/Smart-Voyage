@@ -182,7 +182,7 @@ export default function Checkout({ item }: { item: CheckoutItem }) {
               </>
             ) : <span className="co-sum-free">Best fare confirmed on your call</span>}
           </div>
-          <p className="co-fine">You don&apos;t pay now. An agent calls you to confirm the live fare and take payment.</p>
+          <p className="co-fine">You don&apos;t pay now. Our team calls you to confirm the live fare and take payment.</p>
         </div>
       </div>
       <div className="co-promise"><IconShield /> No call within 30 minutes? Your flight is free.</div>
@@ -196,7 +196,7 @@ export default function Checkout({ item }: { item: CheckoutItem }) {
         <main className="co-wrap co-done">
           <div className="co-done-icon"><IconCheck /></div>
           <h1>Booking request received</h1>
-          <p>Thank you{f.name ? `, ${f.name.split(' ')[0]}` : ''}. An agent will call you on <strong>{f.phone}</strong> within 30 minutes to confirm the live fare and complete your booking. A copy goes to <strong>{f.email}</strong>.</p>
+          <p>Thank you{f.name ? `, ${f.name.split(' ')[0]}` : ''}. Our team will call you on <strong>{f.phone}</strong> within 30 minutes to confirm the live fare and complete your booking. A copy goes to <strong>{f.email}</strong>.</p>
           {done && <div className="co-ref">Booking reference <strong>{done}</strong></div>}
           <div className="co-promise co-promise-center"><IconShield /> No call within 30 minutes? Your flight is free.</div>
           <a className="co-btn co-btn-primary co-btn-inline" href={item.homeHref}>Back to Smart Voyage</a>
@@ -219,7 +219,7 @@ export default function Checkout({ item }: { item: CheckoutItem }) {
       <main className="co-wrap co-layout">
         <div className="co-main">
           <h1 className="co-h1">Complete your booking</h1>
-          <p className="co-lead">Four quick steps. You don&apos;t pay now — an agent calls you within 30 minutes to confirm the fare.</p>
+          <p className="co-lead">Four quick steps. You don&apos;t pay now — our team calls you within 30 minutes to confirm the fare.</p>
 
           {/* 1. Trip */}
           <section id="co-step-1" className={step === 1 ? 'co-step co-active' : 'co-step'}>
@@ -285,7 +285,7 @@ export default function Checkout({ item }: { item: CheckoutItem }) {
                   <label className="co-field"><span>PIN code</span><input inputMode="numeric" autoComplete="postal-code" value={f.pin} onChange={e => set('pin', e.target.value)} /></label>
                 </div>
                 <input className="co-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.website} onChange={e => set('website', e.target.value)} />
-                <p className="co-hint co-save-note">We save these details as you type so an agent can help you finish your booking.{saved === 'saved' ? ' Saved.' : ''}</p>
+                <p className="co-hint co-save-note">We save these details as you type so our team can help you finish your booking.{saved === 'saved' ? ' Saved.' : ''}</p>
                 <button type="button" className="co-btn co-btn-primary" onClick={() => next(3)}>Continue <IconArrowRight /></button>
               </div>
             )}

@@ -113,7 +113,7 @@ export default function CityView({ kind, city: c, deals }: { kind: CityKind; cit
         <section className="dp-section">
           <h2 className="dp-h2">Book with Smart Voyage</h2>
           <p className="dp-intro">
-            Smart Voyage is a travel agency in Jogeshwari West, Mumbai. Send your trip, and an agent calls you with the live fare. You pay only after you agree to it.
+            Smart Voyage is a travel company in Jogeshwari West, Mumbai. Send your trip, and our team calls you with the live fare. You pay only after you agree to it.
             Call or WhatsApp <a href={`tel:${BUSINESS.phone.replace(/\s/g, '')}`}>{BUSINESS.phone}</a>.
           </p>
           <a href={mainHref} className="dp-btn dp-btn-gold">Get my fare</a>

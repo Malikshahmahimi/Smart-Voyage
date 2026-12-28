@@ -14,7 +14,7 @@ export default function HowItWorks() {
           </div>
           <div className="p-how-item p-reveal">
             <div className="p-how-num">2</div>
-            <h3>Work With an Agent</h3>
+            <h3>Work With a Travel Expert</h3>
             <p>You're connected to your personal travel concierge who finds and books the perfect flight at the best price.</p>
           </div>
           <div className="p-how-item p-reveal">

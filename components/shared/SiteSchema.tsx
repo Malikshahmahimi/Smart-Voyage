@@ -17,7 +17,7 @@ export default function SiteSchema() {
         url: `${SITE_URL}/`,
         logo: `${SITE_URL}/icon-512.png`,
         image: `${SITE_URL}/icon-512.png`,
-        description: 'Travel agency in Mumbai for Business Class, First Class and economy flights from India, holiday packages and Umrah.',
+        description: 'Travel company in Mumbai for Business Class, First Class and economy flights from India, holiday packages and Umrah.',
         telephone: BUSINESS.phone,
         email: BUSINESS.email,
         address: {
