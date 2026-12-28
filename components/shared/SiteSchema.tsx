@@ -1,7 +1,9 @@
 import { SITE_URL } from '@/lib/site';
-import { INSTAGRAM_URL } from '@/lib/social';
+import { BUSINESS } from '@/lib/seo';
+import { GOOGLE_REVIEWS_URL, INSTAGRAM_URL } from '@/lib/social';
 
-// Tells Google the site's name ("Smart Voyage") and logo, and links the Instagram profile.
+// Tells Google and other search engines who Smart Voyage is: name, logo, address, phone and hours.
+// No star rating here: Google does not allow a business to mark up reviews of itself.
 // https://developers.google.com/search/docs/appearance/site-names and /structured-data/logo
 export default function SiteSchema() {
   const data = {
@@ -15,6 +17,25 @@ export default function SiteSchema() {
         url: `${SITE_URL}/`,
         logo: `${SITE_URL}/icon-512.png`,
         image: `${SITE_URL}/icon-512.png`,
+        description: 'Travel agency in Mumbai for Business Class, First Class and economy flights from India, holiday packages and Umrah.',
+        telephone: BUSINESS.phone,
+        email: BUSINESS.email,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: BUSINESS.street,
+          addressLocality: BUSINESS.city,
+          addressRegion: BUSINESS.region,
+          postalCode: BUSINESS.postalCode,
+          addressCountry: 'IN',
+        },
+        openingHoursSpecification: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '00:00',
+          closes: '23:59',
+        },
+        areaServed: { '@type': 'Country', name: 'India' },
+        hasMap: GOOGLE_REVIEWS_URL,
         sameAs: [INSTAGRAM_URL],
       },
     ],

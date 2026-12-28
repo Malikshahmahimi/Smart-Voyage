@@ -1,0 +1,23 @@
+/* City flight pages (components/pages/CityView.tsx). Colours come from detail-page.css. */
+.city-main { max-width: 980px; padding-top: 40px; padding-bottom: 60px; }
+.city-intro { font-size: 18px; }
+.city-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.city-table th, .city-table td { padding: 14px 12px; text-align: left; border-bottom: 1px solid var(--dp-bdr); vertical-align: middle; }
+.city-table thead th { font-size: 13px; font-weight: 600; color: var(--dp-text2); }
+.city-table tbody th { font-weight: 600; }
+.city-table td:nth-child(3) { white-space: nowrap; }
+.city-table a:not(.dp-btn), .dp-city .dp-intro a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.city-table .dp-btn { white-space: nowrap; padding: 9px 16px; font-size: 13px; }
+.city-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.dp-city .city-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.dp-city .city-links a { display: block; height: 100%; padding: 14px 18px; border: 1px solid var(--dp-bdr); border-radius: var(--dp-r); background: var(--dp-surface-2); color: inherit; text-decoration: none; font-weight: 600; font-size: 15px; }
+.dp-city .city-links a:hover, .dp-city .city-links a:focus-visible { border-color: var(--dp-accent); }
+.dp-city .city-links span { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; color: var(--dp-text2); }
+@media (max-width: 700px) {
+  .city-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .city-table, .city-table tbody, .city-table tr, .city-table th, .city-table td { display: block; }
+  .city-table tr { padding: 16px 0; border-bottom: 1px solid var(--dp-bdr); }
+  .city-table th, .city-table td { padding: 3px 0; border: 0; }
+  .city-table td[data-label]::before { content: attr(data-label) ': '; color: var(--dp-text2); }
+  .city-table .dp-btn { margin-top: 10px; }
+}

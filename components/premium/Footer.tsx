@@ -51,6 +51,9 @@ export default function Footer() {
               <li>
                 <a href="#p-destinations">Destinations</a>
               </li>
+              <li>
+                <a href="/business-class-flights">Business Class by city</a>
+              </li>
             </ul>
           </div>
           <div className="p-footer-col">

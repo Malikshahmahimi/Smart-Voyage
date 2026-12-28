@@ -55,6 +55,9 @@ export default function Footer() {
                 <a href="#deals">Deals</a>
               </li>
               <li>
+                <a href="/economy/flights">Flights by city</a>
+              </li>
+              <li>
                 <a href="#services">Services</a>
               </li>
               <li>

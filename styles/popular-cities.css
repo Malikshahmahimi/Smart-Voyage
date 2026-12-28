@@ -1,0 +1,12 @@
+/* "Popular cities" section on both home pages (components/shared/PopularCities.tsx) */
+.popular-cities { padding: 70px 0; background: #fff; color: #1a1a1a; font-family: 'Inter', sans-serif; }
+.popular-cities h2 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 4vw, 38px); line-height: 1.2; margin: 0 0 10px; }
+.popular-cities p { margin: 0 0 26px; color: #555; }
+.popular-cities .city-links { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.popular-cities .city-links a { display: block; padding: 11px 18px; border: 1px solid #e5e2dc; border-radius: 30px; color: inherit; text-decoration: none; font-size: 14px; font-weight: 500; }
+.popular-cities .city-links a:hover, .popular-cities .city-links a:focus-visible { border-color: #c4956a; }
+.popular-cities-all { display: inline-block; margin-top: 4px; color: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.popular-cities-dark { background: #0a0b10; color: #f4f1e8; }
+.popular-cities-dark p { color: #b5b3aa; }
+.popular-cities-dark .city-links a { border-color: rgba(232, 212, 139, 0.25); }
+@media (max-width: 600px) { .popular-cities { padding: 48px 0; } }

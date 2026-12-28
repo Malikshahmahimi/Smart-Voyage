@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { cityPath, getCities, HUB_PATH, type CityKind } from '@/lib/cities';
 import { dealPath } from '@/lib/deals';
 import { SITE_URL } from '@/lib/site';
 import { getDeals } from '@/lib/server/deals';
@@ -18,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     page('/', 1),
     page('/economy', 0.9),
+    ...(['business', 'economy'] as CityKind[]).flatMap(k => [page(HUB_PATH[k], 0.7), ...getCities(k).map(c => page(cityPath(k, c.slug), 0.8))]),
     ...[...business, ...economy].map(d => page(dealPath(d.kind, d.slug), 0.7, d.updated_at)),
     ...sections.flatMap(s => s.destinations).map(d => page(`/destinations/${d.slug}`, 0.7, d.updated_at)),
   ];

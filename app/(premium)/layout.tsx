@@ -1,4 +1,5 @@
 import SiteSchema from '@/components/shared/SiteSchema';
+import { SHARE_IMAGE } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import type { Metadata, Viewport } from 'next';
 import '@/styles/premium.css';
@@ -7,11 +8,12 @@ import 'flatpickr/dist/flatpickr.min.css';
 import '@/styles/icons.css';
 import '@/styles/mobile-fixes.css';
 import '@/styles/reels.css';
+import '@/styles/popular-cities.css';
 import '@/styles/deal-cards.css';
 import '@/styles/mobile-compact.css';
 
 export const metadata: Metadata = {
-  title: 'Experience Business Class — Business & First Class Flight Deals | Smart Voyage',
+  title: 'Business Class Flights from India at Lower Fares | Smart Voyage',
   description:
     'Business and First Class fares below the airline\'s own price on Emirates, Qatar Airways, Singapore Airlines and more. Call back with real fares in 30 minutes — or your flight is free.',
   icons: {
@@ -24,7 +26,9 @@ export const metadata: Metadata = {
   },
   applicationName: 'Smart Voyage',
   metadataBase: new URL(SITE_URL),
-  openGraph: { siteName: 'Smart Voyage', type: 'website' },
+  alternates: { canonical: './' }, // each page's own address, without ?query
+  openGraph: { siteName: 'Smart Voyage', type: 'website', locale: 'en_IN', images: [SHARE_IMAGE.business] },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {

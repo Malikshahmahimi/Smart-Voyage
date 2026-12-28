@@ -1,4 +1,5 @@
 import SiteSchema from '@/components/shared/SiteSchema';
+import { SHARE_IMAGE } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import type { Metadata, Viewport } from 'next';
 import '@/styles/economy.css';
@@ -8,10 +9,11 @@ import '@/styles/economy-inline.css';
 import '@/styles/icons.css';
 import '@/styles/mobile-fixes.css';
 import '@/styles/reels.css';
+import '@/styles/popular-cities.css';
 import '@/styles/mobile-compact.css';
 
 export const metadata: Metadata = {
-  title: 'Fly More, Pay Far Less — Cheap Flight Deals | Smart Voyage',
+  title: 'Cheap Flights from India: Domestic & International | Smart Voyage',
   description:
     'Cheap domestic and international flights — Dubai from ₹9,999, Delhi from ₹4,999. Call back with real fares in 30 minutes — or your flight is free.',
   keywords: 'cheap flights, affordable flights India, Mumbai flights, flight booking, Smart Voyage, budget travel',
@@ -26,7 +28,9 @@ export const metadata: Metadata = {
   },
   applicationName: 'Smart Voyage',
   metadataBase: new URL(SITE_URL),
-  openGraph: { siteName: 'Smart Voyage', type: 'website' },
+  alternates: { canonical: './' }, // each page's own address, without ?query
+  openGraph: { siteName: 'Smart Voyage', type: 'website', locale: 'en_IN', images: [SHARE_IMAGE.economy] },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {

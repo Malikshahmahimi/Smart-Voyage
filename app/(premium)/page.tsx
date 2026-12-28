@@ -10,6 +10,7 @@ import { getDestinationSections } from '@/lib/server/destinations';
 import { getDeals } from '@/lib/server/deals';
 import BestDeals from '@/components/premium/BestDeals';
 import Destinations from '@/components/premium/Destinations';
+import PopularCities from '@/components/shared/PopularCities';
 import HowItWorks from '@/components/premium/HowItWorks';
 import Benefits from '@/components/premium/Benefits';
 import Faq from '@/components/premium/Faq';
@@ -41,6 +42,7 @@ export default async function PremiumPage() {
       {offer && <HajjOffer offer={offer} />}
       {deals.length > 0 && <BestDeals deals={deals} />}
       {destinationSections.length > 0 && <Destinations sections={destinationSections} />}
+      <PopularCities kind="business" />
       <HowItWorks />
       <Benefits />
       <Faq />

@@ -18,12 +18,17 @@ export { DOQueueHandler, DOShardedTagCache, BucketCachePurge } from './.open-nex
 const PAGE_TTL = 600; // seconds a cached page is used before Next.js renders it again
 const VIDEO_TTL = 60 * 60 * 24 * 30;
 const REEL = /^\/reels\/([A-Za-z0-9_-]{5,40}\.mp4)$/;
-const PAGES = /^\/(?:economy(?:\/book|\/deals\/[a-z0-9-]+)?|book|deals\/[a-z0-9-]+|destinations\/[a-z0-9-]+|admin|sitemap\.xml|robots\.txt)?\/?$/;
+const PAGES = /^\/(?:economy(?:\/book|\/deals\/[a-z0-9-]+|\/flights(?:\/[a-z0-9-]+)?)?|business-class-flights(?:\/[a-z0-9-]+)?|book|deals\/[a-z0-9-]+|destinations\/[a-z0-9-]+|admin|sitemap\.xml|robots\.txt)?\/?$/;
 const VERSION_PATH = '/__sv-cache/page-version'; // cache-only key, never a real page
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // Always use the secure address (localhost previews stay on http)
+    if (url.protocol === 'http:' && url.hostname.endsWith('smartvoyage.in')) {
+      url.protocol = 'https:';
+      return Response.redirect(url.toString(), 301);
+    }
     try {
       const reel = REEL.exec(url.pathname);
       if (reel && (request.method === 'GET' || request.method === 'HEAD')) {

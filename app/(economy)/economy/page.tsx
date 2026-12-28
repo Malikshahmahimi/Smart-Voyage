@@ -10,6 +10,7 @@ import { getDeals } from '@/lib/server/deals';
 import StatsBar from '@/components/economy/StatsBar';
 import WhyUs from '@/components/economy/WhyUs';
 import Deals from '@/components/economy/Deals';
+import PopularCities from '@/components/shared/PopularCities';
 import Services from '@/components/economy/Services';
 import Testimonials from '@/components/economy/Testimonials';
 import Contact from '@/components/economy/Contact';
@@ -42,6 +43,7 @@ export default async function EconomyPage() {
       <StatsBar />
       <WhyUs />
       {deals.length > 0 && <Deals deals={deals} />}
+      <PopularCities kind="economy" />
       <Services />
       <Testimonials />
       <Contact />
